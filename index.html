@@ -29,17 +29,17 @@ h2 em{font-style:italic;background:var(--sun);-webkit-background-clip:text;backg
 #ring{width:46px;height:46px;border:1px solid rgba(246,239,230,.7);border-radius:50%;display:none;align-items:center;justify-content:center;transition:width .3s,height .3s,background .3s,border-color .3s}
 #ring span{font:9px var(--mono);letter-spacing:.08em;opacity:0;transition:opacity .2s;color:#000}
 #ring.hot{width:96px;height:96px;background:#ffb347;border-color:#ffb347}#ring.hot span{opacity:1}
-body.fine{cursor:none}body.fine a,body.fine button,body.fine input,body.fine select,body.fine textarea,body.fine .card,body.fine .svc,body.fine .pillar{cursor:none}
+body.fine{cursor:none}body.fine a,body.fine button,body.fine input,body.fine select,body.fine textarea,body.fine .card,body.fine .svc,body.fine .pillar,body.fine .mem,body.fine .go{cursor:none}
 body.fine #dot,body.fine #ring{display:flex}
 
-/* nav */
-.nav{position:fixed;top:0;left:0;right:0;z-index:100;height:76px;display:flex;align-items:center;transition:background .4s,backdrop-filter .4s}
-.nav.solid{background:rgba(13,8,23,.78);backdrop-filter:blur(14px)}
-.navin{display:flex;align-items:center;justify-content:space-between;width:min(1320px,calc(100% - 48px));margin:auto}
-.brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:-.05em;font-size:19px}
-.brand svg{width:42px;height:42px;border-radius:8px}
-.navlinks{display:flex;gap:30px;align-items:center}.navlinks a:not(.pill){opacity:.75;transition:opacity .2s}.navlinks a:not(.pill):hover{opacity:1}
-.pill{background:var(--cream);color:#000;padding:11px 16px;border-radius:99px;transition:background .25s}.pill:hover{background:#ffb347}
+/* nav (liquid glass) */
+.nav{position:fixed;top:14px;left:0;right:0;z-index:100;display:flex;justify-content:center;pointer-events:none}
+.navin{pointer-events:auto;position:relative;display:flex;align-items:center;justify-content:space-between;width:min(1180px,calc(100% - 28px));height:62px;padding:0 10px 0 14px;border-radius:99px;background:linear-gradient(135deg,rgba(255,255,255,.22),rgba(255,255,255,.06));-webkit-backdrop-filter:blur(22px) saturate(190%) brightness(1.08);backdrop-filter:blur(22px) saturate(190%) brightness(1.08);border:1px solid rgba(255,255,255,.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(255,255,255,.12),inset 0 0 30px rgba(255,255,255,.06),0 14px 40px -12px rgba(0,0,0,.55)}
+.navin:before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(105deg,rgba(255,255,255,.3) 0%,transparent 26%,transparent 74%,rgba(255,255,255,.14));pointer-events:none}
+.brand{position:relative;display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:-.05em;font-size:19px}
+.brand svg{width:40px;height:40px;border-radius:50%}
+.navlinks{position:relative;display:flex;gap:28px;align-items:center}.navlinks a:not(.pill){opacity:.85;transition:opacity .2s}.navlinks a:not(.pill):hover{opacity:1}
+.pill{background:rgba(255,244,227,.92);color:#000;padding:11px 16px;border-radius:99px;transition:background .25s}.pill:hover{background:#ffb347}
 
 /* hero */
 .hero{min-height:max(100svh,760px);padding:0;overflow:hidden;background:linear-gradient(180deg,#07040f 0%,#1a0b3b 26%,#5b1a6b 48%,#c43a6a 66%,#ff7a3c 82%,#ffc25a 100%);display:flex;flex-direction:column;justify-content:flex-end}
@@ -96,24 +96,37 @@ h1 em{font-style:italic;color:#ffc25a}
 .flag ul{list-style:none;margin:0;padding:0}.flag li{padding:16px 0;border-top:1px solid var(--line);line-height:1.4}.flag li b{color:#ffb347;font-weight:600}
 
 /* horizontal rails */
-.hscroll{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;padding:10px 0 30px}.hscroll::-webkit-scrollbar{display:none}
-.rail{display:flex;gap:20px;padding:0 max(24px,calc((100vw - 1320px)/2));width:max-content}
-.card{position:relative;flex:none;width:clamp(300px,40vw,600px);height:min(72vh,580px);min-height:440px;border-radius:22px;overflow:hidden;background:var(--g);isolation:isolate;transition:transform .6s cubic-bezier(.2,.7,.2,1),box-shadow .6s;cursor:pointer}
-.card:hover{transform:translateY(-10px) scale(1.012);box-shadow:0 40px 90px -30px rgba(255,122,60,.55)}
-.shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;z-index:-2;opacity:.85;transition:transform 1.2s cubic-bezier(.2,.7,.2,1),opacity .6s}
-.card:hover .shot{transform:scale(1.07);opacity:1}
-.card:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(13,8,23,.1) 0%,rgba(13,8,23,.18) 35%,rgba(13,8,23,.88) 100%)}
-.ctop{position:absolute;top:20px;left:22px;right:22px;display:flex;justify-content:space-between;gap:12px;font:10px var(--mono);text-transform:uppercase;letter-spacing:.06em}
-.ctop span:last-child{text-align:right;opacity:.9}
-.cbody{position:absolute;left:24px;right:24px;bottom:24px}
-.client{font:500 clamp(46px,6.4vw,104px)/.84 var(--serif);letter-spacing:-.05em;margin:0;text-shadow:0 4px 40px rgba(0,0,0,.4);overflow-wrap:anywhere}
-.pname{font:600 clamp(16px,1.5vw,22px) "Space Grotesk";letter-spacing:-.02em;margin-top:12px;color:#ffe3b0}
-.cmore{max-height:0;opacity:0;overflow:hidden;transition:max-height .6s,opacity .5s,margin .5s;font-size:14px;line-height:1.5;color:#fff}
-.card.dwell .cmore{max-height:160px;opacity:1;margin-top:14px}.cmore b{display:block;font:10px var(--mono);text-transform:uppercase;color:#ffb347;margin-top:6px;font-weight:400}
-.chint{position:absolute;right:22px;top:58px;font:10px var(--mono);opacity:0;transition:opacity .3s;background:#ffb347;color:#000;padding:6px 9px;border-radius:99px}.card:hover .chint{opacity:1}
+.hscroll{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;padding:10px 0 34px}.hscroll::-webkit-scrollbar{display:none}
+.rail{display:flex;align-items:flex-start;gap:22px;padding:0 max(24px,calc((100vw - 1320px)/2));width:max-content}
+.card{position:relative;flex:none;display:block;width:clamp(340px,36vw,580px);container-type:inline-size;border-radius:26px;padding:22px;background:var(--g);overflow:hidden;isolation:isolate;color:#fff;cursor:pointer;transition:transform .6s cubic-bezier(.2,.7,.2,1),box-shadow .6s}
+.card:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(13,8,23,.1),rgba(13,8,23,.55))}
+.card:hover{transform:translateY(-10px);box-shadow:0 40px 90px -30px rgba(255,122,60,.6)}
+.chead{height:92px}
+.client{font:500 clamp(26px,8.2cqw,56px)/1 var(--serif);letter-spacing:-.04em;margin:0;white-space:nowrap;text-shadow:0 4px 30px rgba(0,0,0,.35)}
+.csub{display:flex;justify-content:space-between;gap:10px;margin-top:12px;font:10px var(--mono);text-transform:uppercase;letter-spacing:.06em;opacity:.92}
+.frame{border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.3);box-shadow:0 24px 60px -24px rgba(0,0,0,.75);background:#0d0817}
+.fbar{height:30px;display:flex;align-items:center;gap:6px;padding:0 12px;background:linear-gradient(135deg,rgba(255,255,255,.3),rgba(255,255,255,.1));-webkit-backdrop-filter:blur(14px) saturate(170%);backdrop-filter:blur(14px) saturate(170%);border-bottom:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.45)}
+.fbar i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.6);flex:none}
+.furl{margin-left:8px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:9px var(--mono);background:rgba(0,0,0,.28);border-radius:99px;padding:4px 10px;color:rgba(255,255,255,.88)}
+.fview{position:relative;aspect-ratio:16/10;overflow:hidden;container-type:inline-size;background:linear-gradient(135deg,#1a0b3b,#3a1060)}
+.fview:before{content:"LOADING PREVIEW";position:absolute;inset:0;display:grid;place-items:center;font:10px var(--mono);letter-spacing:.12em;color:rgba(255,255,255,.45)}
+.fview iframe{position:absolute;left:0;top:0;width:1280px;height:800px;border:0;background:#fff;transform-origin:0 0;transform:scale(var(--s,.4));pointer-events:none;opacity:0;transition:opacity .6s}
+.fview iframe.ok{opacity:1}
+.phones{position:absolute;inset:0;display:flex;justify-content:center;gap:2.5cqw;padding:3.5cqw 4cqw;background:linear-gradient(160deg,#1a0b3b,#7a1f7a 60%,#ff7a3c)}
+.phones img{height:100%;width:auto;max-width:22cqw;object-fit:contain;border-radius:2cqw;box-shadow:0 10px 30px -10px #000}
+.rf{position:absolute;inset:0;background:#111;color:#f4f1e9;padding:5cqw;display:flex;flex-direction:column;justify-content:space-between}
+.rf h4{font:700 9.5cqw/.9 "Space Grotesk";letter-spacing:-.06em;margin:0}.rf span{font:2.1cqw var(--mono);color:#bbb;text-transform:uppercase;letter-spacing:.08em}
+.rf .g{display:grid;grid-template-columns:repeat(3,1fr);gap:2cqw}.rf .g div{border:1px solid #555;padding:2cqw;font:700 3.6cqw "Space Grotesk"}.rf .g small{display:block;font:1.7cqw var(--mono);color:#aaa}
+.cfoot{position:relative;height:104px;margin-top:18px}
+.cfoot>div{position:absolute;inset:0;transition:opacity .5s,transform .5s}
+.cfoot .a{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.pname{font:500 clamp(24px,6.4cqw,40px)/1 var(--serif);letter-spacing:-.03em;min-width:0}
+.cgo{font:10px var(--mono);background:#ffb347;color:#000;padding:9px 12px;border-radius:99px;white-space:nowrap;flex:none}
+.cfoot .b{opacity:0;transform:translateY(14px);font-size:12px;line-height:1.5;overflow:hidden;color:#fff}
+.cfoot .b em{display:block;font:10px var(--mono);color:#ffb347;font-style:normal;text-transform:uppercase;margin-top:6px}
+.card.dwell .a{opacity:0;transform:translateY(-14px)}.card.dwell .b{opacity:1;transform:none}
 .progress{height:2px;background:var(--line);width:min(1320px,calc(100% - 48px));margin:0 auto}.progress i{display:block;height:100%;width:0;background:var(--sun)}
 .railhint{display:flex;justify-content:space-between;width:min(1320px,calc(100% - 48px));margin:14px auto 0;color:var(--mut)}
-.cardcta{background:var(--sun)!important;color:#000}.cardcta:after{display:none}.cardcta .client{color:#000;text-shadow:none}.cardcta .pname{color:#000}
 
 /* final-year */
 .fyp{margin-top:90px;border-radius:26px;padding:clamp(28px,5vw,70px);background:linear-gradient(135deg,#2a1250,#7a1f7a 50%,#ff6a3d);position:relative;overflow:hidden}
@@ -123,13 +136,54 @@ h1 em{font-style:italic;color:#ffc25a}
 .fyp:hover .chips,.fyp.dwell .chips{max-height:120px;opacity:1;margin:0 0 26px}
 .fyp .chips span{border-color:rgba(255,255,255,.55)}
 
-/* team */
-.team{display:flex;flex-wrap:wrap;gap:34px 40px}
-.mem{width:150px;text-align:center}
-.av{width:150px;height:150px;border-radius:50%;overflow:hidden;background:var(--g);display:grid;place-items:center;font:500 54px var(--serif);transition:transform .5s,box-shadow .5s;position:relative}
-.av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top}
-.mem:hover .av{transform:scale(1.08);box-shadow:0 20px 60px -20px #ff7a3c}
-.mem h4{margin:16px 0 4px;font-size:16px;letter-spacing:-.02em}.mem small{display:block;font:10px var(--mono);text-transform:uppercase;color:var(--mut);max-height:0;opacity:0;overflow:hidden;transition:.4s}.mem:hover small{max-height:40px;opacity:1}
+/* team marquee */
+.teamsec{min-height:100svh;padding:100px 0 50px;display:flex;flex-direction:column;justify-content:center;overflow:hidden;background:linear-gradient(180deg,var(--bg),#150c26 50%,var(--bg))}
+.mlabel{display:flex;justify-content:space-between;width:min(1320px,calc(100% - 48px));margin:0 auto 14px;color:var(--mut)}
+.mlabel a{color:#ffb347;border-bottom:1px solid #ffb347}
+.mwrap{overflow:hidden;margin-bottom:34px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.mrow{display:flex;gap:30px;width:max-content;padding:34px 23px;animation:mq 80s linear infinite}
+.mrow.rev{animation-direction:reverse;animation-duration:65s}
+.mwrap:hover .mrow{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+.mem{flex:none;width:clamp(200px,24vh,280px);display:block;perspective:1100px;transform:rotate(var(--r,0deg));transition:transform .5s cubic-bezier(.2,.7,.2,1);outline:none}
+.mem:nth-child(odd){--r:-2.2deg}.mem:nth-child(even){--r:2.2deg;margin-top:16px}
+.mem:hover,.mem:focus-visible{transform:rotate(0) translateY(-14px) scale(1.06);z-index:3}
+.mem.flip{transform:rotate(0) translateY(-10px) scale(1.07);z-index:4}
+.fc3{position:relative;aspect-ratio:5/7;transform-style:preserve-3d;transition:transform .85s cubic-bezier(.2,.7,.2,1)}
+.mem.flip .fc3{transform:rotateY(180deg)}
+@media(hover:hover){.mem:hover .fc3{transform:rotateY(180deg)}}
+.face{position:absolute;inset:0;border-radius:22px;overflow:hidden;background:var(--g);border:1px solid rgba(255,255,255,.4);box-shadow:0 22px 55px -22px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.45);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.mem:hover .face,.mem.flip .face{border-color:#ffb347}
+.front{display:flex;flex-direction:column;justify-content:center;padding:0 18px;container-type:inline-size}
+.front:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,8,23,.05),rgba(13,8,23,.5))}
+.idx{position:absolute;top:12px;left:15px;z-index:2;font:700 24px/1 var(--serif);color:#ffe3b0;text-shadow:0 2px 12px rgba(0,0,0,.5)}
+.idx.b{top:auto;left:auto;right:15px;bottom:12px;transform:rotate(180deg)}
+.nm{position:relative;font:500 clamp(26px,15cqw,48px)/.92 var(--serif);letter-spacing:-.04em;margin:0;overflow-wrap:anywhere;text-shadow:0 4px 30px rgba(0,0,0,.35)}
+.rl{position:relative;font:10px var(--mono);text-transform:uppercase;letter-spacing:.08em;margin-top:16px;color:#ffe3b0;line-height:1.4}
+.tp{position:absolute;left:18px;bottom:15px;z-index:2;font:8px var(--mono);text-transform:uppercase;letter-spacing:.08em;opacity:.7}
+.back{transform:rotateY(180deg)}
+.back .ini{position:absolute;inset:0;display:grid;place-items:center;font:500 clamp(100px,17vh,160px) var(--serif);color:rgba(255,255,255,.9);padding-bottom:30%}
+.back img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 18%}
+.back:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(13,8,23,.25) 0%,transparent 22%,transparent 38%,rgba(13,8,23,.96) 72%)}
+.bk{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:14px}
+.bk b{display:block;font:500 clamp(20px,2.6vh,26px)/1 var(--serif);letter-spacing:-.02em}
+.bk em{display:block;font:9px var(--mono);text-transform:uppercase;letter-spacing:.07em;color:#ffb347;font-style:normal;margin:6px 0 7px}
+.bk p{margin:0 0 10px;font-size:11px;line-height:1.4;color:#f1e7da;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.go{width:100%;border:0;border-radius:99px;background:#fff4e3;color:#000;padding:10px;font:600 9px var(--mono);text-transform:uppercase;letter-spacing:.06em;cursor:pointer;transition:background .25s}
+.go:hover{background:#ffb347}.go.armed{background:#25d366}
+.mwrap:has(.mem.flip) .mrow{animation-play-state:paused}
+#nameBanner{position:fixed;inset:0;z-index:400;display:grid;place-items:center;pointer-events:none;opacity:0;transition:opacity .35s;background:rgba(13,8,23,.6);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);padding:20px}
+#nameBanner.show{opacity:1}
+#nameBanner b{display:block;text-align:center;font:500 clamp(54px,11vw,190px)/.9 var(--serif);letter-spacing:-.05em;background:var(--sun);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.05em}
+#nameBanner span{display:block;text-align:center;font:12px var(--mono);letter-spacing:.12em;text-transform:uppercase;margin-top:22px}
+/* collab */
+.collab{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.col{border:1px solid rgba(255,255,255,.24);border-radius:24px;padding:clamp(24px,3vw,40px);background:linear-gradient(135deg,rgba(255,255,255,.14),rgba(255,255,255,.04));-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);box-shadow:inset 0 1px 0 rgba(255,255,255,.35);transition:transform .5s,border-color .5s}
+.col:hover{transform:translateY(-6px);border-color:#ffb347}
+.col h3{font:500 clamp(40px,5vw,76px)/.9 var(--serif);letter-spacing:-.04em;margin:16px 0 12px}
+.col p{color:var(--mut);line-height:1.5;margin:0}.col .links{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}.col .btn{border-color:var(--cream)}
+.follow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:26px}.follow .mono{color:var(--mut);margin-right:8px}
+.follow a{border:1px solid var(--line);border-radius:99px;padding:11px 16px;font:11px var(--mono);text-transform:uppercase;letter-spacing:.06em;transition:background .25s,color .25s}.follow a:hover{background:#ffb347;color:#000;border-color:#ffb347}
 
 /* contact */
 .contact{background:linear-gradient(180deg,var(--bg) 0%,#2a1250 55%,#7a1f7a 100%)}
@@ -173,7 +227,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .d-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}.d-btns .btn{border-color:var(--cream);color:var(--cream)}.d-btns .btn.fill{background:var(--cream);color:#000}
 .screens{display:flex;gap:10px;overflow-x:auto;padding:6px 0 14px;margin-top:18px}.screens img{height:340px;border-radius:14px;border:1px solid var(--line);flex:none}
 
-@media(max-width:900px){.navlinks a:not(.pill){display:none}.pillars,.flag>div,.cgrid{grid-template-columns:1fr}section{padding:90px 0}.svc{grid-template-columns:40px 1fr 30px}.card{width:78vw;min-height:420px}.hscroll{scroll-snap-type:x mandatory}.card{scroll-snap-align:center}.fab span{display:none}.fab{padding:14px}.hero-in{padding-bottom:14vh}}
+.d-top{position:relative;background:var(--g);padding:74px clamp(22px,4vw,48px) 30px}
+.d-top .d-x{top:18px;right:18px}
+.d-body{margin-top:0;padding-top:30px}
+.collab .btn:hover{background:var(--cream);color:#000}
+@media(max-width:900px){.collab{grid-template-columns:1fr}}
+\1 a:not(.pill){display:none}.pillars,.flag>div,.cgrid{grid-template-columns:1fr}section{padding:90px 0}.svc{grid-template-columns:40px 1fr 30px}.card{width:82vw}.hscroll{scroll-snap-type:x mandatory}.card{scroll-snap-align:center}.fab span{display:none}.fab{padding:14px}.hero-in{padding-bottom:14vh}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
@@ -182,7 +241,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 <header class="nav" id="nav"><div class="navin">
  <a href="#top" class="brand" aria-label="WHY Z? home"><svg viewBox="0 0 180 180"><rect width="180" height="180" fill="#fff"/><text x="28" y="116" font-family="Arial,Helvetica,sans-serif" font-size="116" font-weight="900" fill="#0b0b0b">?</text><text x="86" y="145" font-family="Arial,Helvetica,sans-serif" font-size="82" font-weight="900" fill="#ff711e">Z</text></svg>WHY Z?</a>
- <nav class="navlinks mono"><a href="#build">Build</a><a href="#agent">AI Agent</a><a href="#work">Our work</a><a href="#students">Students</a><a class="pill wa-link" data-msg="Hi WHY Z?, I'd like to talk about a project." target="_blank" rel="noopener">Chat on WhatsApp ↗</a></nav>
+ <nav class="navlinks mono"><a href="#build">Build</a><a href="#agent">AI Agent</a><a href="#work">Our work</a><a href="#students">Students</a><a href="#team">Team</a><a class="pill wa-link" data-msg="Hi WHY Z?, I'd like to talk about a project." target="_blank" rel="noopener">Chat on WhatsApp ↗</a></nav>
 </div></header>
 
 <main id="top">
@@ -251,14 +310,25 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
  </div>
 </section>
 
-<section id="team"><div class="wrap">
- <div class="head rv"><div class="mono">05 / The team</div><h2>Built by people<br>who <em>build.</em></h2><p class="lead">Ecosystem references include Ashok Leyland, Ford, The Invincible Fire and Sanghamitra Ventures, alongside startup-led projects and student teams.</p></div>
- <div class="team rv" id="team"></div>
- <p class="lead rv" style="margin-top:50px">Want to join the next cohort? <a href="https://sanghamitra-xi.vercel.app/" target="_blank" rel="noopener" style="color:#ffb347;border-bottom:1px solid #ffb347">Internships are open for November ↗</a></p>
+<section class="teamsec" id="team">
+ <div class="wrap head rv" style="margin-bottom:30px"><div class="mono">05 / The team</div><h2 style="font-size:clamp(48px,6.5vw,100px)">Faces behind <em>WHY Z?</em></h2></div>
+ <div class="mlabel mono"><span>Core team + Crunch squad</span><span>Hover to peek · click to hold · confirm to open LinkedIn</span></div>
+ <div class="mwrap"><div class="mrow" id="rowA"></div></div>
+ <div class="mlabel mono"><span>Interns</span><a href="https://sanghamitra-xi.vercel.app/" target="_blank" rel="noopener">Internships open for November ↗</a></div>
+ <div class="mwrap"><div class="mrow rev" id="rowB"></div></div>
+</section>
+
+<section id="collab" style="padding:70px 0"><div class="wrap">
+ <div class="head rv"><div class="mono">06 / Collaborated teams</div><h2>Teams we<br><em>build with.</em></h2><p class="lead">Ecosystem references also include Ashok Leyland and Ford.</p></div>
+ <div class="collab rv">
+  <div class="col"><span class="mono">Collaborating team</span><h3>The Invincible Fire</h3><p>The team behind SHUDDH, our Smart India Hackathon waste-intelligence build.</p><div class="links"><a class="btn ghost" href="https://shuddh-main-2.vercel.app/about" target="_blank" rel="noopener" data-cur="OPEN">Website ↗</a><a class="btn ghost" href="https://www.linkedin.com/company/the-invincible-fire/" target="_blank" rel="noopener" data-cur="IN">LinkedIn ↗</a></div></div>
+  <div class="col"><span class="mono">Collaborating venture</span><h3>Sanghamitra Ventures</h3><p>Our venture partner, and the home of the WHY Z? internship hub.</p><div class="links"><a class="btn ghost" href="https://sanghamitra-xi.vercel.app/" target="_blank" rel="noopener" data-cur="OPEN">Website ↗</a><a class="btn ghost" href="https://www.linkedin.com/company/sanghamitra-ventures/" target="_blank" rel="noopener" data-cur="IN">LinkedIn ↗</a></div></div>
+ </div>
+ <div class="follow rv"><span class="mono">Follow on LinkedIn</span><a href="https://www.linkedin.com/company/yz-five/" target="_blank" rel="noopener">WHY Z? ↗</a><a href="https://www.linkedin.com/company/the-invincible-fire/" target="_blank" rel="noopener">The Invincible Fire ↗</a><a href="https://www.linkedin.com/company/sanghamitra-ventures/" target="_blank" rel="noopener">Sanghamitra Ventures ↗</a></div>
 </div></section>
 
 <section class="contact" id="contact"><div class="wrap cgrid">
- <div class="rv"><div class="mono" style="color:var(--mut);margin-bottom:20px">06 / Let's talk</div><h2>Tell us.<br><em>We build.</em></h2>
+ <div class="rv"><div class="mono" style="color:var(--mut);margin-bottom:20px">07 / Let's talk</div><h2>Tell us.<br><em>We build.</em></h2>
   <div class="clinks mono"><a href="tel:+919345994213">+91 93459 94213</a><a href="mailto:sanghamitra.ventures@gmail.com">sanghamitra.ventures@gmail.com</a></div></div>
  <form class="wa rv" id="waForm">
   <input required name="name" placeholder="Your name">
@@ -306,35 +376,50 @@ const SERVICES=[
 ];
 
 const WORK=[
- {client:'COGNIZANT',name:'Smart Attendance System',tag:'Finalist project',url:'https://sayantani9.github.io/SMART-ATTENDANCE-SYSTEM_COGNIZANT/',desc:'Computer-vision and IoT attendance system designed to automate recognition and reduce repetitive manual operations.',metric:'95% reported accuracy · 70% manual time saved',shows:'Computer vision / automated attendance'},
- {client:'L&T',name:'Tendrix',tag:'Larsen & Toubro · Robotics + ML',url:'https://tendrix-site.vercel.app/#innovations',desc:'Bio-inspired tentacle gripper robotic arm paired with an ML emergency-landing control concept for power-loss scenarios.',metric:'Robotic manipulation · emergency landing control',shows:'Robotic manipulation / emergency control'},
- {client:'GOVT. OF INDIA',name:'MAUSAM',tag:'Smart India Hackathon 2026',url:'https://mausam-blond.vercel.app/',app:'https://app.emergent.sh/share-preview?app=exp%3A%2F%2Fmausam-family.preview.emergentagent.com%3Fexpo_go_prompt_device_auth%3D1%26expo_go_device_auth_verification_uri_override%3Dapp.emergent.sh&job_id=6b70cfb8-bd7e-45c2-8d37-de104c44b559',screens:true,img:MB+'mausam1.png',sih:SIH26,desc:'Hyper-local, persona-driven weather intelligence built around contextual forecasts, alerts and recommendations. Available as a web app and an Expo Go mobile build.',metric:'India-focused weather intelligence · 8 persona screens',shows:'Weather / personalization / actionable forecasts'},
- {client:'GOVT. OF INDIA',name:'Vayunetra',tag:'Smart India Hackathon 2026',url:'https://vayunetra-five.vercel.app',sih:SIH26,desc:'Satellite-based air-quality forecasting using remote-sensing datasets and machine-learning regression models.',metric:'87% reported accuracy · remote sensing + ML',shows:'Satellite AQI forecasting / environmental intelligence'},
- {client:'GOVT. OF INDIA',name:'ROADPULSE',tag:'Smart India Hackathon 2026',url:'https://civic-fix-27.preview.emergentagent.com/dashboard',noshot:true,sih:SIH26,desc:'A civic-fix dashboard interface presented as an operational web application for tracking and managing reported public issues.',metric:'Dashboard workflow · issue-focused civic operations',shows:'Civic issues / operational dashboard'},
- {client:'GOVT. OF INDIA',name:'NIRIKSH',tag:'Smart India Hackathon 2026',url:'https://niriksh-command-center.vercel.app/',sih:SIH26,desc:'A command-center style web application designed around centralized monitoring, information and operational visibility.',metric:'Command interface · centralized operational view',shows:'Monitoring / command-center UX'},
- {client:'GOVT. OF INDIA',name:'Smart Waste System',tag:'Smart India Hackathon 2025 & 2026',url:'https://shuddh-main-2.vercel.app',sih:'Selected as a Smart India Hackathon 2025 & 2026 Semi-Finalist.',desc:'AI-driven waste segregation system combining multi-sensor inputs with an optimized classification pipeline.',metric:'79% reported accuracy · multi-sensor + AI pipeline',shows:'Waste segregation / multi-sensor classification'},
- {client:'DELHI POLICE',name:'RAKSHA',tag:'Public safety interface',url:'https://rakshak-sand.vercel.app/',desc:'A Delhi Police project presented as a focused digital interface for public-facing safety and operational use.',metric:'Digital safety interface · live build',shows:'Public-facing digital experience / safety interface'},
- {client:'BIHAR CYBER',name:'Rakshak',tag:'Cybersecurity project',url:'https://rakshak-weld.vercel.app',desc:'Real-time cyber threat reporting and operational intelligence interface built around rapid reporting and triage.',metric:'40% reported manual triage-time reduction · Python + Flask',shows:'Cyber threat reporting / rapid triage'},
- {client:'KAARYA',name:'Existing product × WHY Z? AI',tag:'AI integration',url:'https://kaarya-9fn9.vercel.app/',desc:'Take a workspace that already works, then add an intelligence layer. WHY Z? AI solutions turn repetitive work into assisted workflows and surface the right information faster.',metric:'AI integration · workflow intelligence · product experience',shows:'Existing product × AI layer / smarter workflows'},
- {client:'ECOKADAI',name:'Live product',tag:'Web product',url:'https://ecokadai.vercel.app/#product',desc:'EcoKadai is a live project in the WHY Z? network, opening directly at its product section.',metric:'Live product experience · web build',shows:'Product interface / live web experience'},
- {client:'PISTONS AUTOPEDIA',name:'Automotive encyclopedia',tag:'Knowledge platform',url:'https://piston-s-autopedia.vercel.app/',desc:'Interactive automotive encyclopedia for vehicle discovery, specifications and structured car knowledge.',metric:'Vehicle discovery · interactive specifications',shows:'Car discovery / vehicle knowledge'},
- {client:'FRESHY',name:'Inventory intelligence',tag:'Concept build',url:'https://freshy-alpha.vercel.app/',desc:'A proactive grocery inventory and waste-prevention concept, using coordinated replenishment decisions across a simulated multi-store network.',metric:'Perishable inventory · replenishment planning · waste prevention',shows:'Grocery inventory / multi-store coordination'},
- {client:'RUNWAY',name:'Web project',tag:'Live build',url:'https://runway-nine-green.vercel.app/',desc:'Runway is part of the WHY Z? live project network. Open the deployed build to explore its interface and functionality.',metric:'Live deployment · interactive web experience',shows:'Product interface / live web build'}
+ {client:'GOVT. OF INDIA',prog:'SIH 2025',name:'SHUDDH',url:'https://shuddh-main-2.vercel.app/',sih:'Selected as a Smart India Hackathon 2025 & 2026 Semi-Finalist.',desc:'AI-driven waste segregation system combining multi-sensor inputs with an optimized classification pipeline.',metric:'79% reported accuracy · multi-sensor + AI pipeline',shows:'Waste segregation / multi-sensor classification'},
+ {client:'BRAND STARTUP',prog:'Startup build',name:'Pistons Autopedia',url:'https://piston-s-autopedia.vercel.app/',desc:'Interactive automotive encyclopedia for vehicle discovery, specifications and structured car knowledge.',metric:'Vehicle discovery · interactive specifications',shows:'Car discovery / vehicle knowledge'},
+ {client:'BIHAR GOVT.',prog:'Cybersecurity',name:'RAKSHAK',url:'https://rakshak-weld.vercel.app/',desc:'Real-time cyber threat reporting and operational intelligence interface built around rapid reporting and triage.',metric:'40% reported manual triage-time reduction · Python + Flask',shows:'Cyber threat reporting / rapid triage'},
+ {client:'ISRO',prog:'Satellite + ML',name:'Vayunetra',url:'https://vayunetra-five.vercel.app/',sih:SIH26,desc:'Satellite-based air-quality forecasting using remote-sensing datasets and machine-learning regression models.',metric:'87% reported accuracy · remote sensing + ML',shows:'Satellite AQI forecasting / environmental intelligence'},
+ {client:'COGNIZANT',prog:'Finalist project',name:'Smart Attendance System',url:'https://sayantani9.github.io/SMART-ATTENDANCE-SYSTEM_COGNIZANT/',desc:'Computer-vision and IoT attendance system designed to automate recognition and reduce repetitive manual operations.',metric:'95% reported accuracy · 70% manual time saved',shows:'Computer vision / automated attendance'},
+ {client:'LARSEN & TOUBRO',prog:'Robotics + ML',name:'Tendrix',url:'https://tendrix-site.vercel.app/#innovations',desc:'Bio-inspired tentacle gripper robotic arm paired with an ML emergency-landing control concept for power-loss scenarios.',metric:'Robotic manipulation · emergency landing control',shows:'Robotic manipulation / emergency control'},
+ {client:'LARSEN & TOUBRO',prog:'Civic operations',name:'ROADPULSE',kind:'road',url:'https://civic-fix-27.preview.emergentagent.com/dashboard',sih:SIH26,desc:'A civic-fix dashboard interface presented as an operational web application for tracking and managing reported public issues.',metric:'Dashboard workflow · issue-focused civic operations',shows:'Civic issues / operational dashboard'},
+ {client:'LARSEN & TOUBRO',prog:'Command center',name:'NIRIKSH',url:'https://niriksh-command-center.vercel.app/',sih:SIH26,desc:'A command-center style web application designed around centralized monitoring, information and operational visibility.',metric:'Command interface · centralized operational view',shows:'Monitoring / command-center UX'},
+ {client:'GOVT. OF INDIA',prog:'SIH 2026',name:'MAUSAM Webapp',url:'https://mausam-blond.vercel.app/',sih:SIH26,desc:'Hyper-local, persona-driven weather intelligence built around contextual forecasts, alerts and recommendations.',metric:'India-focused weather intelligence · contextual user feeds',shows:'Weather / personalization / actionable forecasts'},
+ {client:'GOVT. OF INDIA',prog:'SIH 2026',name:'MAUSAM Application',kind:'phones',screens:true,host:'MAUSAM · Expo Go mobile build',url:'https://app.emergent.sh/share-preview?app=exp%3A%2F%2Fmausam-family.preview.emergentagent.com%3Fexpo_go_prompt_device_auth%3D1%26expo_go_device_auth_verification_uri_override%3Dapp.emergent.sh&job_id=6b70cfb8-bd7e-45c2-8d37-de104c44b559',cta:'Try the MAUSAM app ↗',sih:SIH26,desc:'Mobile companion build for MAUSAM, presented through Expo Go for on-device testing and preview, with eight persona screens.',metric:'Expo Go preview · iOS + Android testing path',shows:'Mobile weather experience / 08 persona screens'},
+ {client:'GOVT. OF INDIA',prog:'With WHY Z? AI',name:'KAARYA [WITH AI]',url:'https://kaarya-9fn9.vercel.app/',desc:'Take a workspace that already works, then add an intelligence layer. WHY Z? AI solutions turn repetitive work into assisted workflows and surface the right information faster.',metric:'AI integration · workflow intelligence · product experience',shows:'Existing product × AI layer / smarter workflows'},
+ {client:'DELHI POLICE',prog:'Public safety',name:'RAKSHA',url:'https://rakshak-sand.vercel.app/',desc:'A Delhi Police project presented as a focused digital interface for public-facing safety and operational use.',metric:'Digital safety interface · live build',shows:'Public-facing digital experience / safety interface'},
+ {client:'BRAND STARTUP',prog:'Startup build',name:'ECOKADAI',url:'https://ecokadai.vercel.app/#product',desc:'EcoKadai is a live product in the WHY Z? network, opening directly at its product section.',metric:'Live product experience · web build',shows:'Product interface / live web experience'},
+ {client:'LARSEN & TOUBRO',prog:'Web project',name:'RUNWAY',url:'https://runway-nine-green.vercel.app/',desc:'Runway is part of the WHY Z? live project network. Open the deployed build to explore its interface and functionality.',metric:'Live deployment · interactive web experience',shows:'Product interface / live web build'},
+ {client:'LARSEN & TOUBRO',prog:'Inventory intelligence',name:'FRESHY',url:'https://freshy-alpha.vercel.app/',desc:'A proactive grocery inventory and waste-prevention concept, using coordinated replenishment decisions across a simulated multi-store network.',metric:'Perishable inventory · replenishment planning · waste prevention',shows:'Grocery inventory / multi-store coordination'}
 ];
 const STU=[
- {client:'APR',name:'Portfolio',tag:'Student portfolio',url:'https://aprportfolio.vercel.app/',desc:'Portfolio website build included in the WHY Z? portfolio archive, with the live experience embedded directly into the site.',metric:'Live portfolio · web experience',shows:'Portfolio design / personal web presence'},
- {client:'SHINE',name:"Sayantani's portfolio",tag:'Student portfolio',url:'https://shine-sportfolio.vercel.app/',desc:"Sayantani's personal developer portfolio, featuring a game-gated profile experience and direct links to her projects, GitHub, LinkedIn and LeetCode.",metric:'Interactive profile · Flappy Bird entry · developer showcase',shows:'Personal brand / interactive portfolio'},
- {client:'AKSHAY P. RAJ',name:'Formula Kart portfolio',tag:'Automotive engineering',url:'https://akshay-portfolio-gray.vercel.app/#bay-formula-kart',desc:'Personal portfolio of a mechanical engineer and automotive enthusiast, including Formula Kart design and development work with Team Falcon Racing.',metric:'Mechanical engineering · Formula Kart · automotive R&D',shows:'Formula Kart study / engineering portfolio'}
+ {client:'APR',prog:'Student portfolio',name:'APR Portfolio',url:'https://aprportfolio.vercel.app/',desc:'Portfolio website build included in the WHY Z? portfolio archive, with the live experience embedded directly into the site.',metric:'Live portfolio · web experience',shows:'Portfolio design / personal web presence'},
+ {client:'SHINE',prog:'Student portfolio',name:"Sayantani's Portfolio",url:'https://shine-sportfolio.vercel.app/',desc:"Sayantani's personal developer portfolio, featuring a game-gated profile experience and direct links to her projects, GitHub, LinkedIn and LeetCode.",metric:'Interactive profile · Flappy Bird entry · developer showcase',shows:'Personal brand / interactive portfolio'},
+ {client:'AKSHAY P. RAJ',prog:'Automotive engineering',name:'Formula Kart Portfolio',url:'https://akshay-portfolio-gray.vercel.app/#bay-formula-kart',desc:'Personal portfolio of a mechanical engineer and automotive enthusiast, including Formula Kart design and development work with Team Falcon Racing.',metric:'Mechanical engineering · Formula Kart · automotive R&D',shows:'Formula Kart study / engineering portfolio'}
 ];
 const GH='https://raw.githubusercontent.com/Sayantani9/YZ-/main/assets/';
+const L='https://www.linkedin.com/in/';
 const TEAM=[
- ['G. Sayantani M.B.','Founding Member','https://www.linkedin.com/in/g-sayantani-mb-65337230/',GH+'sayantani_prf.png'],
- ['Akshay Perumal Raj','Team Member','https://www.linkedin.com/in/akshay-p-raj/','https://unavatar.io/linkedin/akshay-p-raj'],
- ['Sarvajeeth T','Team Member','https://www.linkedin.com/in/sarvajeeth-t-a60b1a331/',GH+'sarvajeeth_prf.jpeg'],
- ['Sanjhana Selvakumar','Team Member','https://www.linkedin.com/in/sanjhana-selvakumar-3bb3a9327/',GH+'sanjhana_prf.jpeg'],
- ['Sanjay Shriram N','Team Member','https://www.linkedin.com/in/sanjay-shriram-n-736620327/','https://unavatar.io/linkedin/sanjay-shriram-n-736620327'],
- ['Benishaaloysius Pros','Team Member','https://www.linkedin.com/in/benishaaloysius-pros-1ba125395/','https://unavatar.io/linkedin/benishaaloysius-pros-1ba125395']
+ {n:'G. Sayantani M.B.',r:'Founding Member',li:L+'g-sayantani-mb-65337230b/',img:GH+'sayantani_prf.png'},
+ {n:'Akshay P. Raj',r:'CTO',li:L+'akshay-p-raj/'},
+ {n:'Sanjay Shriram N',r:'Chief Research Lead',li:L+'sanjay-shriram-n-736620327/'},
+ {n:'Sarvajeeth T',r:'Chief Design Lead',li:L+'sarvajeeth-t-a60b1a331/',img:GH+'sarvajeeth_prf.jpeg'},
+ {n:'Samantha Janet R',r:'Technical Lead',li:L+'samantha-janet-r-644a1337b/'},
+ {n:'Keerthiramanaa K M',r:'Technical Lead',li:L+'keerthiramanaa-km-a62259255/'},
+ {n:'Prasanna',r:'Technical Lead',li:L+'prasanna01/'},
+ {n:'Sanjhana Selvakumar',r:'Chief Management',li:L+'sanjhana-selvakumar-3bb3a9327/',img:GH+'sanjhana_prf.jpeg'},
+ {n:'Navya Siyyadula',r:'Chief Management',li:L+'navya-siyyadula-3ba91338b/'},
+ {n:'Sujithra S V',r:'Chief Management',li:L+'sujithrasv/'},
+ {n:'Srijith Raju',r:'Market Research',li:L+'srijith-raju-212ba3357/'},
+ {n:'Karisshma Parthiban',r:'Market Research',li:L+'karisshma-parthiban-97b4bb401/'},
+ {n:'Rahul Srivatsav',r:'Tech',li:L+'rahul-srivatsav-26198a289/'},
+ {n:'Syed Abdul Kabeer',r:'Tech',li:L+'syedabdulkabeer/'},
+ {n:'Alphamoris',r:'Tech',li:L+'alphamoris/'}
 ];
+const INTERNS=[
+ ['Dhanyatha D','dhanyatha-d-4b8424326/'],['Gowthum Vijaay D','gowthum-vijaay-d/'],['Vasanth Kumar S','vasanth-kumar-s-287637328/'],['Sania Fathima','sania-fathima001/'],
+ ['Meenakshi N','meenakshi-n-645292353/'],['K Shivana','k-shivana-5a00aa364/'],['Lakshana Bhaskar','lakshana-bhaskar-5b3031328/'],['Keerthana Thiyagarajan','keerthana-thiyagarajan-93aba6352/']
+].map(([n,s])=>({n,r:'Intern',li:L+s}));
 
 /* ===== RENDER ===== */
 const $=id=>document.getElementById(id);
@@ -343,15 +428,46 @@ const pad=n=>String(n).padStart(2,'0');
 
 $('svcList').innerHTML=SERVICES.map((s,i)=>`<div class="svc" data-dwell data-cur="OPEN"><span class="n">${pad(i+1)}</span><div><h3>${esc(s.t)}</h3><div class="more"><p>${esc(s.d)}</p><div class="chips">${s.c.map(c=>`<span>${esc(c)}</span>`).join('')}</div><p class="xtra">${esc(s.x)}</p></div></div><span class="arr">+</span></div>`).join('');
 
+const hostOf=it=>it.host||it.url.replace(/^https?:\/\//,'').replace(/\/$/,'');
+function viewHTML(it){
+  if(it.kind==='road')return '<div class="rf"><span>ROADPULSE / CIVIC OPERATIONS</span><h4>FIX THE ROAD.<br>FIX THE SYSTEM.</h4><div class="g"><div><small>OPEN ISSUES</small>TRACK</div><div><small>STATUS</small>TRIAGE</div><div><small>ACTION</small>RESOLVE</div></div></div>';
+  if(it.kind==='phones')return '<div class="phones">'+MS.slice(0,4).map((s,k)=>`<img src="${MB}mausam${k+1}.png" alt="MAUSAM — ${s}" loading="lazy" onerror="this.style.visibility='hidden'">`).join('')+'</div>';
+  return `<iframe src="${esc(it.url)}" title="Preview of ${esc(it.name)}" loading="lazy" tabindex="-1" referrerpolicy="no-referrer-when-downgrade" onload="this.classList.add('ok')"></iframe>`;
+}
+const frameHTML=it=>`<div class="frame"><div class="fbar"><i></i><i></i><i></i><span class="furl">${esc(hostOf(it))}</span></div><div class="fview">${viewHTML(it)}</div></div>`;
 function cardHTML(it,i,g){
-  const img=it.noshot?'':`<img class="shot" src="${esc(it.img||shot(it.url))}" alt="${esc(it.client)} — ${esc(it.name)} preview" loading="lazy" onerror="this.remove()">`;
-  return `<article class="card" tabindex="0" data-g="${g}" data-i="${i}" data-dwell data-cur="VIEW" style="--g:${grad(i+(g==='stu'?2:0))}">${img}<div class="ctop"><span>${pad(i+1)}</span><span>${esc(it.tag)}</span></div><span class="chint">CLICK TO OPEN</span><div class="cbody"><h3 class="client">${esc(it.client)}</h3><div class="pname">${esc(it.name)}</div><div class="cmore">${esc(it.metric)}<b>What it shows</b>${esc(it.shows)}</div></div></article>`;
+  return `<article class="card" tabindex="0" data-g="${g}" data-i="${i}" data-dwell data-cur="VIEW" style="--g:${grad(i+(g==='stu'?2:0))}"><div class="chead"><h3 class="client">${esc(it.client)}</h3><div class="csub"><span>${pad(i+1)}</span><span>${esc(it.prog)}</span></div></div>${frameHTML(it)}<div class="cfoot"><div class="a"><div class="pname">${esc(it.name)}</div><span class="cgo">VIEW ↗</span></div><div class="b">${esc(it.metric)}<em>What it shows — ${esc(it.shows)}</em></div></div></article>`;
 }
 $('railWorkIn').innerHTML=WORK.map((it,i)=>cardHTML(it,i,'work')).join('');
 $('cntWork').textContent=WORK.length+' builds';
-$('railStuIn').innerHTML=STU.map((it,i)=>cardHTML(it,i,'stu')).join('')+`<a class="card cardcta wa-link" data-msg="Hi WHY Z?, I want a portfolio website built." target="_blank" rel="noopener" data-cur="CHAT" style="--g:none"><div class="ctop"><span>NEXT</span><span>Could be yours</span></div><div class="cbody"><h3 class="client">YOUR<br>PORTFOLIO</h3><div class="pname">Tell us on WhatsApp ↗</div></div></a>`;
+$('railStuIn').innerHTML=STU.map((it,i)=>cardHTML(it,i,'stu')).join('')+`<a class="card cta wa-link" data-msg="Hi WHY Z?, I want a portfolio website built." target="_blank" rel="noopener" data-cur="CHAT" style="--g:${grad(4)}"><div class="chead"><h3 class="client">YOUR NAME</h3><div class="csub"><span>NEXT</span><span>Could be yours</span></div></div><div class="frame"><div class="fbar"><i></i><i></i><i></i><span class="furl">yourname.com</span></div><div class="fview"><div class="rf" style="background:linear-gradient(135deg,#1a0b3b,#c43a6a)"><span>Your portfolio</span><h4>YOUR<br>SITE.<br>NEXT.</h4><span>Tell us on WhatsApp</span></div></div></div><div class="cfoot"><div class="a"><div class="pname">Your portfolio</div><span class="cgo">CHAT ↗</span></div></div></a>`;
 
-$('team').innerHTML=TEAM.map((m,i)=>`<a class="mem" href="${esc(m[2])}" target="_blank" rel="noopener" data-cur="IN"><div class="av" style="--g:${grad(i)}">${esc(m[0].replace(/[^A-Za-z ]/g,'').trim()[0])}<img src="${esc(m[3])}" alt="${esc(m[0])}" loading="lazy" onerror="this.remove()"></div><h4>${esc(m[0])}</h4><small>${esc(m[1])} · LinkedIn ↗</small></a>`).join('');
+/* frames: scale a 1280x800 desktop page exactly to the frame width */
+const ro=new ResizeObserver(es=>es.forEach(e=>e.target.style.setProperty('--s',(e.contentRect.width/1280).toFixed(4))));
+const watch=root=>root.querySelectorAll('.fview').forEach(v=>ro.observe(v));
+watch($('railWorkIn'));watch($('railStuIn'));
+
+/* team marquee */
+const slug=li=>li.split('/in/')[1].replace(/\/$/,'');
+const SUITS=['♠','♥','♦','♣'];
+function faceErr(img){const a=JSON.parse(img.dataset.srcs),k=(+img.dataset.k||0)+1;if(k<a.length){img.dataset.k=k;img.src=a[k]}else img.remove()}
+const faceSrcs=m=>{const s=slug(m.li);return [m.img,'faces/'+s+'.jpg','faces/'+s+'.jpeg','faces/'+s+'.png','faces/'+s+'.webp','https://unavatar.io/linkedin/'+s].filter(Boolean)};
+const ROLE_ABOUT={'Founding Member':'Founding member of WHY Z?. Developer behind several of the projects and the portfolio featured on this site.','CTO':'CTO of WHY Z?. Mechanical engineer and automotive enthusiast who worked on a Formula Kart with Team Falcon Racing.','Chief Research Lead':'Chief Research Lead at WHY Z?, driving the research behind what we build.','Chief Design Lead':'Chief Design Lead at WHY Z?, shaping how our products look and feel.','Technical Lead':'Technical Lead at WHY Z?, building and shipping client projects.','Chief Management':'Chief Management in the WHY Z? Crunch Squad, keeping projects and people on track.','Market Research':'Market Research in the WHY Z? Crunch Squad, studying what clients and users need.','Tech':'Tech member of the WHY Z? Crunch Squad, building software for clients.','Intern':'Intern at WHY Z?, building real projects with the team.'};
+const memHTML=(m,i)=>{const a=faceSrcs(m),s=SUITS[i%4],ab=m.a||ROLE_ABOUT[m.r]||'';return `<div class="mem" tabindex="0" role="button" aria-label="${esc(m.n)}, ${esc(m.r)}. Turn the card" data-li="${esc(m.li)}" data-cur="TURN"><div class="fc3"><div class="face front" style="--g:${grad(i)}"><span class="idx">${s}</span><span class="idx b">${s}</span><h4 class="nm">${esc(m.n)}</h4><span class="rl">${esc(m.r)}</span><span class="tp">Hover or tap to turn</span></div><div class="face back" style="--g:${grad(i)}"><span class="ini">${esc(m.n.trim()[0])}</span><img src="${esc(a[0])}" data-srcs="${esc(JSON.stringify(a))}" alt="${esc(m.n)}" loading="lazy" onerror="faceErr(this)"><div class="bk"><b>${esc(m.n)}</b><em>${esc(m.r)}</em><p>${esc(ab)}</p><button type="button" class="go">Open LinkedIn ↗</button></div></div></div></div>`};
+const rowHTML=list=>{let a=list.slice();while(a.length<14)a=a.concat(list);const s=a.map(memHTML).join('');return s+s};
+$('rowA').innerHTML=rowHTML(TEAM);$('rowB').innerHTML=rowHTML(INTERNS);
+const GO='Open LinkedIn ↗';
+document.addEventListener('click',e=>{
+  const go=e.target.closest('.go');
+  if(go){e.stopPropagation();const m=go.closest('.mem');
+    if(go.classList.contains('armed')){clearTimeout(go._t);go.classList.remove('armed');go.textContent=GO;window.open(m.dataset.li,'_blank','noopener')}
+    else{go.classList.add('armed');go.textContent='Tap again to confirm ✓';go._t=setTimeout(()=>{go.classList.remove('armed');go.textContent=GO},3500)}
+    return}
+  const m=e.target.closest('.mem'),was=m&&m.classList.contains('flip');
+  document.querySelectorAll('.mem.flip').forEach(x=>x.classList.remove('flip'));
+  if(m&&!was)m.classList.add('flip');
+});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('mem')){e.preventDefault();e.target.click()}});
 
 document.querySelectorAll('.wa-link').forEach(a=>a.href=waLink(a.dataset.msg||'Hi WHY Z?'));
 const stars=$('stars');for(let i=0;i<90;i++){const s=document.createElement('span');s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*62}%;animation-delay:${Math.random()*4}s;opacity:${.3+Math.random()*.7}`;stars.appendChild(s)}
@@ -367,11 +483,11 @@ const drawer=$('drawer'),veil=$('veil');
 function openItem(it,g,i){
   const scr=it.screens?`<div class="screens">${MS.map((s,k)=>`<img src="${MB}mausam${k+1}.png" alt="MAUSAM — ${s}" loading="lazy" onerror="this.remove()">`).join('')}</div>`:'';
   const msg=`Hi WHY Z?, I saw ${it.client} — ${it.name} on your site. I want something like this built.`;
-  drawer.innerHTML=`<div class="d-hero" style="--g:${grad(i+(g==='stu'?2:0))}">${it.noshot?'':`<img src="${esc(it.img||shot(it.url))}" alt="" onerror="this.remove()">`}<button class="d-x" id="dx" aria-label="Close">×</button></div>
-  <div class="d-body"><span class="mono" style="color:#ffb347">${esc(it.tag)}</span><h3>${esc(it.client)}</h3><h4>${esc(it.name)}</h4>${it.sih?`<span class="badge">${esc(it.sih)}</span>`:''}<p>${esc(it.desc)}</p><div class="d-metric">${esc(it.metric)}<br>What it shows — ${esc(it.shows)}</div>${scr}
-  <div class="d-btns"><a class="btn fill" href="${esc(it.url)}" target="_blank" rel="noopener">Open live ↗</a>${it.app?`<a class="btn" href="${esc(it.app)}" target="_blank" rel="noopener">Try the mobile app ↗</a>`:''}<a class="btn" href="${waLink(msg)}" target="_blank" rel="noopener">Build one like this ↗</a></div></div>`;
+  drawer.innerHTML=`<div class="d-top" style="--g:${grad(i+(g==='stu'?2:0))}"><button class="d-x" id="dx" aria-label="Close">×</button>${frameHTML(it)}</div>
+  <div class="d-body"><span class="mono" style="color:#ffb347">${esc(it.prog)}</span><h3>${esc(it.client)}</h3><h4>${esc(it.name)}</h4>${it.sih?`<span class="badge">${esc(it.sih)}</span>`:''}<p>${esc(it.desc)}</p><div class="d-metric">${esc(it.metric)}<br>What it shows — ${esc(it.shows)}</div>${scr}
+  <div class="d-btns"><a class="btn fill" href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.cta||'Open live ↗')}</a><a class="btn" href="${waLink(msg)}" target="_blank" rel="noopener">Build one like this ↗</a></div></div>`;
   drawer.classList.add('show');veil.classList.add('show');drawer.setAttribute('aria-hidden','false');drawer.scrollTop=0;window.lenis&&lenis.stop();
-  $('dx').onclick=closeDrawer;
+  watch(drawer);$('dx').onclick=closeDrawer;
 }
 function closeDrawer(){drawer.classList.remove('show');veil.classList.remove('show');drawer.setAttribute('aria-hidden','true');window.lenis&&lenis.start()}
 veil.onclick=closeDrawer;document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeDrawer();$('bot').classList.remove('show')}});
