@@ -137,7 +137,7 @@ h1 em{font-style:italic;color:#ffc25a}
 .fyp .chips span{border-color:rgba(255,255,255,.55)}
 
 /* team marquee */
-.teamsec{min-height:100svh;padding:100px 0 50px;display:flex;flex-direction:column;justify-content:center;overflow:hidden;background:linear-gradient(180deg,var(--bg),#150c26 50%,var(--bg))}
+.teamsec{min-height:100svh;padding:100px 0 50px;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
 .mlabel{display:flex;justify-content:space-between;width:min(1320px,calc(100% - 48px));margin:0 auto 14px;color:var(--mut)}
 .mlabel a{color:#ffb347;border-bottom:1px solid #ffb347}
 .mwrap{overflow:hidden;margin-bottom:34px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
@@ -227,6 +227,49 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .d-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}.d-btns .btn{border-color:var(--cream);color:var(--cream)}.d-btns .btn.fill{background:var(--cream);color:#000}
 .screens{display:flex;gap:10px;overflow-x:auto;padding:6px 0 14px;margin-top:18px}.screens img{height:340px;border-radius:14px;border:1px solid var(--line);flex:none}
 
+/* ===== effects ===== */
+html{background:var(--bg)}
+body{background:transparent}
+main,footer{position:relative;z-index:1}
+#glow{z-index:2}
+#sunbg{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.55;transition:background .2s linear}
+/* 5 flashlight */
+.flash{position:absolute;left:0;right:0;top:13vh;z-index:2;display:flex;flex-wrap:wrap;justify-content:center;gap:0 3vw;padding:0 4vw;pointer-events:none;font:500 clamp(40px,8.4vw,140px)/1.02 var(--serif);letter-spacing:-.04em;text-align:center;color:#fff4e3;-webkit-mask-image:radial-gradient(circle 250px at var(--fx,-999px) var(--fy,-999px),#000 0,rgba(0,0,0,.65) 52%,transparent 100%);mask-image:radial-gradient(circle 250px at var(--fx,-999px) var(--fy,-999px),#000 0,rgba(0,0,0,.65) 52%,transparent 100%)}
+.flash span{white-space:nowrap}.flash span:nth-child(even){font-style:italic;color:#ffc25a}
+.hero:before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(circle 280px at var(--fx,-999px) var(--fy,-999px),rgba(255,244,227,.26),transparent 70%)}
+.flashhint{position:absolute;top:104px;left:0;right:0;text-align:center;z-index:3;color:rgba(255,255,255,.7);pointer-events:none}
+@media(hover:none){.flash{-webkit-mask-image:none;mask-image:none;opacity:.28}.hero:before{display:none}}
+/* 6 pour scroll */
+.pour{position:relative;display:block}
+.pour .base,.pour .base em{color:rgba(246,239,230,.17);background:none;-webkit-text-fill-color:rgba(246,239,230,.17)}
+.pour .fill{position:absolute;inset:0;background:linear-gradient(0deg,#ffc25a 0%,#ff7a3c 35%,#e0357a 70%,#fff4e3 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;clip-path:inset(calc((1 - var(--p,0))*100%) 0 0 0)}
+.pour .fill em{background:none;color:transparent;-webkit-text-fill-color:transparent}
+.contact .pour{font-size:clamp(44px,6.4vw,104px);line-height:.95;font-weight:500;font-family:var(--serif);letter-spacing:-.045em;margin:0}
+.callbtn{margin-top:30px;border-color:#fff4e3}
+/* 7 photo trail */
+#trail{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
+.tt{position:absolute;width:150px;height:190px;margin:-95px 0 0 -75px;border-radius:16px;overflow:hidden;background:var(--g);display:grid;place-items:center;font:500 24px/1 var(--serif);text-align:center;padding:10px;border:1px solid rgba(255,255,255,.4);box-shadow:0 20px 50px -15px rgba(0,0,0,.7);animation:tt 1.2s cubic-bezier(.2,.7,.2,1) forwards}
+.tt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@keyframes tt{0%{opacity:0;transform:translate3d(0,24px,0) scale(.6) rotate(var(--rot))}16%{opacity:1}100%{opacity:0;transform:translate3d(0,-56px,0) scale(1) rotate(var(--rot))}}
+/* 8 follow text */
+#ftext{position:fixed;left:0;top:0;pointer-events:none;z-index:299;display:none;transition:opacity .25s}
+body.fine #ftext{display:block}body.ishot #ftext{opacity:0}
+#ftext span{position:absolute;left:0;top:0;font:500 10px var(--mono);color:#ffb347;white-space:pre;text-shadow:0 1px 8px rgba(0,0,0,.7)}
+/* collaborated with */
+.orgs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.org{border-radius:24px;padding:clamp(22px,2.4vw,32px);display:flex;flex-direction:column;transition:transform .5s,border-color .5s}
+.org:hover{transform:translateY(-6px);border-color:#ffb347}
+.org h3{font:500 clamp(34px,3.6vw,56px)/.92 var(--serif);letter-spacing:-.04em;margin:14px 0 10px}
+.org p{color:var(--mut);line-height:1.5;margin:0;font-size:14px}
+.org .links{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.org .btn{padding:11px 15px;font-size:11px}
+.ppl{margin-top:auto;padding-top:22px}.ppl .mono{color:var(--mut);display:block;margin-bottom:8px}
+.ppl a{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-top:1px solid var(--line);transition:padding .3s,color .3s}.ppl a:hover{padding-left:10px;color:#ffb347}.ppl b{font-weight:500;font-size:17px;letter-spacing:-.02em}.ppl i{font-style:normal}
+@media(max-width:1000px){.orgs{grid-template-columns:1fr 1fr}}@media(max-width:640px){.orgs{grid-template-columns:1fr}}
+/* 10 liquid glass everywhere */
+.btn:not(.fill),.fab.ask,#bot,.org,.follow a,.flow span,.pillar,.chips span{background:linear-gradient(135deg,rgba(255,255,255,.17),rgba(255,255,255,.04));-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);border:1px solid rgba(255,255,255,.26);box-shadow:inset 0 1px 0 rgba(255,255,255,.42),inset 0 -1px 0 rgba(255,255,255,.08),0 10px 30px -14px rgba(0,0,0,.5)}
+.fab.ask{color:var(--cream)}
+#bot{background:linear-gradient(135deg,rgba(44,24,76,.84),rgba(21,12,38,.8))}
+.btn.ghost:hover,.org .btn:hover{background:#fff4e3;color:#000}
 .d-top{position:relative;background:var(--g);padding:74px clamp(22px,4vw,48px) 30px}
 .d-top .d-x{top:18px;right:18px}
 .d-body{margin-top:0;padding-top:30px}
@@ -237,7 +280,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </style>
 </head>
 <body>
-<div id="glow"></div><div id="dot"></div><div id="ring"><span id="curLabel">VIEW</span></div>
+<div id="sunbg"></div><div id="glow"></div><div id="trail"></div><div id="ftext"></div><div id="dot"></div><div id="ring"><span id="curLabel">VIEW</span></div>
 
 <header class="nav" id="nav"><div class="navin">
  <a href="#top" class="brand" aria-label="WHY Z? home"><svg viewBox="0 0 180 180"><rect width="180" height="180" fill="#fff"/><text x="28" y="116" font-family="Arial,Helvetica,sans-serif" font-size="116" font-weight="900" fill="#0b0b0b">?</text><text x="86" y="145" font-family="Arial,Helvetica,sans-serif" font-size="82" font-weight="900" fill="#ff711e">Z</text></svg>WHY Z?</a>
@@ -253,6 +296,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <svg viewBox="0 0 1440 300" preserveAspectRatio="none"><path fill="#1f0b36" d="M0 200 C220 130 380 240 620 170 S980 110 1180 190 S1380 150 1440 180 V300 H0Z"/></svg>
   <svg viewBox="0 0 1440 300" preserveAspectRatio="none"><path fill="#0d0817" d="M0 220 C260 170 420 260 700 210 S1100 170 1260 230 S1400 210 1440 220 V300 H0Z"/></svg>
  </div>
+ <div class="flash" aria-hidden="true"><span>SaaS</span><span>AI agents</span><span>Automation</span><span>Hardware software</span></div>
+ <div class="mono flashhint">Move your cursor — light up the sky</div>
  <div class="wrap hero-in">
   <div class="mono">WHY Z? — a student-powered software company · Chennai, India</div>
   <h1>WHY <em>Z?</em></h1>
@@ -266,7 +311,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <div class="marq"><div>SAAS <b>✳</b> AI AGENTS <b>✳</b> AUTOMATION <b>✳</b> HARDWARE BUSINESS SYSTEMS <b>✳</b> CUSTOM SOFTWARE <b>✳</b> FINAL-YEAR PROJECTS <b>✳</b> STUDENT PORTFOLIOS <b>✳</b> SAAS <b>✳</b> AI AGENTS <b>✳</b> AUTOMATION <b>✳</b> HARDWARE BUSINESS SYSTEMS <b>✳</b> CUSTOM SOFTWARE <b>✳</b> FINAL-YEAR PROJECTS <b>✳</b> STUDENT PORTFOLIOS <b>✳</b></div></div>
 
 <section id="build"><div class="wrap">
- <div class="head rv"><div class="mono">01 / Everything in software we do</div><h2>Software for<br>your <em>whole</em> business.</h2><p class="lead">Hover a line to open it. Pause on it and you'll see how it's delivered.</p></div>
+ <div class="head rv"><div class="mono">01 / Everything in software we do</div><h2>Software for<br>your <em>whole</em> business.</h2><p class="lead">Hover a line to open it. Pause on it and you'll see how it's delivered. Move around and our work trails your cursor.</p></div>
  <div id="svcList" class="rv"></div>
  <div class="flow rv"><span>Discover</span><b>→</b><span>Build</span><b>→</b><span>Deliver</span><b>→</b><span>Run monthly</span></div>
 </div></section>
@@ -319,16 +364,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </section>
 
 <section id="collab" style="padding:70px 0"><div class="wrap">
- <div class="head rv"><div class="mono">06 / Collaborated teams</div><h2>Teams we<br><em>build with.</em></h2><p class="lead">Ecosystem references also include Ashok Leyland and Ford.</p></div>
- <div class="collab rv">
-  <div class="col"><span class="mono">Collaborating team</span><h3>The Invincible Fire</h3><p>The team behind SHUDDH, our Smart India Hackathon waste-intelligence build.</p><div class="links"><a class="btn ghost" href="https://shuddh-main-2.vercel.app/about" target="_blank" rel="noopener" data-cur="OPEN">Website ↗</a><a class="btn ghost" href="https://www.linkedin.com/company/the-invincible-fire/" target="_blank" rel="noopener" data-cur="IN">LinkedIn ↗</a></div></div>
-  <div class="col"><span class="mono">Collaborating venture</span><h3>Sanghamitra Ventures</h3><p>Our venture partner, and the home of the WHY Z? internship hub.</p><div class="links"><a class="btn ghost" href="https://sanghamitra-xi.vercel.app/" target="_blank" rel="noopener" data-cur="OPEN">Website ↗</a><a class="btn ghost" href="https://www.linkedin.com/company/sanghamitra-ventures/" target="_blank" rel="noopener" data-cur="IN">LinkedIn ↗</a></div></div>
- </div>
+ <div class="head rv"><div class="mono">06 / Collaborated with</div><h2>Places &amp; people<br><em>we build with.</em></h2><p class="lead">The organisations we've worked with, and the important people behind each. Ecosystem references also include Ashok Leyland and Ford.</p></div>
+ <div class="orgs rv" id="orgGrid"></div>
  <div class="follow rv"><span class="mono">Follow on LinkedIn</span><a href="https://www.linkedin.com/company/yz-five/" target="_blank" rel="noopener">WHY Z? ↗</a><a href="https://www.linkedin.com/company/the-invincible-fire/" target="_blank" rel="noopener">The Invincible Fire ↗</a><a href="https://www.linkedin.com/company/sanghamitra-ventures/" target="_blank" rel="noopener">Sanghamitra Ventures ↗</a></div>
 </div></section>
 
 <section class="contact" id="contact"><div class="wrap cgrid">
- <div class="rv"><div class="mono" style="color:var(--mut);margin-bottom:20px">07 / Let's talk</div><h2>Tell us.<br><em>We build.</em></h2>
+ <div class="rv"><div class="mono" style="color:var(--mut);margin-bottom:20px">07 / Let's talk</div><h2 class="pour">Your dream software is just, just one call away. <em>Connect!</em></h2>
+  <a class="btn fill callbtn" href="tel:+919345994213" data-cur="CALL">Call +91 93459 94213 ↗</a>
   <div class="clinks mono"><a href="tel:+919345994213">+91 93459 94213</a><a href="mailto:sanghamitra.ventures@gmail.com">sanghamitra.ventures@gmail.com</a></div></div>
  <form class="wa rv" id="waForm">
   <input required name="name" placeholder="Your name">
@@ -407,6 +450,7 @@ const TEAM=[
  {n:'Samantha Janet R',r:'Technical Lead',li:L+'samantha-janet-r-644a1337b/'},
  {n:'Keerthiramanaa K M',r:'Technical Lead',li:L+'keerthiramanaa-km-a62259255/'},
  {n:'Prasanna',r:'Technical Lead',li:L+'prasanna01/'},
+ {n:'Benishaaloysius Pros',r:'Junior Tech',li:L+'benishaaloysius-pros-1ba125395/'},
  {n:'Sanjhana Selvakumar',r:'Chief Management',li:L+'sanjhana-selvakumar-3bb3a9327/',img:GH+'sanjhana_prf.jpeg'},
  {n:'Navya Siyyadula',r:'Chief Management',li:L+'navya-siyyadula-3ba91338b/'},
  {n:'Sujithra S V',r:'Chief Management',li:L+'sujithrasv/'},
@@ -452,7 +496,7 @@ const slug=li=>li.split('/in/')[1].replace(/\/$/,'');
 const SUITS=['♠','♥','♦','♣'];
 function faceErr(img){const a=JSON.parse(img.dataset.srcs),k=(+img.dataset.k||0)+1;if(k<a.length){img.dataset.k=k;img.src=a[k]}else img.remove()}
 const faceSrcs=m=>{const s=slug(m.li);return [m.img,'faces/'+s+'.jpg','faces/'+s+'.jpeg','faces/'+s+'.png','faces/'+s+'.webp','https://unavatar.io/linkedin/'+s].filter(Boolean)};
-const ROLE_ABOUT={'Founding Member':'Founding member of WHY Z?. Developer behind several of the projects and the portfolio featured on this site.','CTO':'CTO of WHY Z?. Mechanical engineer and automotive enthusiast who worked on a Formula Kart with Team Falcon Racing.','Chief Research Lead':'Chief Research Lead at WHY Z?, driving the research behind what we build.','Chief Design Lead':'Chief Design Lead at WHY Z?, shaping how our products look and feel.','Technical Lead':'Technical Lead at WHY Z?, building and shipping client projects.','Chief Management':'Chief Management in the WHY Z? Crunch Squad, keeping projects and people on track.','Market Research':'Market Research in the WHY Z? Crunch Squad, studying what clients and users need.','Tech':'Tech member of the WHY Z? Crunch Squad, building software for clients.','Intern':'Intern at WHY Z?, building real projects with the team.'};
+const ROLE_ABOUT={'Founding Member':'Founding member of WHY Z?. Developer behind several of the projects and the portfolio featured on this site.','CTO':'CTO of WHY Z?. Mechanical engineer and automotive enthusiast who worked on a Formula Kart with Team Falcon Racing.','Chief Research Lead':'Chief Research Lead at WHY Z?, driving the research behind what we build.','Chief Design Lead':'Chief Design Lead at WHY Z?, shaping how our products look and feel.','Technical Lead':'Technical Lead at WHY Z?, building and shipping client projects.','Chief Management':'Chief Management in the WHY Z? Crunch Squad, keeping projects and people on track.','Market Research':'Market Research in the WHY Z? Crunch Squad, studying what clients and users need.','Junior Tech':'Junior Tech at WHY Z?, building and shipping with the core team.','Tech':'Tech member of the WHY Z? Crunch Squad, building software for clients.','Intern':'Intern at WHY Z?, building real projects with the team.'};
 const memHTML=(m,i)=>{const a=faceSrcs(m),s=SUITS[i%4],ab=m.a||ROLE_ABOUT[m.r]||'';return `<div class="mem" tabindex="0" role="button" aria-label="${esc(m.n)}, ${esc(m.r)}. Turn the card" data-li="${esc(m.li)}" data-cur="TURN"><div class="fc3"><div class="face front" style="--g:${grad(i)}"><span class="idx">${s}</span><span class="idx b">${s}</span><h4 class="nm">${esc(m.n)}</h4><span class="rl">${esc(m.r)}</span><span class="tp">Hover or tap to turn</span></div><div class="face back" style="--g:${grad(i)}"><span class="ini">${esc(m.n.trim()[0])}</span><img src="${esc(a[0])}" data-srcs="${esc(JSON.stringify(a))}" alt="${esc(m.n)}" loading="lazy" onerror="faceErr(this)"><div class="bk"><b>${esc(m.n)}</b><em>${esc(m.r)}</em><p>${esc(ab)}</p><button type="button" class="go">Open LinkedIn ↗</button></div></div></div></div>`};
 const rowHTML=list=>{let a=list.slice();while(a.length<14)a=a.concat(list);const s=a.map(memHTML).join('');return s+s};
 $('rowA').innerHTML=rowHTML(TEAM);$('rowB').innerHTML=rowHTML(INTERNS);
@@ -522,7 +566,7 @@ let mx=innerWidth/2,my=innerHeight/2,gx=mx,gy=my,rx=mx,ry=my,px=0,py=0,tx=0,ty=0
 const dot=$('dot'),ring=$('ring'),glow=$('glow'),label=$('curLabel'),hero=$('hero');
 if(FINE){document.body.classList.add('fine')}
 addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;tx=(mx/innerWidth-.5)*2;ty=(my/innerHeight-.5)*2});
-document.addEventListener('mouseover',e=>{const h=e.target.closest('[data-cur]');if(h){label.textContent=h.dataset.cur;ring.classList.add('hot')}else ring.classList.remove('hot')});
+document.addEventListener('mouseover',e=>{const h=e.target.closest('[data-cur]');if(h){label.textContent=h.dataset.cur;ring.classList.add('hot');document.body.classList.add('ishot')}else{ring.classList.remove('hot');document.body.classList.remove('ishot')}});
 
 const rails=[['railWork','pgWork'],['railStu','pgStu']].map(([r,p])=>({el:$(r),pg:$(p),on:false,target:0}));
 rails.forEach(R=>{
@@ -537,10 +581,55 @@ function loop(){
     gx+=(mx-gx)*.07;gy+=(my-gy)*.07;glow.style.transform=`translate3d(${gx}px,${gy}px,0)`;
     px+=(tx-px)*.06;py+=(ty-py)*.06;hero.style.setProperty('--mx',px.toFixed(3));hero.style.setProperty('--my',py.toFixed(3));
     rails.forEach(R=>{if(R.on){R.el.scrollLeft+=(R.target-R.el.scrollLeft)*.07}});
+    const hr=hero.getBoundingClientRect();hero.style.setProperty('--fx',(rx-hr.left).toFixed(1)+'px');hero.style.setProperty('--fy',(ry-hr.top).toFixed(1)+'px');
+    let tx2=mx+30,ty2=my+26;FL.forEach((l,i)=>{const k=Math.max(.1,.42-i*.02);l.x+=(tx2-l.x)*k;l.y+=(ty2-l.y)*k;l.el.style.transform=`translate3d(${l.x}px,${l.y}px,0)`;tx2=l.x+8;ty2=l.y});
   }
+  pours.forEach(el=>{const r=el.getBoundingClientRect(),t=clamp((innerHeight*.92-r.top)/(r.height+innerHeight*.3),0,1);el._p+=(t-el._p)*.1;el.style.setProperty('--p',el._p.toFixed(3))});
   requestAnimationFrame(loop);
 }
 requestAnimationFrame(loop);
+
+/* ===== NEW: collaborators, pour, follow text, photo trail, sunset scroll ===== */
+const LI='https://www.linkedin.com/';
+const ORGS=[
+ {n:'GDC, IIT Madras',links:[['Website','https://gdciitm.org/']],ppl:[['Raghuttama Rao',LI+'in/raghuttama-rao-350b072/'],['Anand K V',LI+'in/anand-kv-8288842/']]},
+ {n:'SSN iFound',links:[['LinkedIn',LI+'company/ssnifound/posts/?feedView=all']],ppl:[['T S Giridharan',LI+'in/t-s-giridharan/'],['Boniface Pascal Raj',LI+'in/bonifacepascalraj/']]},
+ {n:'EAI',links:[['Website','https://www.eai.in/']],ppl:[['Narasimhan Santhanam',LI+'in/narasimhan-santhanam/']]},
+ {n:'Sammati Consultation',links:[['Website','https://www.sammaticonsulting.com/']],ppl:[['Sriram Veeraraghavan',LI+'in/sriram-veeraraghavan-4924b9/']]},
+ {n:'Carbon Loops',links:[['Website','https://carbonloops.com/']],ppl:[['Kern Agrawal',LI+'in/kern-agrawal-66104623/']]},
+ {n:'IIT Madras Research Park',links:[['LinkedIn',LI+'company/iitmrp/posts/?feedView=all']],ppl:[['Satyanarayanan Seshadri','https://wsai.iitm.ac.in/faculty/satyanarayanan_seshadri/']]},
+ {n:'The Invincible Fire',t:'Collaborating team',d:'The team behind SHUDDH, our Smart India Hackathon waste-intelligence build.',links:[['Website','https://shuddh-main-2.vercel.app/about'],['LinkedIn',LI+'company/the-invincible-fire/']],ppl:[]},
+ {n:'Sanghamitra Ventures',t:'Collaborating venture',d:'Our venture partner, and the home of the WHY Z? internship hub.',links:[['Website','https://sanghamitra-xi.vercel.app/'],['LinkedIn',LI+'company/sanghamitra-ventures/']],ppl:[]}
+];
+$('orgGrid').innerHTML=ORGS.map((o,i)=>`<div class="org"><span class="mono">${pad(i+1)} / ${esc(o.t||'Collaborated with')}</span><h3>${esc(o.n)}</h3>${o.d?`<p>${esc(o.d)}</p>`:''}<div class="links">${o.links.map(l=>`<a class="btn" href="${esc(l[1])}" target="_blank" rel="noopener" data-cur="OPEN">${l[0]} ↗</a>`).join('')}</div>${o.ppl.length?`<div class="ppl"><span class="mono">Important people</span>${o.ppl.map(q=>`<a href="${esc(q[1])}" target="_blank" rel="noopener" data-cur="OPEN"><b>${esc(q[0])}</b><i>↗</i></a>`).join('')}</div>`:''}</div>`).join('');
+
+/* pour scroll: text fills like liquid as you scroll */
+document.querySelectorAll('.pour').forEach(el=>{const html=el.innerHTML;el.innerHTML=`<span class="base">${html}</span><span class="fill" aria-hidden="true">${html}</span>`;el._p=0});
+const pours=[...document.querySelectorAll('.pour')];
+
+/* follow text */
+const FL=[];
+if(FINE){const ftx=$('ftext');[...'LET\u2019S BUILD \u2733 WHY Z?'].forEach(c=>{const s=document.createElement('span');s.textContent=c;ftx.appendChild(s);FL.push({el:s,x:mx,y:my})})}
+
+/* photo trail in the Build section */
+const trail=$('trail');let lx=-999,ly=-999;
+const TRAIL=[...MS.map((s,k)=>({img:MB+`mausam${k+1}.png`,t:'MAUSAM'})),{img:GH+'sayantani_prf.png',t:'WHY Z?'},{img:GH+'sarvajeeth_prf.jpeg',t:'WHY Z?'},{img:GH+'sanjhana_prf.jpeg',t:'WHY Z?'},...WORK.map(w=>({t:w.client}))];
+addEventListener('pointermove',e=>{
+  if(!FINE)return;const r=$('build').getBoundingClientRect();
+  if(e.clientY<r.top||e.clientY>r.bottom)return;
+  if(Math.hypot(e.clientX-lx,e.clientY-ly)<120)return;lx=e.clientX;ly=e.clientY;
+  const it=TRAIL[Math.floor(Math.random()*TRAIL.length)],d=document.createElement('div');
+  d.className='tt';d.style.cssText=`left:${lx}px;top:${ly}px;--rot:${(Math.random()*16-8).toFixed(1)}deg;--g:${grad(Math.floor(Math.random()*5))}`;
+  d.innerHTML=`${esc(it.t)}${it.img?`<img src="${esc(it.img)}" alt="" onerror="this.remove()">`:''}`;
+  trail.appendChild(d);d.addEventListener('animationend',()=>d.remove());
+  while(trail.children.length>14)trail.firstChild.remove();
+});
+
+/* sunset scroll: the page backdrop moves from dusk to horizon glow */
+const SB=[[[13,8,23],[26,11,59]],[[26,11,59],[91,26,107]],[[58,16,96],[196,58,106]],[[122,31,122],[255,122,60]],[[42,18,80],[255,194,90]]];
+function sunset(){const d=document.documentElement,max=d.scrollHeight-innerHeight,p=max>0?clamp(scrollY/max,0,1):0,f=p*(SB.length-1),i=Math.min(SB.length-2,Math.floor(f)),t=f-i,mix=(a,b)=>a.map((v,k)=>Math.round(v+(b[k]-v)*t));
+  $('sunbg').style.background=`linear-gradient(180deg,rgb(${mix(SB[i][0],SB[i+1][0])}),rgb(${mix(SB[i][1],SB[i+1][1])}))`}
+addEventListener('scroll',sunset,{passive:true});addEventListener('resize',sunset);addEventListener('load',sunset);sunset();
 
 /* nav + reveal */
 const nav=$('nav');addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>60),{passive:true});
