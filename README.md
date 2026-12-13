@@ -15,6 +15,18 @@
 
 **WHY Z?** connects student builders, startups and companies through:
 
+WHY YZ? is an IIT Madras-incubated venture connecting emerging talent with startups, businesses and real-world opportunities.
+
+We work at the intersection of technology, innovation and execution — bringing together students, founders and industry professionals to take ideas beyond the drawing board.
+
+From building products and developing prototypes to solving business challenges and advancing research, we create environments where people work on real problems, take ownership and deliver outcomes.
+
+Our network spans technology, engineering, research, product development and entrepreneurship. We connect talent with projects, mentorship and industry exposure, while helping startups access the people and capabilities they need to move faster.
+
+We believe potential should not remain potential. It should translate into work, capability and impact.
+
+WHY YZ? — Where ambition meets execution.
+
 ```text
 REAL PROBLEMS
       ↓
