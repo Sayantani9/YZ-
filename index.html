@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>WHY Z? — Software, AI agents & automation by Gen-Z builders</title>
-<meta name="description" content="WHY Z? is a student-powered software company: SaaS, custom software, AI agents, automation, hardware-business systems, portfolios and final-year projects.">
+<meta name="description" content="WHY Z? is a software company: SaaS, custom software, AI agents, automation, hardware-business systems, portfolios and final-year projects.">
 <meta name="theme-color" content="#0d0817">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap">
@@ -46,12 +46,12 @@ body.fine #dot,body.fine #ring{display:flex}
 .stars,.sun,.hills{position:absolute;inset:0;pointer-events:none}
 .stars span{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;animation:tw 4s ease-in-out infinite}
 @keyframes tw{50%{opacity:.15}}
-.stars{transform:translate3d(calc(var(--mx,0)*-8px),calc(var(--my,0)*-6px),0)}
-.sun i{position:absolute;left:50%;bottom:-18vw;width:56vw;height:56vw;margin-left:-28vw;border-radius:50%;background:radial-gradient(circle,#fff6d0 0%,#ffd47a 22%,#ff9a45 45%,rgba(255,122,60,0) 70%);transform:translate3d(calc(var(--mx,0)*-34px),calc(var(--my,0)*-20px),0);animation:breathe 9s ease-in-out infinite}
-@keyframes breathe{50%{transform:translate3d(calc(var(--mx,0)*-34px),calc(var(--my,0)*-20px - 14px),0) scale(1.04)}}
+.stars,.sun i,.hills svg,.hero-in{will-change:transform}
+.sun i{position:absolute;left:50%;bottom:-18vw;width:56vw;height:56vw;margin-left:-28vw;border-radius:50%;background:radial-gradient(circle,#fff6d0 0%,#ffd47a 22%,#ff9a45 45%,rgba(255,122,60,0) 70%)}
+
 .hills svg{position:absolute;left:-3%;width:106%;bottom:0;height:34%}
-.hills svg:nth-child(1){height:44%;transform:translate3d(calc(var(--mx,0)*-22px),0,0)}.hills svg:nth-child(2){height:34%;transform:translate3d(calc(var(--mx,0)*-12px),0,0)}.hills svg:nth-child(3){height:22%;transform:translate3d(calc(var(--mx,0)*-5px),0,0)}
-.hero-in{position:relative;z-index:3;padding:0 0 11vh;transform:translate3d(calc(var(--mx,0)*10px),calc(var(--my,0)*6px),0)}
+.hills svg:nth-child(1){height:44%}.hills svg:nth-child(2){height:34%}.hills svg:nth-child(3){height:22%}
+.hero-in{position:relative;z-index:3;padding:0 0 11vh}
 .hero .mono{margin-bottom:10px;color:rgba(255,255,255,.8)}
 h1{font:500 clamp(104px,25vw,430px)/.78 var(--serif);letter-spacing:-.07em;margin:0;color:#fff4e3;text-shadow:0 10px 80px rgba(120,20,90,.45)}
 h1 em{font-style:italic;color:#ffc25a}
@@ -96,20 +96,21 @@ h1 em{font-style:italic;color:#ffc25a}
 .flag ul{list-style:none;margin:0;padding:0}.flag li{padding:16px 0;border-top:1px solid var(--line);line-height:1.4}.flag li b{color:#ffb347;font-weight:600}
 
 /* horizontal rails */
-.hscroll{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;padding:10px 0 34px}.hscroll::-webkit-scrollbar{display:none}
+.hscroll{overflow:hidden;padding:10px 0 34px}
+@media(hover:none){.hscroll{overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}.hscroll::-webkit-scrollbar{display:none}.card{scroll-snap-align:center}}
 .rail{display:flex;align-items:flex-start;gap:22px;padding:0 max(24px,calc((100vw - 1320px)/2));width:max-content}
 .card{position:relative;flex:none;display:block;width:clamp(340px,36vw,580px);container-type:inline-size;border-radius:26px;padding:22px;background:var(--g);overflow:hidden;isolation:isolate;color:#fff;cursor:pointer;transition:transform .6s cubic-bezier(.2,.7,.2,1),box-shadow .6s}
 .card:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(13,8,23,.1),rgba(13,8,23,.55))}
-.card:hover{transform:translateY(-10px);box-shadow:0 40px 90px -30px rgba(255,122,60,.6)}
+.card:hover{transform:translateY(-8px);box-shadow:0 22px 44px -26px rgba(255,122,60,.55)}
 .chead{height:92px}
 .client{font:500 clamp(26px,8.2cqw,56px)/1 var(--serif);letter-spacing:-.04em;margin:0;white-space:nowrap;text-shadow:0 4px 30px rgba(0,0,0,.35)}
 .csub{display:flex;justify-content:space-between;gap:10px;margin-top:12px;font:10px var(--mono);text-transform:uppercase;letter-spacing:.06em;opacity:.92}
 .frame{border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.3);box-shadow:0 24px 60px -24px rgba(0,0,0,.75);background:#0d0817}
-.fbar{height:30px;display:flex;align-items:center;gap:6px;padding:0 12px;background:linear-gradient(135deg,rgba(255,255,255,.3),rgba(255,255,255,.1));-webkit-backdrop-filter:blur(14px) saturate(170%);backdrop-filter:blur(14px) saturate(170%);border-bottom:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.45)}
+.fbar{height:30px;display:flex;align-items:center;gap:6px;padding:0 12px;background:linear-gradient(135deg,rgba(255,255,255,.3),rgba(255,255,255,.1));border-bottom:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.45)}
 .fbar i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.6);flex:none}
 .furl{margin-left:8px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:9px var(--mono);background:rgba(0,0,0,.28);border-radius:99px;padding:4px 10px;color:rgba(255,255,255,.88)}
 .fview{position:relative;aspect-ratio:16/10;overflow:hidden;container-type:inline-size;background:linear-gradient(135deg,#1a0b3b,#3a1060)}
-.fview:before{content:"LOADING PREVIEW";position:absolute;inset:0;display:grid;place-items:center;font:10px var(--mono);letter-spacing:.12em;color:rgba(255,255,255,.45)}
+.fview:before{content:attr(data-ph);position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:0 6cqw;font:500 8cqw/1 var(--serif);letter-spacing:-.03em;color:rgba(255,255,255,.5)}
 .fview iframe{position:absolute;left:0;top:0;width:1280px;height:800px;border:0;background:#fff;transform-origin:0 0;transform:scale(var(--s,.4));pointer-events:none;opacity:0;transition:opacity .6s}
 .fview iframe.ok{opacity:1}
 .phones{position:absolute;inset:0;display:flex;justify-content:center;gap:2.5cqw;padding:3.5cqw 4cqw;background:linear-gradient(160deg,#1a0b3b,#7a1f7a 60%,#ff7a3c)}
@@ -125,7 +126,7 @@ h1 em{font-style:italic;color:#ffc25a}
 .cfoot .b{opacity:0;transform:translateY(14px);font-size:12px;line-height:1.5;overflow:hidden;color:#fff}
 .cfoot .b em{display:block;font:10px var(--mono);color:#ffb347;font-style:normal;text-transform:uppercase;margin-top:6px}
 .card.dwell .a{opacity:0;transform:translateY(-14px)}.card.dwell .b{opacity:1;transform:none}
-.progress{height:2px;background:var(--line);width:min(1320px,calc(100% - 48px));margin:0 auto}.progress i{display:block;height:100%;width:0;background:var(--sun)}
+.progress{height:2px;background:var(--line);width:min(1320px,calc(100% - 48px));margin:0 auto}.progress i{display:block;height:100%;width:100%;background:var(--sun);transform:scaleX(0);transform-origin:0 0;will-change:transform}
 .railhint{display:flex;justify-content:space-between;width:min(1320px,calc(100% - 48px));margin:14px auto 0;color:var(--mut)}
 
 /* final-year */
@@ -140,7 +141,7 @@ h1 em{font-style:italic;color:#ffc25a}
 .teamsec{min-height:100svh;padding:100px 0 50px;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
 .mlabel{display:flex;justify-content:space-between;width:min(1320px,calc(100% - 48px));margin:0 auto 14px;color:var(--mut)}
 .mlabel a{color:#ffb347;border-bottom:1px solid #ffb347}
-.mwrap{overflow:hidden;margin-bottom:34px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.mwrap{position:relative;overflow:hidden;margin-bottom:34px}.mwrap:before,.mwrap:after{content:"";position:absolute;top:0;bottom:0;width:8%;z-index:5;pointer-events:none}.mwrap:before{left:0;background:linear-gradient(90deg,rgba(13,8,23,.95),transparent)}.mwrap:after{right:0;background:linear-gradient(270deg,rgba(13,8,23,.95),transparent)}.mrow{will-change:transform}
 .mrow{display:flex;gap:30px;width:max-content;padding:34px 23px;animation:mq 80s linear infinite}
 .mrow.rev{animation-direction:reverse;animation-duration:65s}
 .mwrap:hover .mrow{animation-play-state:paused}
@@ -232,13 +233,12 @@ html{background:var(--bg)}
 body{background:transparent}
 main,footer{position:relative;z-index:1}
 #glow{z-index:2}
-#sunbg{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.55;transition:background .2s linear}
-/* 5 flashlight */
-.flash{position:absolute;left:0;right:0;top:13vh;z-index:2;display:flex;flex-wrap:wrap;justify-content:center;gap:0 3vw;padding:0 4vw;pointer-events:none;font:500 clamp(40px,8.4vw,140px)/1.02 var(--serif);letter-spacing:-.04em;text-align:center;color:#fff4e3;-webkit-mask-image:radial-gradient(circle 250px at var(--fx,-999px) var(--fy,-999px),#000 0,rgba(0,0,0,.65) 52%,transparent 100%);mask-image:radial-gradient(circle 250px at var(--fx,-999px) var(--fy,-999px),#000 0,rgba(0,0,0,.65) 52%,transparent 100%)}
-.flash span{white-space:nowrap}.flash span:nth-child(even){font-style:italic;color:#ffc25a}
-.hero:before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(circle 280px at var(--fx,-999px) var(--fy,-999px),rgba(255,244,227,.26),transparent 70%)}
-.flashhint{position:absolute;top:104px;left:0;right:0;text-align:center;z-index:3;color:rgba(255,255,255,.7);pointer-events:none}
-@media(hover:none){.flash{-webkit-mask-image:none;mask-image:none;opacity:.28}.hero:before{display:none}}
+#sunbg{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.55}#sunbg i{position:absolute;inset:0;opacity:0;will-change:opacity}
+/* 5 flashlight: words light up where the cursor wanders */
+#flashes{position:fixed;inset:0;pointer-events:none;z-index:45;overflow:hidden}
+.fw{position:absolute;display:grid;place-items:center;width:var(--sz);height:var(--sz);margin:calc(var(--sz)/-2) 0 0 calc(var(--sz)/-2);border-radius:50%;background:radial-gradient(circle,rgba(255,244,227,.2),rgba(255,180,90,.07) 45%,transparent 70%);font:500 var(--fs)/1 var(--serif);letter-spacing:-.04em;color:#fff4e3;text-shadow:0 0 40px rgba(255,160,80,.75),0 2px 22px rgba(40,6,60,.6);white-space:nowrap;animation:fw 2.6s ease-out forwards}
+@keyframes fw{0%{opacity:0;transform:scale(.72)}22%{opacity:1}100%{opacity:0;transform:scale(1.12)}}
+.flashhint{position:absolute;top:110px;left:0;right:0;text-align:center;z-index:3;color:rgba(255,255,255,.7);pointer-events:none}
 /* 6 pour scroll */
 .pour{position:relative;display:block}
 .pour .base,.pour .base em{color:rgba(246,239,230,.17);background:none;-webkit-text-fill-color:rgba(246,239,230,.17)}
@@ -266,25 +266,46 @@ body.fine #ftext{display:block}body.ishot #ftext{opacity:0}
 .ppl a{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-top:1px solid var(--line);transition:padding .3s,color .3s}.ppl a:hover{padding-left:10px;color:#ffb347}.ppl b{font-weight:500;font-size:17px;letter-spacing:-.02em}.ppl i{font-style:normal}
 @media(max-width:1000px){.orgs{grid-template-columns:1fr 1fr}}@media(max-width:640px){.orgs{grid-template-columns:1fr}}
 /* 10 liquid glass everywhere */
-.btn:not(.fill),.fab.ask,#bot,.org,.follow a,.flow span,.pillar,.chips span{background:linear-gradient(135deg,rgba(255,255,255,.17),rgba(255,255,255,.04));-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);border:1px solid rgba(255,255,255,.26);box-shadow:inset 0 1px 0 rgba(255,255,255,.42),inset 0 -1px 0 rgba(255,255,255,.08),0 10px 30px -14px rgba(0,0,0,.5)}
+.btn:not(.fill),.org,.follow a,.flow span,.pillar,.chips span{background:linear-gradient(135deg,rgba(255,255,255,.14),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.24);box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+.fab.ask,#bot{background:linear-gradient(135deg,rgba(255,255,255,.17),rgba(255,255,255,.04));-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);border:1px solid rgba(255,255,255,.26);box-shadow:inset 0 1px 0 rgba(255,255,255,.42),0 10px 30px -14px rgba(0,0,0,.5)}
 .fab.ask{color:var(--cream)}
 #bot{background:linear-gradient(135deg,rgba(44,24,76,.84),rgba(21,12,38,.8))}
 .btn.ghost:hover,.org .btn:hover{background:#fff4e3;color:#000}
+/* ===== breathing room ===== */
+section{padding:clamp(110px,15vh,200px) 0}
+.head{margin-bottom:clamp(60px,9vh,110px)}
+.head .mono{margin-bottom:30px}
+.lead{margin-top:34px;line-height:1.55}
+.svc{padding:36px 0}
+.flow{margin-top:80px;gap:14px}
+.pillars{gap:24px;margin-bottom:24px}.pillar{padding:36px;min-height:230px}
+.flag{margin-top:24px}.flag>div{gap:60px;padding:clamp(30px,4.5vw,68px)}
+.rail{gap:36px;will-change:transform}
+.hscroll{padding:16px 0 54px}
+.card{padding:28px}.chead{height:108px}.cfoot{margin-top:26px;height:112px}
+.railhint{margin-top:22px}
+.fyp{margin-top:130px;padding:clamp(36px,6vw,96px)}
+.orgs{gap:24px}.org{padding:clamp(28px,3vw,42px)}.ppl{padding-top:30px}
+.follow{margin-top:46px}
+.teamsec{padding:140px 0 80px}.mwrap{margin-bottom:60px}.mlabel{margin-bottom:24px}.mrow{gap:40px}
+.cgrid{gap:100px}form.wa{gap:18px}
+.hero-in{padding-bottom:14vh}.hero-sub{margin-top:7vh;gap:48px}
+.marq{padding:32px 0}
 .d-top{position:relative;background:var(--g);padding:74px clamp(22px,4vw,48px) 30px}
 .d-top .d-x{top:18px;right:18px}
 .d-body{margin-top:0;padding-top:30px}
 .collab .btn:hover{background:var(--cream);color:#000}
 @media(max-width:900px){.collab{grid-template-columns:1fr}}
-\1 a:not(.pill){display:none}.pillars,.flag>div,.cgrid{grid-template-columns:1fr}section{padding:90px 0}.svc{grid-template-columns:40px 1fr 30px}.card{width:82vw}.hscroll{scroll-snap-type:x mandatory}.card{scroll-snap-align:center}.fab span{display:none}.fab{padding:14px}.hero-in{padding-bottom:14vh}}
+@media(max-width:900px){.navlinks a:not(.pill){display:none}.pillars,.flag>div,.cgrid{grid-template-columns:1fr}section{padding:90px 0}.svc{grid-template-columns:40px 1fr 30px}.card{width:82vw}.hscroll{scroll-snap-type:x mandatory}.card{scroll-snap-align:center}.fab span{display:none}.fab{padding:14px}.hero-in{padding-bottom:14vh}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<div id="sunbg"></div><div id="glow"></div><div id="trail"></div><div id="ftext"></div><div id="dot"></div><div id="ring"><span id="curLabel">VIEW</span></div>
+<div id="sunbg"></div><div id="glow"></div><div id="trail"></div><div id="flashes"></div><div id="ftext"></div><div id="dot"></div><div id="ring"><span id="curLabel">VIEW</span></div>
 
 <header class="nav" id="nav"><div class="navin">
  <a href="#top" class="brand" aria-label="WHY Z? home"><svg viewBox="0 0 180 180"><rect width="180" height="180" fill="#fff"/><text x="28" y="116" font-family="Arial,Helvetica,sans-serif" font-size="116" font-weight="900" fill="#0b0b0b">?</text><text x="86" y="145" font-family="Arial,Helvetica,sans-serif" font-size="82" font-weight="900" fill="#ff711e">Z</text></svg>WHY Z?</a>
- <nav class="navlinks mono"><a href="#build">Build</a><a href="#agent">AI Agent</a><a href="#work">Our work</a><a href="#students">Students</a><a href="#team">Team</a><a class="pill wa-link" data-msg="Hi WHY Z?, I'd like to talk about a project." target="_blank" rel="noopener">Chat on WhatsApp ↗</a></nav>
+ <nav class="navlinks mono"><a href="#build">Build</a><a href="#agent">AI Agent</a><a href="#work">Our work</a><a href="#students">Interns</a><a href="#team">Team</a><a class="pill wa-link" data-msg="Hi WHY Z?, I'd like to talk about a project." target="_blank" rel="noopener">Chat on WhatsApp ↗</a></nav>
 </div></header>
 
 <main id="top">
@@ -296,10 +317,9 @@ body.fine #ftext{display:block}body.ishot #ftext{opacity:0}
   <svg viewBox="0 0 1440 300" preserveAspectRatio="none"><path fill="#1f0b36" d="M0 200 C220 130 380 240 620 170 S980 110 1180 190 S1380 150 1440 180 V300 H0Z"/></svg>
   <svg viewBox="0 0 1440 300" preserveAspectRatio="none"><path fill="#0d0817" d="M0 220 C260 170 420 260 700 210 S1100 170 1260 230 S1400 210 1440 220 V300 H0Z"/></svg>
  </div>
- <div class="flash" aria-hidden="true"><span>SaaS</span><span>AI agents</span><span>Automation</span><span>Hardware software</span></div>
- <div class="mono flashhint">Move your cursor — light up the sky</div>
+ <div class="mono flashhint">Move your cursor around — the page lights up</div>
  <div class="wrap hero-in">
-  <div class="mono">WHY Z? — a student-powered software company · Chennai, India</div>
+  <div class="mono">WHY Z? — software, AI agents &amp; automation · Chennai, India</div>
   <h1>WHY <em>Z?</em></h1>
   <div class="hero-sub">
    <p class="hero-copy">We build the software businesses run on: SaaS, AI agents, automation and complete systems for hardware businesses.</p>
@@ -308,7 +328,7 @@ body.fine #ftext{display:block}body.ishot #ftext{opacity:0}
  </div>
 </section>
 
-<div class="marq"><div>SAAS <b>✳</b> AI AGENTS <b>✳</b> AUTOMATION <b>✳</b> HARDWARE BUSINESS SYSTEMS <b>✳</b> CUSTOM SOFTWARE <b>✳</b> FINAL-YEAR PROJECTS <b>✳</b> STUDENT PORTFOLIOS <b>✳</b> SAAS <b>✳</b> AI AGENTS <b>✳</b> AUTOMATION <b>✳</b> HARDWARE BUSINESS SYSTEMS <b>✳</b> CUSTOM SOFTWARE <b>✳</b> FINAL-YEAR PROJECTS <b>✳</b> STUDENT PORTFOLIOS <b>✳</b></div></div>
+<div class="marq"><div>SAAS <b>✳</b> AI AGENTS <b>✳</b> AUTOMATION <b>✳</b> HARDWARE BUSINESS SYSTEMS <b>✳</b> CUSTOM SOFTWARE <b>✳</b> FINAL-YEAR PROJECTS <b>✳</b> PORTFOLIOS <b>✳</b> SAAS <b>✳</b> AI AGENTS <b>✳</b> AUTOMATION <b>✳</b> HARDWARE BUSINESS SYSTEMS <b>✳</b> CUSTOM SOFTWARE <b>✳</b> FINAL-YEAR PROJECTS <b>✳</b> PORTFOLIOS <b>✳</b></div></div>
 
 <section id="build"><div class="wrap">
  <div class="head rv"><div class="mono">01 / Everything in software we do</div><h2>Software for<br>your <em>whole</em> business.</h2><p class="lead">Hover a line to open it. Pause on it and you'll see how it's delivered. Move around and our work trails your cursor.</p></div>
@@ -334,21 +354,21 @@ body.fine #ftext{display:block}body.ishot #ftext{opacity:0}
  </div></div>
 </div></section>
 
-<section id="work" style="padding-bottom:70px"><div class="wrap">
+<section id="work" style="padding-bottom:90px"><div class="wrap">
  <div class="head rv"><div class="mono">03 / Who we've built for</div><h2>Clients, <em>named.</em></h2><p class="lead">Move your cursor across the strip to glide through. Linger on a card for more. Click to go inside.</p></div></div>
  <div class="hscroll" id="railWork"><div class="rail" id="railWorkIn"></div></div>
  <div class="progress"><i id="pgWork"></i></div><div class="railhint mono"><span>← move cursor →</span><span id="cntWork"></span></div>
 </section>
 
-<section id="students" style="padding-top:70px"><div class="wrap">
- <div class="head rv"><div class="mono">04 / For students</div><h2>Portfolios that<br>get <em>noticed.</em></h2><p class="lead">We build portfolio websites for students. Same hover glide, same details inside.</p></div></div>
+<section id="students" style="padding-top:110px"><div class="wrap">
+ <div class="head rv"><div class="mono">04 / Gen-Z interns at work</div><h2>Portfolios that<br>get <em>noticed.</em></h2><p class="lead">Portfolio websites built by our enthusiastic Gen-Z interns. Hover to glide, click to go inside.</p></div></div>
  <div class="hscroll" id="railStu"><div class="rail" id="railStuIn"></div></div>
  <div class="progress"><i id="pgStu"></i></div>
  <div class="wrap">
   <div class="fyp rv" data-dwell>
    <span class="mono">Final-year projects</span>
    <h3>Deadline close?<br><em>We'll rock it.</em></h3>
-   <p>An innovative student team that has shipped for hackathons, enterprises and government programmes, ready to build your final-year project.</p>
+   <p>An innovative team of enthusiastic Gen-Z interns that has shipped for hackathons, enterprises and government programmes, ready to build your final-year project.</p>
    <div class="chips"><span>AI / ML</span><span>IoT</span><span>Robotics</span><span>Cybersecurity</span><span>Web &amp; mobile</span><span>Automotive</span></div>
    <a class="btn fill wa-link" data-msg="Hi WHY Z?, I need help with a final-year project. Title: ... Deadline: ..." target="_blank" rel="noopener" data-cur="CHAT">Send title + deadline on WhatsApp ↗</a>
   </div>
@@ -363,7 +383,7 @@ body.fine #ftext{display:block}body.ishot #ftext{opacity:0}
  <div class="mwrap"><div class="mrow rev" id="rowB"></div></div>
 </section>
 
-<section id="collab" style="padding:70px 0"><div class="wrap">
+<section id="collab" style="padding:120px 0"><div class="wrap">
  <div class="head rv"><div class="mono">06 / Collaborated with</div><h2>Places &amp; people<br><em>we build with.</em></h2><p class="lead">The organisations we've worked with, and the important people behind each. Ecosystem references also include Ashok Leyland and Ford.</p></div>
  <div class="orgs rv" id="orgGrid"></div>
  <div class="follow rv"><span class="mono">Follow on LinkedIn</span><a href="https://www.linkedin.com/company/yz-five/" target="_blank" rel="noopener">WHY Z? ↗</a><a href="https://www.linkedin.com/company/the-invincible-fire/" target="_blank" rel="noopener">The Invincible Fire ↗</a><a href="https://www.linkedin.com/company/sanghamitra-ventures/" target="_blank" rel="noopener">Sanghamitra Ventures ↗</a></div>
@@ -375,7 +395,7 @@ body.fine #ftext{display:block}body.ishot #ftext{opacity:0}
   <div class="clinks mono"><a href="tel:+919345994213">+91 93459 94213</a><a href="mailto:sanghamitra.ventures@gmail.com">sanghamitra.ventures@gmail.com</a></div></div>
  <form class="wa rv" id="waForm">
   <input required name="name" placeholder="Your name">
-  <select name="need"><option>SaaS (billing, compliance, e-commerce, delivery)</option><option>Custom software</option><option>AI agent / automation</option><option>Hardware business management software</option><option>Website &amp; branding</option><option>Student portfolio</option><option>Final-year project</option></select>
+  <select name="need"><option>SaaS (billing, compliance, e-commerce, delivery)</option><option>Custom software</option><option>AI agent / automation</option><option>Hardware business management software</option><option>Website &amp; branding</option><option>Portfolio website</option><option>Final-year project</option></select>
   <textarea name="brief" rows="3" placeholder="One line on what you need"></textarea>
   <button class="wabtn" type="submit" data-cur="CHAT"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20 3.5A11 11 0 0 0 3.2 17.4L2 22l4.7-1.2A11 11 0 1 0 20 3.5zm-8 17a9 9 0 0 1-4.6-1.3l-.3-.2-2.8.7.8-2.7-.2-.3A9 9 0 1 1 12 20.5zm5-6.7c-.3-.1-1.6-.8-1.9-.9s-.5-.1-.7.1-.8.9-.9 1.1-.3.2-.6.1a7.400 7.400 0 0 1-3.700-3.200c-.3-.5.3-.5.8-1.500.1-.2 0-.3 0-.5l-.9-2.100c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.200 5.200 5.200 0 0 0 1.100 2.800 11.900 11.900 0 0 0 4.600 4c1.700.7 2.400.8 3.300.7a2.800 2.800 0 0 0 1.800-1.300 2.300 2.300 0 0 0 .2-1.300c-.1-.1-.3-.2-.6-.3z"/></svg>Open WhatsApp chat</button>
  </form>
@@ -412,7 +432,7 @@ const SERVICES=[
  {t:'Food-safety records',d:'Digital HACCP-style logs for temperatures, checks and audits, replacing paper registers.',c:['SaaS','Compliance'],x:'Quotation-based, with monthly upkeep after launch.'},
  {t:'E-commerce',d:'Online shops with catalogue, cart, payments and order management, ready to sell.',c:['Web','Payments','Orders'],x:'Quotation-based: a development fee plus monthly maintenance.'},
  {t:'Food delivery apps',d:'Your own ordering and delivery app for restaurants, so orders and customers stay yours.',c:['Mobile','Web','Restaurants'],x:'Quotation-based: a development fee plus monthly maintenance.'},
- {t:'Custom software',d:'Tailor-made business applications designed around how your team actually works.',c:['Web','Mobile','IoT'],x:'Scoped with you first, built by a mentored student squad.'},
+ {t:'Custom software',d:'Tailor-made business applications designed around how your team actually works.',c:['Web','Mobile','IoT'],x:'Scoped with you first, built by our enthusiastic Gen-Z interns.'},
  {t:'Websites & branding',d:'A clear digital presence: website, identity and the pages that bring in customers.',c:['Websites','Identity'],x:'Quotation-based, delivered as a finished site.'},
  {t:'AI agents & automation',d:'Agents and workflows that do real work inside your business instead of sitting in a chat box.',c:['AI agents','Automation'],x:'Built together with your software so it connects to your real data.'},
  {t:'Hardware business systems',d:'Software management for entire hardware businesses: billing, inventory, service desk, suppliers, dealers and orders.',c:['Inventory','Service desk','Billing','Dealers'],x:'One connected system, then monthly maintenance and improvements.'}
@@ -436,8 +456,8 @@ const WORK=[
  {client:'LARSEN & TOUBRO',prog:'Inventory intelligence',name:'FRESHY',url:'https://freshy-alpha.vercel.app/',desc:'A proactive grocery inventory and waste-prevention concept, using coordinated replenishment decisions across a simulated multi-store network.',metric:'Perishable inventory · replenishment planning · waste prevention',shows:'Grocery inventory / multi-store coordination'}
 ];
 const STU=[
- {client:'APR',prog:'Student portfolio',name:'APR Portfolio',url:'https://aprportfolio.vercel.app/',desc:'Portfolio website build included in the WHY Z? portfolio archive, with the live experience embedded directly into the site.',metric:'Live portfolio · web experience',shows:'Portfolio design / personal web presence'},
- {client:'SHINE',prog:'Student portfolio',name:"Sayantani's Portfolio",url:'https://shine-sportfolio.vercel.app/',desc:"Sayantani's personal developer portfolio, featuring a game-gated profile experience and direct links to her projects, GitHub, LinkedIn and LeetCode.",metric:'Interactive profile · Flappy Bird entry · developer showcase',shows:'Personal brand / interactive portfolio'},
+ {client:'APR',prog:'Portfolio',name:'APR Portfolio',url:'https://aprportfolio.vercel.app/',desc:'Portfolio website build included in the WHY Z? portfolio archive, with the live experience embedded directly into the site.',metric:'Live portfolio · web experience',shows:'Portfolio design / personal web presence'},
+ {client:'SHINE',prog:'Portfolio',name:"Sayantani's Portfolio",url:'https://shine-sportfolio.vercel.app/',desc:"Sayantani's personal developer portfolio, featuring a game-gated profile experience and direct links to her projects, GitHub, LinkedIn and LeetCode.",metric:'Interactive profile · Flappy Bird entry · developer showcase',shows:'Personal brand / interactive portfolio'},
  {client:'AKSHAY P. RAJ',prog:'Automotive engineering',name:'Formula Kart Portfolio',url:'https://akshay-portfolio-gray.vercel.app/#bay-formula-kart',desc:'Personal portfolio of a mechanical engineer and automotive enthusiast, including Formula Kart design and development work with Team Falcon Racing.',metric:'Mechanical engineering · Formula Kart · automotive R&D',shows:'Formula Kart study / engineering portfolio'}
 ];
 const GH='https://raw.githubusercontent.com/Sayantani9/YZ-/main/assets/';
@@ -476,9 +496,9 @@ const hostOf=it=>it.host||it.url.replace(/^https?:\/\//,'').replace(/\/$/,'');
 function viewHTML(it){
   if(it.kind==='road')return '<div class="rf"><span>ROADPULSE / CIVIC OPERATIONS</span><h4>FIX THE ROAD.<br>FIX THE SYSTEM.</h4><div class="g"><div><small>OPEN ISSUES</small>TRACK</div><div><small>STATUS</small>TRIAGE</div><div><small>ACTION</small>RESOLVE</div></div></div>';
   if(it.kind==='phones')return '<div class="phones">'+MS.slice(0,4).map((s,k)=>`<img src="${MB}mausam${k+1}.png" alt="MAUSAM — ${s}" loading="lazy" onerror="this.style.visibility='hidden'">`).join('')+'</div>';
-  return `<iframe src="${esc(it.url)}" title="Preview of ${esc(it.name)}" loading="lazy" tabindex="-1" referrerpolicy="no-referrer-when-downgrade" onload="this.classList.add('ok')"></iframe>`;
+  return `<iframe data-src="${esc(it.url)}" title="Preview of ${esc(it.name)}" tabindex="-1" referrerpolicy="no-referrer-when-downgrade" onload="if(this.dataset.on==='1')this.classList.add('ok')"></iframe>`;
 }
-const frameHTML=it=>`<div class="frame"><div class="fbar"><i></i><i></i><i></i><span class="furl">${esc(hostOf(it))}</span></div><div class="fview">${viewHTML(it)}</div></div>`;
+const frameHTML=it=>`<div class="frame"><div class="fbar"><i></i><i></i><i></i><span class="furl">${esc(hostOf(it))}</span></div><div class="fview" data-ph="${esc(it.name)}">${viewHTML(it)}</div></div>`;
 function cardHTML(it,i,g){
   return `<article class="card" tabindex="0" data-g="${g}" data-i="${i}" data-dwell data-cur="VIEW" style="--g:${grad(i+(g==='stu'?2:0))}"><div class="chead"><h3 class="client">${esc(it.client)}</h3><div class="csub"><span>${pad(i+1)}</span><span>${esc(it.prog)}</span></div></div>${frameHTML(it)}<div class="cfoot"><div class="a"><div class="pname">${esc(it.name)}</div><span class="cgo">VIEW ↗</span></div><div class="b">${esc(it.metric)}<em>What it shows — ${esc(it.shows)}</em></div></div></article>`;
 }
@@ -514,7 +534,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('mem')){e.preventDefault();e.target.click()}});
 
 document.querySelectorAll('.wa-link').forEach(a=>a.href=waLink(a.dataset.msg||'Hi WHY Z?'));
-const stars=$('stars');for(let i=0;i<90;i++){const s=document.createElement('span');s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*62}%;animation-delay:${Math.random()*4}s;opacity:${.3+Math.random()*.7}`;stars.appendChild(s)}
+const stars=$('stars');for(let i=0;i<56;i++){const s=document.createElement('span');s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*62}%;animation-delay:${Math.random()*4}s;opacity:${.3+Math.random()*.7};${i%3?'animation:none;':''}`;stars.appendChild(s)}
 
 /* ===== PILLAR / SERVICE tap (touch) ===== */
 document.querySelectorAll('.svc,.pillar').forEach(el=>el.addEventListener('click',()=>{if(!FINE)el.classList.toggle('open')}));
@@ -530,23 +550,23 @@ function openItem(it,g,i){
   drawer.innerHTML=`<div class="d-top" style="--g:${grad(i+(g==='stu'?2:0))}"><button class="d-x" id="dx" aria-label="Close">×</button>${frameHTML(it)}</div>
   <div class="d-body"><span class="mono" style="color:#ffb347">${esc(it.prog)}</span><h3>${esc(it.client)}</h3><h4>${esc(it.name)}</h4>${it.sih?`<span class="badge">${esc(it.sih)}</span>`:''}<p>${esc(it.desc)}</p><div class="d-metric">${esc(it.metric)}<br>What it shows — ${esc(it.shows)}</div>${scr}
   <div class="d-btns"><a class="btn fill" href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.cta||'Open live ↗')}</a><a class="btn" href="${waLink(msg)}" target="_blank" rel="noopener">Build one like this ↗</a></div></div>`;
-  drawer.classList.add('show');veil.classList.add('show');drawer.setAttribute('aria-hidden','false');drawer.scrollTop=0;window.lenis&&lenis.stop();
-  watch(drawer);$('dx').onclick=closeDrawer;
+  drawer.classList.add('show');veil.classList.add('show');drawer.setAttribute('aria-hidden','false');drawer.scrollTop=0;document.documentElement.style.overflow='hidden';
+  watch(drawer);drawer.querySelectorAll('iframe[data-src]').forEach(f=>{f.dataset.on='1';f.src=f.dataset.src});$('dx').onclick=closeDrawer;
 }
-function closeDrawer(){drawer.classList.remove('show');veil.classList.remove('show');drawer.setAttribute('aria-hidden','true');window.lenis&&lenis.start()}
+function closeDrawer(){drawer.classList.remove('show');veil.classList.remove('show');drawer.setAttribute('aria-hidden','true');document.documentElement.style.overflow=''}
 veil.onclick=closeDrawer;document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeDrawer();$('bot').classList.remove('show')}});
 document.querySelectorAll('.card[data-g]').forEach(c=>{const open=()=>{const g=c.dataset.g,i=+c.dataset.i;openItem((g==='work'?WORK:STU)[i],g,i)};c.addEventListener('click',open);c.addEventListener('keydown',e=>{if(e.key==='Enter')open()})});
 
 /* ===== ASSISTANT (instant answers, human on WhatsApp) ===== */
 const KB=[
  {k:['price','cost','charge','fee','how much','rate','budget'],a:'Billing software runs on a monthly subscription. Everything else is quotation-based: a development fee plus monthly maintenance. Share what you need and we\'ll quote it.'},
- {k:['final','fyp','deadline','college','project help','btech','b.e'],a:'Yes. Our student team takes final-year projects, even with tight deadlines: AI/ML, IoT, robotics, cybersecurity, web and mobile. Send your title and deadline on WhatsApp.'},
+ {k:['final','fyp','deadline','college','project help','btech','b.e'],a:'Yes. Our team of enthusiastic Gen-Z interns takes final-year projects, even with tight deadlines: AI/ML, IoT, robotics, cybersecurity, web and mobile. Send your title and deadline on WhatsApp.'},
  {k:['intern','join','career','hiring'],a:'Internships are open for the November cohort. Apply at sanghamitra-xi.vercel.app, or ask us on WhatsApp.'},
- {k:['portfolio'],a:'We build portfolio websites for students and professionals. See the Students section for live examples, then tell us what you want on yours.'},
+ {k:['portfolio'],a:'We build portfolio websites. See the Interns section for live examples, then tell us what you want on yours.'},
  {k:['hardware','inventory','stock','shop','dealer','service desk'],a:'We build software to manage a whole hardware business: billing, inventory, service desk, suppliers, dealers and orders in one connected system.'},
  {k:['agent','ai','automat','bot'],a:'We build AI agents and automation together with your software, so they act on your real workflows. Our showcase agent is the Competition Innovation Engine, in the AI Agent section.'},
  {k:['billing','pos','invoice','haccp','food','ecommerce','e-commerce','delivery','website','custom','build','offer','service','what do','software'],a:'We build: billing software, food-safety records, e-commerce, food delivery apps, custom software, websites and branding, AI agents and automation, and hardware-business systems. Open the Build section for details.'},
- {k:['who','team','founder'],a:'WHY Z? is a student-powered software company. Our team is in the Team section, each linked to LinkedIn.'}
+ {k:['who','team','founder'],a:'WHY Z? builds software with a team of enthusiastic Gen-Z interns. Our team is in the Team section, each linked to LinkedIn.'}
 ];
 const msgs=$('msgs'),qs=$('qs');
 function say(t,u,wa){const d=document.createElement('div');d.className='m'+(u?' u':'');d.textContent=t;if(wa){const a=document.createElement('a');a.href=waLink(wa);a.target='_blank';a.rel='noopener';a.textContent='Continue on WhatsApp ↗';d.appendChild(document.createElement('br'));d.appendChild(a)}msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight}
@@ -568,23 +588,27 @@ if(FINE){document.body.classList.add('fine')}
 addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;tx=(mx/innerWidth-.5)*2;ty=(my/innerHeight-.5)*2});
 document.addEventListener('mouseover',e=>{const h=e.target.closest('[data-cur]');if(h){label.textContent=h.dataset.cur;ring.classList.add('hot');document.body.classList.add('ishot')}else{ring.classList.remove('hot');document.body.classList.remove('ishot')}});
 
-const rails=[['railWork','pgWork'],['railStu','pgStu']].map(([r,p])=>({el:$(r),pg:$(p),on:false,target:0}));
+const rails=[['railWork','railWorkIn','pgWork'],['railStu','railStuIn','pgStu']].map(([w,r,p])=>({wrap:$(w),rail:$(r),pg:$(p),target:0,x:0,max:0}));
+const measure=R=>{R.max=Math.max(0,R.rail.scrollWidth-R.wrap.clientWidth)};
 rails.forEach(R=>{
-  R.el.addEventListener('mouseenter',()=>R.on=true);R.el.addEventListener('mouseleave',()=>R.on=false);
-  R.el.addEventListener('mousemove',e=>{const b=R.el.getBoundingClientRect(),x=clamp(((e.clientX-b.left)/b.width-.07)/.86,0,1);R.target=x*(R.el.scrollWidth-R.el.clientWidth)});
-  R.el.addEventListener('scroll',()=>{const m=R.el.scrollWidth-R.el.clientWidth;R.pg.style.width=(m>0?R.el.scrollLeft/m*100:0)+'%'},{passive:true});
+  measure(R);new ResizeObserver(()=>measure(R)).observe(R.rail);
+  R.wrap.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const b=R.wrap.getBoundingClientRect(),u=clamp(((e.clientX-b.left)/b.width-.08)/.84,0,1);R.target=u*R.max});
+  R.wrap.addEventListener('focusin',e=>{if(!FINE)return;const c=e.target.closest('.card');if(c){R.wrap.scrollLeft=0;R.target=clamp(c.offsetLeft-(R.wrap.clientWidth-c.offsetWidth)/2,0,R.max)}});
+  R.wrap.addEventListener('scroll',()=>{if(FINE)return;const m=R.wrap.scrollWidth-R.wrap.clientWidth;R.pg.style.transform=`scaleX(${m>0?R.wrap.scrollLeft/m:0})`},{passive:true});
 });
+const heroEls={stars:hero.querySelector('.stars'),sun:hero.querySelector('.sun i'),hills:[...hero.querySelectorAll('.hills svg')],inn:hero.querySelector('.hero-in')};
+let heroVis=true;new IntersectionObserver(es=>{heroVis=es[0].isIntersecting}).observe(hero);
+const setT=(el,x,y)=>{el.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`};
 function loop(){
   if(FINE){
     dot.style.transform=`translate3d(${mx}px,${my}px,0) translate(-50%,-50%)`;
     rx+=(mx-rx)*.16;ry+=(my-ry)*.16;ring.style.transform=`translate3d(${rx}px,${ry}px,0) translate(-50%,-50%)`;
     gx+=(mx-gx)*.07;gy+=(my-gy)*.07;glow.style.transform=`translate3d(${gx}px,${gy}px,0)`;
-    px+=(tx-px)*.06;py+=(ty-py)*.06;hero.style.setProperty('--mx',px.toFixed(3));hero.style.setProperty('--my',py.toFixed(3));
-    rails.forEach(R=>{if(R.on){R.el.scrollLeft+=(R.target-R.el.scrollLeft)*.07}});
-    const hr=hero.getBoundingClientRect();hero.style.setProperty('--fx',(rx-hr.left).toFixed(1)+'px');hero.style.setProperty('--fy',(ry-hr.top).toFixed(1)+'px');
-    let tx2=mx+30,ty2=my+26;FL.forEach((l,i)=>{const k=Math.max(.1,.42-i*.02);l.x+=(tx2-l.x)*k;l.y+=(ty2-l.y)*k;l.el.style.transform=`translate3d(${l.x}px,${l.y}px,0)`;tx2=l.x+8;ty2=l.y});
+    px+=(tx-px)*.06;py+=(ty-py)*.06;
+    if(heroVis){setT(heroEls.stars,px*-8,py*-6);setT(heroEls.sun,px*-34,py*-20);heroEls.hills.forEach((hl,i)=>setT(hl,px*[-22,-12,-5][i],0));setT(heroEls.inn,px*10,py*6)}
+    let tx2=mx+30,ty2=my+26;FL.forEach((l,i)=>{const k=Math.max(.1,.42-i*.02);l.x+=(tx2-l.x)*k;l.y+=(ty2-l.y)*k;l.el.style.transform=`translate3d(${l.x.toFixed(1)}px,${l.y.toFixed(1)}px,0)`;tx2=l.x+8;ty2=l.y});
   }
-  pours.forEach(el=>{const r=el.getBoundingClientRect(),t=clamp((innerHeight*.92-r.top)/(r.height+innerHeight*.3),0,1);el._p+=(t-el._p)*.1;el.style.setProperty('--p',el._p.toFixed(3))});
+  rails.forEach(R=>{const d=R.target-R.x;if(Math.abs(d)>.05){R.x+=d*.085;R.rail.style.transform=`translate3d(${(-R.x).toFixed(2)}px,0,0)`;R.pg.style.transform=`scaleX(${R.max?(R.x/R.max).toFixed(4):0})`}});
   requestAnimationFrame(loop);
 }
 requestAnimationFrame(loop);
@@ -606,6 +630,9 @@ $('orgGrid').innerHTML=ORGS.map((o,i)=>`<div class="org"><span class="mono">${pa
 /* pour scroll: text fills like liquid as you scroll */
 document.querySelectorAll('.pour').forEach(el=>{const html=el.innerHTML;el.innerHTML=`<span class="base">${html}</span><span class="fill" aria-hidden="true">${html}</span>`;el._p=0});
 const pours=[...document.querySelectorAll('.pour')];
+let pTick=false;
+function updPour(){pTick=false;pours.forEach(el=>{const r=el.getBoundingClientRect();el.style.setProperty('--p',clamp((innerHeight*.92-r.top)/(r.height+innerHeight*.3),0,1).toFixed(3))})}
+addEventListener('scroll',()=>{if(!pTick){pTick=true;requestAnimationFrame(updPour)}},{passive:true});updPour();
 
 /* follow text */
 const FL=[];
@@ -627,21 +654,40 @@ addEventListener('pointermove',e=>{
 
 /* sunset scroll: the page backdrop moves from dusk to horizon glow */
 const SB=[[[13,8,23],[26,11,59]],[[26,11,59],[91,26,107]],[[58,16,96],[196,58,106]],[[122,31,122],[255,122,60]],[[42,18,80],[255,194,90]]];
-function sunset(){const d=document.documentElement,max=d.scrollHeight-innerHeight,p=max>0?clamp(scrollY/max,0,1):0,f=p*(SB.length-1),i=Math.min(SB.length-2,Math.floor(f)),t=f-i,mix=(a,b)=>a.map((v,k)=>Math.round(v+(b[k]-v)*t));
-  $('sunbg').style.background=`linear-gradient(180deg,rgb(${mix(SB[i][0],SB[i+1][0])}),rgb(${mix(SB[i][1],SB[i+1][1])}))`}
-addEventListener('scroll',sunset,{passive:true});addEventListener('resize',sunset);addEventListener('load',sunset);sunset();
+const SBL=SB.map(c=>{const i=document.createElement('i');i.style.background=`linear-gradient(180deg,rgb(${c[0]}),rgb(${c[1]}))`;$('sunbg').appendChild(i);return i});
+let sTick=false;
+function sunset(){sTick=false;const d=document.documentElement,max=d.scrollHeight-innerHeight,f=(max>0?clamp(scrollY/max,0,1):0)*(SBL.length-1);SBL.forEach((el,k)=>{el.style.opacity=Math.max(0,1-Math.abs(f-k)).toFixed(3)})}
+addEventListener('scroll',()=>{if(!sTick){sTick=true;requestAnimationFrame(sunset)}},{passive:true});addEventListener('load',sunset);sunset();
+
+/* ===== flashlight: a word lights up wherever the cursor wanders (never crowding another) ===== */
+const FWORDS=['SaaS','AI agents','Automation','Billing','Inventory','Service desk','Ship it','Gen-Z builders','Build','Run','Your idea','Real projects'];
+const fwBox=$('flashes'),fwOk=['hero','why','agent','collab','contact'],fwAct=[];let fwLast={x:-999,y:-999,t:0};
+addEventListener('pointermove',e=>{
+  if(!FINE||drawer.classList.contains('show'))return;
+  const sec=e.target.closest&&e.target.closest('section,footer');if(!sec||!fwOk.includes(sec.id))return;
+  const now=performance.now();
+  if(Math.hypot(e.clientX-fwLast.x,e.clientY-fwLast.y)<300||now-fwLast.t<700)return;
+  for(let i=fwAct.length-1;i>=0;i--)if(now-fwAct[i].t>2700)fwAct.splice(i,1);
+  if(fwAct.length>=3||fwAct.some(a=>Math.hypot(a.x-e.clientX,a.y-e.clientY)<400))return;
+  const pool=FWORDS.filter(w=>!fwAct.some(a=>a.w===w)),w=pool[Math.floor(Math.random()*pool.length)],fs=Math.round(54+Math.random()*58),el=document.createElement('div');
+  el.className='fw';el.style.cssText=`left:${e.clientX}px;top:${e.clientY}px;--fs:${fs}px;--sz:${Math.round(Math.max(340,fs*w.length*.62+170))}px;${Math.random()>.5?'font-style:italic;':''}`;
+  el.textContent=w;fwBox.appendChild(el);fwAct.push({x:e.clientX,y:e.clientY,t:now,w});fwLast={x:e.clientX,y:e.clientY,t:now};
+  el.addEventListener('animationend',()=>el.remove());
+});
+
+/* ===== website previews: only a few live at once, and only when a card rests on screen ===== */
+const mounted=[],mtm=new WeakMap();
+function mountF(fr){if(fr.dataset.on==='1')return;fr.dataset.on='1';fr.src=fr.dataset.src;mounted.push(fr);while(mounted.length>5)unmountF(mounted.shift())}
+function unmountF(fr){if(fr.dataset.on!=='1')return;fr.dataset.on='0';fr.classList.remove('ok');fr.src='about:blank';const i=mounted.indexOf(fr);if(i>-1)mounted.splice(i,1)}
+const ioF=new IntersectionObserver(es=>es.forEach(e=>{const fr=e.target.querySelector('iframe[data-src]');if(!fr)return;
+  if(e.isIntersecting){clearTimeout(mtm.get(e.target));mtm.set(e.target,setTimeout(()=>mountF(fr),800))}
+  else{clearTimeout(mtm.get(e.target));unmountF(fr)}}),{rootMargin:'0px 60px'});
+document.querySelectorAll('.card[data-g]').forEach(c=>ioF.observe(c));
 
 /* nav + reveal */
 const nav=$('nav');addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>60),{passive:true});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
-</script>
-<script src="https://unpkg.com/lenis@1.3.26/dist/lenis.min.js"></script>
-<script>
-if(window.Lenis&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
-  window.lenis=new Lenis({duration:1.15,easing:t=>Math.min(1,1.001-Math.pow(2,-10*t)),smoothWheel:true,wheelMultiplier:1,anchors:true});
-  const raf=t=>{lenis.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf);
-}
 </script>
 </body>
 </html>
