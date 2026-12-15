@@ -291,6 +291,13 @@ section{padding:clamp(110px,15vh,200px) 0}
 .cgrid{gap:100px}form.wa{gap:18px}
 .hero-in{padding-bottom:14vh}.hero-sub{margin-top:7vh;gap:48px}
 .marq{padding:32px 0}
+.flag .agent-actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-start}
+.samp>div{padding:20px 0;border-top:1px solid var(--line)}
+.samp b{display:block;font:10px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:#ffb347;margin-bottom:10px;font-weight:400}
+.samp p{margin:0;color:var(--mut);line-height:1.6}.samp ul{margin:0;padding-left:18px;color:var(--mut);line-height:1.7}
+.samp .verdict{border:1px solid rgba(255,179,71,.5);border-radius:16px;padding:20px;margin-top:10px;color:var(--cream)}
+.samp-h{font:500 clamp(40px,7vw,84px)/.9 var(--serif);letter-spacing:-.045em;margin:12px 0 0}
+.agent-tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px}.agent-tags span{border:1px solid rgba(255,255,255,.26);background:rgba(255,255,255,.06);padding:7px 12px;border-radius:99px;font:10px var(--mono);text-transform:uppercase;letter-spacing:.05em}
 .d-top{position:relative;background:var(--g);padding:74px clamp(22px,4vw,48px) 30px}
 .d-top .d-x{top:18px;right:18px}
 .d-body{margin-top:0;padding-top:30px}
@@ -345,12 +352,23 @@ section{padding:clamp(110px,15vh,200px) 0}
  </div>
  <div class="flag rv"><div>
   <div>
-   <span class="mono tag">Crowd-winning · the one agent sample we offer</span>
+   <span class="mono tag">Crowd-winning · agent sample 01</span>
    <h3>Competition Innovation Engine</h3>
-   <p>Give it a problem statement. It deconstructs the problem, challenges assumptions, explores ideas from unrelated fields, attacks its own concepts and returns one practical solution, with a clear 200-word submission. It's the only agent we showcase because everything else we build is a complete solution made for your business.</p>
+   <p>Give it a problem statement. It deconstructs the problem, challenges assumptions, explores ideas from unrelated fields, attacks its own concepts and returns one practical solution, with a clear 200-word submission. We showcase two agents; everything else we build is a complete solution made for your business.</p>
    <a class="btn fill" style="border-color:#ffb347;background:#ffb347" href="https://gemini.google.com/gem/1a7iJ_ariF4UINA5P7HWLDjI3_aVyZNnu?usp=sharing" target="_blank" rel="noopener" data-cur="TRY">Try the agent ↗</a>
   </div>
   <ul><li><b>Agents</b> that act, not just answer</li><li><b>Automation</b> that removes repeat work</li><li><b>Software</b> that manages the whole business</li><li><b>One team</b> from first sketch to monthly upkeep</li></ul>
+ </div></div>
+
+ <div class="flag rv"><div>
+  <div>
+   <span class="mono tag">Startup rescue · agent sample 02</span>
+   <h3>Founder 404X-101</h3>
+   <p>A hyper-pragmatic startup diagnostic agent. Drop in a raw startup idea and it strips out feature creep, pins down the hair-on-fire early adopters, maps exactly how the idea would fail, and hands back a zero-budget validation kit and an investor-ready pitch. Change your idea mid-way and it recalibrates instead of repeating itself.</p>
+   <div class="agent-tags"><span>PAIN-POINT EXTRACTION</span><span>FAILURE MAP</span><span>LEAN CANVAS</span><span>VALIDATION KIT</span><span>INVESTOR Q&amp;A DEFENSE</span></div>
+   <div class="agent-actions"><button type="button" class="btn fill" id="sampleBtn" style="border-color:#ffb347;background:#ffb347" data-cur="READ">See a sample diagnosis ↗</button><a class="btn wa-link" data-msg="Hi WHY Z?, I'd like to try the Founder 404X-101 startup agent." target="_blank" rel="noopener" data-cur="CHAT">Get it for your team ↗</a></div>
+  </div>
+  <ul><li><b>01</b> Executive diagnostic: users, problem, MVP scope, first 48 hours</li><li><b>02</b> Startup failure map</li><li><b>03</b> Lean canvas, risk matrix, problem-solution fit</li><li><b>04</b> Zero-budget validation kit</li><li><b>05</b> Pitch and investor Q&amp;A defense</li></ul>
  </div></div>
 </div></section>
 
@@ -564,7 +582,7 @@ const KB=[
  {k:['intern','join','career','hiring'],a:'Internships are open for the November cohort. Apply at sanghamitra-xi.vercel.app, or ask us on WhatsApp.'},
  {k:['portfolio'],a:'We build portfolio websites. See the Interns section for live examples, then tell us what you want on yours.'},
  {k:['hardware','inventory','stock','shop','dealer','service desk'],a:'We build software to manage a whole hardware business: billing, inventory, service desk, suppliers, dealers and orders in one connected system.'},
- {k:['agent','ai','automat','bot'],a:'We build AI agents and automation together with your software, so they act on your real workflows. Our showcase agent is the Competition Innovation Engine, in the AI Agent section.'},
+ {k:['agent','ai','automat','bot'],a:'We build AI agents and automation together with your software, so they act on your real workflows. Our showcase agents are the Competition Innovation Engine and Founder 404X-101 (startup rescue), both in the AI Agent section.'},
  {k:['billing','pos','invoice','haccp','food','ecommerce','e-commerce','delivery','website','custom','build','offer','service','what do','software'],a:'We build: billing software, food-safety records, e-commerce, food delivery apps, custom software, websites and branding, AI agents and automation, and hardware-business systems. Open the Build section for details.'},
  {k:['who','team','founder'],a:'WHY Z? builds software with a team of enthusiastic Gen-Z interns. Our team is in the Team section, each linked to LinkedIn.'}
 ];
@@ -683,6 +701,25 @@ const ioF=new IntersectionObserver(es=>es.forEach(e=>{const fr=e.target.querySel
   if(e.isIntersecting){clearTimeout(mtm.get(e.target));mtm.set(e.target,setTimeout(()=>mountF(fr),800))}
   else{clearTimeout(mtm.get(e.target));unmountF(fr)}}),{rootMargin:'0px 60px'});
 document.querySelectorAll('.card[data-g]').forEach(c=>ioF.observe(c));
+
+/* ===== Founder 404X-101 sample diagnosis ===== */
+function openSample(){
+  drawer.innerHTML=`<div class="d-top" style="--g:${grad(3)}"><button class="d-x" id="dx" aria-label="Close">×</button><span class="mono">Founder 404X-101 · sample diagnosis</span><h3 class="samp-h">AI resume-tailoring agent</h3></div>
+  <div class="d-body"><p class="mono" style="color:var(--mut)">A sample of what the agent returns for a raw student startup idea. Shown for demonstration.</p>
+  <div class="samp">
+   <div><b>Target users</b><p>College sophomores and recent grads (0–2 years of experience) applying for internships and entry-level roles at volume, 20+ roles a week, with under a 5% response rate.</p></div>
+   <div><b>The core problem</b><p>Keyword filters and a roughly 7-second recruiter skim mean generic resumes are dropped before a human reads them. Tailoring by hand takes 20–40 minutes per job, generic AI resume tools give template polish rather than job-specific alignment, and free ChatGPT prompting only works if you already know what good tailoring looks like.</p></div>
+   <div><b>Proposed solution</b><p>Paste a job description, get the resume rewritten to mirror that role's skills and phrasing in under 2 minutes, with a match score showing what changed and why.</p></div>
+   <div><b>MVP scope</b><ul><li><em>Build now:</em> job description in, keyword extraction, resume rewrite, before/after match score.</li><li><em>Delete or defer:</em> LinkedIn scraping, auto-apply, cover letters, autonomous &ldquo;agent&rdquo; behaviour, multi-version dashboards.</li></ul></div>
+   <div><b>First 48 hours, zero cost</b><ul><li>Interview 15 sophomores and final-years about how they tailor resumes today.</li><li>Manually tailor 5 real resumes against 5 real job posts and time yourself.</li><li>Post an anonymized before/after and count the DMs asking &ldquo;can you do mine?&rdquo;</li></ul></div>
+   <div><b>Failure map</b><p>Untested assumptions → &ldquo;AI agent&rdquo; over-scoping with scraping and auto-apply → students use a free ChatGPT prompt instead → zero paying users and platform-terms risk → venture failure.</p></div>
+   <div class="verdict"><b>Bottom line</b>There is no validated signal yet that anyone will pay. The honest v0.1 is a manual concierge service for two weeks, not software. Do the 48-hour steps before building the &ldquo;agent&rdquo;.</div>
+  </div>
+  <div class="d-btns"><a class="btn fill" href="${waLink('Hi WHY Z?, I want a Founder 404X-101 startup diagnosis for my idea.')}" target="_blank" rel="noopener">Diagnose my idea ↗</a></div></div>`;
+  drawer.classList.add('show');veil.classList.add('show');drawer.setAttribute('aria-hidden','false');drawer.scrollTop=0;document.documentElement.style.overflow='hidden';
+  $('dx').onclick=closeDrawer;
+}
+$('sampleBtn').addEventListener('click',openSample);
 
 /* nav + reveal */
 const nav=$('nav');addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>60),{passive:true});
