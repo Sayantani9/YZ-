@@ -1,357 +1,760 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>7.55.AM.//? · Beat the bell. Take a bicycle apart.</title>
-<meta name="description" content="A scroll-driven 3D exploded bicycle, lime-to-sunset, with the 7.55.AM.//? pitch.">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<title>WHY Z? — Software, AI agents & automation by Gen-Z builders</title>
+<meta name="description" content="WHY Z? is a software company: SaaS, custom software, AI agents, automation, hardware-business systems, portfolios and final-year projects.">
+<meta name="theme-color" content="#0d0817">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap">
 <style>
-:root{--coffee:#3b2314;--lime:#b7e82a;--lemon:#ffe45c;--cream:#fff8d6;--sun:#ff7a35}
-*{box-sizing:border-box;margin:0}
-html{scroll-behavior:auto}
-body{font-family:'DM Sans',system-ui,sans-serif;color:var(--coffee);background:#d9f94a;overflow-x:hidden}
-h1,h2,h3{font-family:'Fraunces',Georgia,serif;line-height:1.02}
-#sky{position:fixed;inset:0;z-index:-3}
-#sun{position:fixed;left:50%;width:46vmin;height:46vmin;border-radius:50%;z-index:-2;transform:translateX(-50%);filter:blur(2px);box-shadow:0 0 14vmin 6vmin rgba(255,255,255,.35)}
-.cloud{position:fixed;z-index:-1;width:150px;height:46px;background:#fffdf0;border-radius:46px;opacity:.85;animation:drift linear infinite}
-.cloud:before,.cloud:after{content:"";position:absolute;background:inherit;border-radius:50%}
-.cloud:before{width:70px;height:70px;left:22px;top:-34px}.cloud:after{width:52px;height:52px;left:78px;top:-22px}
-@keyframes drift{from{transform:translateX(-25vw)}to{transform:translateX(125vw)}}
-.soot{position:fixed;z-index:-1;left:0;top:0;width:34px;height:34px;pointer-events:none;opacity:0;transition:opacity .8s;will-change:transform;
-background:radial-gradient(circle at 34% 42%,#fff 0 3.5px,transparent 4px),radial-gradient(circle at 66% 42%,#fff 0 3.5px,transparent 4px),radial-gradient(circle,#2a1a12 58%,transparent 71%)}
-@keyframes bob{50%{transform:translateY(-14px) rotate(8deg)}}
-.soot.on{opacity:.9}
-.deco{position:fixed;z-index:-1;font-size:30px;pointer-events:none;animation:bob 4.4s ease-in-out infinite}
-/* loader */
-#loader{position:fixed;inset:0;z-index:99;background:var(--lemon);display:grid;place-items:center;cursor:pointer;transition:opacity .7s,visibility .7s}
-#loader.done{opacity:0;visibility:hidden}
-#loader p{position:absolute;top:30%;font-family:Fraunces,serif;font-size:clamp(22px,4vw,38px);font-weight:800;text-align:center;padding:0 20px}
-#loader small{display:block;font:500 14px 'DM Sans';opacity:.7;margin-top:8px}
-#loader .road{position:absolute;left:0;right:0;top:62%;border-top:4px dashed var(--coffee);opacity:.5}
-#loader svg{position:absolute;top:calc(62% - 66px);width:120px;animation:drive 2.7s cubic-bezier(.4,.1,.6,.9) forwards}
-@keyframes drive{from{left:-140px}to{left:100%}}
-.w{transform-box:fill-box;transform-origin:center}
-.auto .w{animation:spin .55s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
-/* travelling cycle */
-#trip{position:fixed;left:0;right:0;bottom:0;height:52px;z-index:40;pointer-events:none}
-#trip:before{content:"";position:absolute;left:0;right:0;bottom:6px;border-top:3px dashed rgba(59,35,20,.45)}
-#trip svg{position:absolute;bottom:6px;left:0;width:84px;will-change:transform}
-/* sections */
-section{position:relative;padding:12vh 6vw 12vh max(6vw,40px)}
-#hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center}
-#hero h1{font-size:clamp(46px,11vw,150px);font-weight:800;letter-spacing:-.03em}
-#hero h1 em{font-style:italic;font-weight:500}
-#hero p{font-size:clamp(17px,2.2vw,26px);max-width:30ch;margin-top:22px;font-weight:500}
-.hint{margin-top:34px;font-weight:700}
-#stage{height:100vh;position:relative;overflow:hidden}
-#gl{position:absolute;inset:0;width:100%;height:100%;display:block}
-.intro{position:absolute;top:7vh;left:0;right:0;text-align:center;font-family:Fraunces,serif;font-size:clamp(24px,4vw,48px);font-weight:800;padding:0 5vw}
-.intro small{display:block;font:500 16px 'DM Sans';margin-top:6px}
-#lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-#lines line{stroke:var(--coffee);stroke-width:2;stroke-dasharray:5 4}
-.co{position:absolute;width:min(250px,42vw);border-radius:22px;padding:12px 14px;opacity:0}
-.co h3{font-size:19px;margin-bottom:4px}.co p{font-size:14px;line-height:1.35}
-h2{font-size:clamp(34px,6vw,76px);font-weight:800;letter-spacing:-.02em;margin-bottom:32px;max-width:14ch}
-.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px}
-.card{border-radius:30px;padding:26px}
-.card h3{font-size:30px;margin-bottom:8px}.card p{line-height:1.5}
-.big{font-family:Fraunces,serif;font-weight:800;font-size:clamp(60px,10vw,130px);line-height:1}
-.stat span{display:block;font-weight:700;margin-top:4px}
-.bars{max-width:760px;display:grid;gap:12px}
-.bar{display:grid;grid-template-columns:150px 1fr 56px;gap:12px;align-items:center;font-weight:500}
-.bar i{display:block;height:22px;border-radius:12px;background:var(--coffee);width:0;transition:width 1.3s cubic-bezier(.2,.8,.2,1)}
-.in .bar i,.bar.in i{width:var(--w)}
-.rv{opacity:0;transform:translateY(34px);transition:.9s}.rv.in{opacity:1;transform:none}
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
-.btn{display:inline-block;margin-top:24px;padding:16px 26px;border:2.5px solid var(--coffee);background:var(--coffee);color:var(--lemon);font:700 17px 'DM Sans';border-radius:40px;cursor:pointer}
-footer{padding:12vh 6vw 110px;font-weight:500}
-/* pitch lamp */
-#lamp{position:fixed;right:18px;bottom:70px;z-index:60;display:flex;align-items:center;gap:10px;background:none;border:0;cursor:pointer;color:var(--coffee);font:700 13px/1.25 'DM Sans';text-align:right}
-#lamp b{display:block;border-radius:18px;padding:8px 11px;max-width:150px}
-#lamp svg{width:46px;transform-origin:50% 0;animation:wob 1.7s ease-in-out infinite}
-@keyframes wob{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(10deg)}}
-#lamp .glow{animation:glow 1.7s ease-in-out infinite}@keyframes glow{50%{opacity:.35}}
-#modal{position:fixed;inset:0;z-index:100;background:rgba(59,35,20,.7);display:none;place-items:center;padding:3vh 3vw}
-#modal.open{display:grid}
-#modal div{width:min(1100px,100%);height:92vh;border-radius:26px;display:flex;flex-direction:column;overflow:hidden}
-#modal header{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;font-weight:700;gap:10px}
-#modal header a,#modal header button{color:var(--coffee);font:700 15px 'DM Sans';background:var(--lemon);border:2px solid var(--coffee);border-radius:20px;padding:6px 14px;cursor:pointer;text-decoration:none}
-#modal object{flex:1;border:0;width:100%}
-.card,.co,#lamp b,#dock,#modal>div{background:linear-gradient(135deg,rgba(255,255,255,.55),rgba(255,255,255,.16));backdrop-filter:blur(16px) saturate(1.8);-webkit-backdrop-filter:blur(16px) saturate(1.8);border:1.5px solid rgba(255,255,255,.7);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.9),inset 0 -10px 24px rgba(255,255,255,.12),0 10px 30px rgba(59,35,20,.18)}
-#dock{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:70;display:flex;gap:2px;padding:5px;border-radius:30px;max-width:96vw}
-#dock button{border:0;background:none;color:var(--coffee);font:700 13px 'DM Sans';padding:7px 11px;border-radius:24px;cursor:pointer;white-space:nowrap}
-#dock button.on{background:rgba(255,255,255,.75);box-shadow:inset 0 1px 0 #fff,0 2px 8px rgba(59,35,20,.2)}
-#night{position:fixed;inset:0;z-index:55;pointer-events:none;opacity:0;transition:opacity .5s;background:radial-gradient(circle 180px at var(--mx,50%) var(--my,50%),transparent 0,rgba(20,10,4,.12) 55%,rgba(20,10,4,.94) 100%)}
-body.light #night{opacity:1}
-.rip{position:fixed;z-index:50;pointer-events:none;border:2px solid rgba(255,255,255,.9);border-radius:50%;width:10px;height:10px;margin:-5px 0 0 -5px;box-shadow:0 0 0 1px rgba(59,35,20,.15),inset 0 0 10px rgba(255,255,255,.6);animation:rip 1.5s ease-out forwards}
-@keyframes rip{to{width:240px;height:240px;margin:-120px 0 0 -120px;opacity:0}}
-.snap{position:fixed;z-index:35;pointer-events:none;width:72px;height:88px;padding:6px 6px 20px;background:#fffdf3;box-shadow:0 6px 16px rgba(59,35,20,.3);animation:snap 1.1s ease-out forwards}
-.snap b{display:grid;place-items:center;width:100%;height:100%;font-size:32px;background-size:cover;background-position:center}
-@keyframes snap{0%{opacity:0;transform:translate(-50%,-50%) scale(.4) rotate(var(--r))}15%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(var(--r))}100%{opacity:0;transform:translate(-50%,-30%) scale(.8) rotate(var(--r))}}
-#chase span{position:fixed;left:0;top:0;z-index:80;pointer-events:none;font:800 13px 'DM Sans';color:var(--coffee);text-shadow:0 0 6px #fffa;opacity:0;white-space:pre}
-body.f #chase span{opacity:1}
-.pour{position:fixed;left:10px;top:20vh;width:18px;height:52vh;border:2px solid var(--coffee);border-radius:12px;overflow:hidden;z-index:45;background:rgba(255,255,255,.3);backdrop-filter:blur(6px)}
-.pour i{position:absolute;left:0;right:0;bottom:0;height:var(--p,0%);background:linear-gradient(#e0a24a,#5a3420)}
-.pour i:before{content:"";position:absolute;left:0;right:0;top:-4px;height:8px;background:#e0a24a;border-radius:50%}
-#cup{position:fixed;left:8px;top:calc(20vh - 42px);font-size:30px;z-index:46;transform-origin:70% 90%}
-#stream{position:fixed;left:17.5px;top:20vh;width:3px;background:#5a3420;border-radius:2px;z-index:46}
-@media(max-width:640px){.pour,#cup,#stream{display:none}#dock button{padding:7px 8px;font-size:12px}.bar{grid-template-columns:96px 1fr 44px;font-size:14px}#lamp b{display:none}.co{padding:9px 11px}.co p{font-size:12.5px}.co h3{font-size:16px}}
-@media(prefers-reduced-motion:reduce){.cloud,.soot,.deco,#lamp svg{animation:none}}
-a:focus-visible,button:focus-visible{outline:3px solid var(--coffee);outline-offset:3px}
+:root{--bg:#0d0817;--bg2:#150c26;--cream:#f6efe6;--mut:rgba(246,239,230,.62);--line:rgba(246,239,230,.16);--sun:linear-gradient(90deg,#ffc25a,#ff7a3c,#e0357a,#9b30d0);--serif:"Cormorant Garamond",Georgia,serif;--mono:"DM Mono",monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth}html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{margin:0;background:var(--bg);color:var(--cream);font-family:"Space Grotesk",Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}::selection{background:#ff7a3c;color:#000}
+.wrap{width:min(1320px,calc(100% - 48px));margin:auto}
+.mono{font:11px var(--mono);text-transform:uppercase;letter-spacing:.06em}
+section{position:relative;padding:130px 0}
+.head{margin-bottom:60px}.head .mono{color:var(--mut);margin-bottom:22px}
+h2{font:500 clamp(54px,8.4vw,128px)/.86 var(--serif);letter-spacing:-.045em;margin:0}
+h2 em{font-style:italic;background:var(--sun);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em}
+.lead{font-size:clamp(17px,1.5vw,21px);line-height:1.45;max-width:680px;color:var(--mut);margin:26px 0 0}
+.rv{opacity:0;transform:translateY(46px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+
+/* cursor */
+#glow{position:fixed;left:0;top:0;width:620px;height:620px;margin:-310px 0 0 -310px;border-radius:50%;background:radial-gradient(circle,rgba(255,122,60,.16),rgba(224,53,122,.07) 40%,transparent 70%);pointer-events:none;z-index:1;will-change:transform}
+#dot,#ring{position:fixed;left:0;top:0;pointer-events:none;z-index:300;will-change:transform;display:none}
+#dot{width:7px;height:7px;border-radius:50%;background:#ffb347}
+#ring{width:46px;height:46px;border:1px solid rgba(246,239,230,.7);border-radius:50%;display:none;align-items:center;justify-content:center;transition:width .3s,height .3s,background .3s,border-color .3s}
+#ring span{font:9px var(--mono);letter-spacing:.08em;opacity:0;transition:opacity .2s;color:#000}
+#ring.hot{width:96px;height:96px;background:#ffb347;border-color:#ffb347}#ring.hot span{opacity:1}
+body.fine{cursor:none}body.fine a,body.fine button,body.fine input,body.fine select,body.fine textarea,body.fine .card,body.fine .svc,body.fine .pillar,body.fine .mem,body.fine .go{cursor:none}
+body.fine #dot,body.fine #ring{display:flex}
+
+/* nav (liquid glass) */
+.nav{position:fixed;top:14px;left:0;right:0;z-index:100;display:flex;justify-content:center;pointer-events:none}
+.navin{pointer-events:auto;position:relative;display:flex;align-items:center;justify-content:space-between;width:min(1180px,calc(100% - 28px));height:62px;padding:0 10px 0 14px;border-radius:99px;background:linear-gradient(135deg,rgba(255,255,255,.22),rgba(255,255,255,.06));-webkit-backdrop-filter:blur(22px) saturate(190%) brightness(1.08);backdrop-filter:blur(22px) saturate(190%) brightness(1.08);border:1px solid rgba(255,255,255,.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(255,255,255,.12),inset 0 0 30px rgba(255,255,255,.06),0 14px 40px -12px rgba(0,0,0,.55)}
+.navin:before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(105deg,rgba(255,255,255,.3) 0%,transparent 26%,transparent 74%,rgba(255,255,255,.14));pointer-events:none}
+.brand{position:relative;display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:-.05em;font-size:19px}
+.brand svg{width:40px;height:40px;border-radius:50%}
+.navlinks{position:relative;display:flex;gap:28px;align-items:center}.navlinks a:not(.pill){opacity:.85;transition:opacity .2s}.navlinks a:not(.pill):hover{opacity:1}
+.pill{background:rgba(255,244,227,.92);color:#000;padding:11px 16px;border-radius:99px;transition:background .25s}.pill:hover{background:#ffb347}
+
+/* hero */
+.hero{min-height:max(100svh,760px);padding:0;overflow:hidden;background:linear-gradient(180deg,#07040f 0%,#1a0b3b 26%,#5b1a6b 48%,#c43a6a 66%,#ff7a3c 82%,#ffc25a 100%);display:flex;flex-direction:column;justify-content:flex-end}
+.stars,.sun,.hills{position:absolute;inset:0;pointer-events:none}
+.stars span{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;animation:tw 4s ease-in-out infinite}
+@keyframes tw{50%{opacity:.15}}
+.stars,.sun i,.hills svg,.hero-in{will-change:transform}
+.sun i{position:absolute;left:50%;bottom:-18vw;width:56vw;height:56vw;margin-left:-28vw;border-radius:50%;background:radial-gradient(circle,#fff6d0 0%,#ffd47a 22%,#ff9a45 45%,rgba(255,122,60,0) 70%)}
+
+.hills svg{position:absolute;left:-3%;width:106%;bottom:0;height:34%}
+.hills svg:nth-child(1){height:44%}.hills svg:nth-child(2){height:34%}.hills svg:nth-child(3){height:22%}
+.hero-in{position:relative;z-index:3;padding:0 0 11vh}
+.hero .mono{margin-bottom:10px;color:rgba(255,255,255,.8)}
+h1{font:500 clamp(104px,25vw,430px)/.78 var(--serif);letter-spacing:-.07em;margin:0;color:#fff4e3;text-shadow:0 10px 80px rgba(120,20,90,.45)}
+h1 em{font-style:italic;color:#ffc25a}
+.hero-sub{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-top:5vh;flex-wrap:wrap}
+.hero-copy{font-size:clamp(20px,2.2vw,32px);line-height:1.25;max-width:760px;letter-spacing:-.02em;color:#fff}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 22px;border-radius:99px;font:12px var(--mono);text-transform:uppercase;letter-spacing:.06em;border:1px solid rgba(255,255,255,.7);transition:background .25s,color .25s,transform .25s}
+.btn:hover{transform:translateY(-3px)}.btn.fill{background:#fff4e3;color:#000;border-color:#fff4e3}.btn.fill:hover{background:#ffc25a}.btn.ghost:hover{background:#fff4e3;color:#000}
+.hero-cue{position:absolute;left:50%;bottom:26px;z-index:4;transform:translateX(-50%);font:10px var(--mono);letter-spacing:.1em;color:#1a0a2e}
+
+.marq{background:var(--bg);border-block:1px solid var(--line);overflow:hidden;white-space:nowrap;font:500 clamp(30px,4.4vw,64px)/1 var(--serif);padding:22px 0}
+.marq div{display:inline-block;animation:mv 40s linear infinite}.marq b{font:400 .5em var(--mono);color:#ff7a3c;margin:0 30px;vertical-align:middle}
+@keyframes mv{to{transform:translateX(-50%)}}
+
+/* services */
+.svc{border-top:1px solid var(--line);padding:26px 0;display:grid;grid-template-columns:70px 1fr 44px;align-items:start;cursor:pointer}
+.svc:last-of-type{border-bottom:1px solid var(--line)}
+.svc .n{font:11px var(--mono);color:var(--mut);padding-top:16px}
+.svc h3{font:500 clamp(34px,5.6vw,88px)/1 var(--serif);letter-spacing:-.04em;margin:0;transition:transform .5s cubic-bezier(.2,.7,.2,1);width:max-content;max-width:100%}
+.svc:hover h3,.svc.open h3{transform:translateX(18px);background:var(--sun);-webkit-background-clip:text;background-clip:text;color:transparent}
+.svc .arr{font-size:30px;transition:transform .4s;padding-top:10px;text-align:right}.svc:hover .arr,.svc.open .arr{transform:rotate(45deg);color:#ffb347}
+.more{max-height:0;opacity:0;overflow:hidden;transition:max-height .6s cubic-bezier(.2,.7,.2,1),opacity .45s;padding-left:18px}
+.svc:hover .more,.svc.open .more{max-height:300px;opacity:1}
+.more p{margin:16px 0 0;max-width:640px;line-height:1.5;color:var(--mut);font-size:17px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.chips span{border:1px solid var(--line);padding:6px 10px;border-radius:99px;font:10px var(--mono);text-transform:uppercase}
+.xtra{max-height:0;opacity:0;overflow:hidden;transition:max-height .6s,opacity .6s;color:#ffb347!important}
+.dwell>div>.more .xtra,.dwell .xtra{max-height:90px;opacity:1}
+.flow{display:flex;gap:10px;flex-wrap:wrap;margin-top:50px}.flow span{font:12px var(--mono);text-transform:uppercase;padding:12px 16px;border-radius:99px;background:rgba(246,239,230,.07)}.flow b{color:#ffb347;font-weight:400}
+
+/* agent */
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:14px}
+.pillar{border:1px solid var(--line);border-radius:18px;padding:28px;min-height:190px;transition:background .4s,border-color .4s,transform .4s;cursor:pointer;background:rgba(246,239,230,.03)}
+.pillar:hover,.pillar.open{background:linear-gradient(160deg,rgba(224,53,122,.2),rgba(255,122,60,.16));border-color:rgba(255,122,60,.6);transform:translateY(-6px)}
+.pillar h3{font:500 40px/1 var(--serif);margin:14px 0 0;letter-spacing:-.03em}
+.pillar p{max-height:0;opacity:0;overflow:hidden;margin:0;line-height:1.5;color:var(--cream);transition:max-height .5s,opacity .4s,margin .4s}
+.pillar:hover p,.pillar.open p{max-height:200px;opacity:1;margin-top:14px}
+.flag{border-radius:22px;padding:2px;background:var(--sun);margin-top:14px}
+.flag>div{background:var(--bg2);border-radius:20px;padding:clamp(24px,4vw,52px);display:grid;grid-template-columns:1.5fr 1fr;gap:40px}
+.flag h3{font:500 clamp(44px,6vw,92px)/.86 var(--serif);letter-spacing:-.045em;margin:18px 0}
+.flag p{color:var(--mut);line-height:1.55;margin:0 0 20px;max-width:620px}
+.flag .tag{background:#ffb347;color:#000;padding:6px 10px;border-radius:99px}
+.flag ul{list-style:none;margin:0;padding:0}.flag li{padding:16px 0;border-top:1px solid var(--line);line-height:1.4}.flag li b{color:#ffb347;font-weight:600}
+
+/* horizontal rails */
+.hscroll{overflow:hidden;padding:10px 0 34px}
+@media(hover:none){.hscroll{overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}.hscroll::-webkit-scrollbar{display:none}.card{scroll-snap-align:center}}
+.rail{display:flex;align-items:flex-start;gap:22px;padding:0 max(24px,calc((100vw - 1320px)/2));width:max-content}
+.card{position:relative;flex:none;display:block;width:clamp(340px,36vw,580px);container-type:inline-size;border-radius:26px;padding:22px;background:var(--g);overflow:hidden;isolation:isolate;color:#fff;cursor:pointer;transition:transform .6s cubic-bezier(.2,.7,.2,1),box-shadow .6s}
+.card:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(13,8,23,.1),rgba(13,8,23,.55))}
+.card:hover{transform:translateY(-8px);box-shadow:0 22px 44px -26px rgba(255,122,60,.55)}
+.chead{height:92px}
+.client{font:500 clamp(26px,8.2cqw,56px)/1 var(--serif);letter-spacing:-.04em;margin:0;white-space:nowrap;text-shadow:0 4px 30px rgba(0,0,0,.35)}
+.csub{display:flex;justify-content:space-between;gap:10px;margin-top:12px;font:10px var(--mono);text-transform:uppercase;letter-spacing:.06em;opacity:.92}
+.frame{border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.3);box-shadow:0 24px 60px -24px rgba(0,0,0,.75);background:#0d0817}
+.fbar{height:30px;display:flex;align-items:center;gap:6px;padding:0 12px;background:linear-gradient(135deg,rgba(255,255,255,.3),rgba(255,255,255,.1));border-bottom:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.45)}
+.fbar i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.6);flex:none}
+.furl{margin-left:8px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:9px var(--mono);background:rgba(0,0,0,.28);border-radius:99px;padding:4px 10px;color:rgba(255,255,255,.88)}
+.fview{position:relative;aspect-ratio:16/10;overflow:hidden;container-type:inline-size;background:linear-gradient(135deg,#1a0b3b,#3a1060)}
+.fview:before{content:attr(data-ph);position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:0 6cqw;font:500 8cqw/1 var(--serif);letter-spacing:-.03em;color:rgba(255,255,255,.5)}
+.fview iframe{position:absolute;left:0;top:0;width:1280px;height:800px;border:0;background:#fff;transform-origin:0 0;transform:scale(var(--s,.4));pointer-events:none;opacity:0;transition:opacity .6s}
+.fview iframe.ok{opacity:1}
+.phones{position:absolute;inset:0;display:flex;justify-content:center;gap:2.5cqw;padding:3.5cqw 4cqw;background:linear-gradient(160deg,#1a0b3b,#7a1f7a 60%,#ff7a3c)}
+.phones img{height:100%;width:auto;max-width:22cqw;object-fit:contain;border-radius:2cqw;box-shadow:0 10px 30px -10px #000}
+.rf{position:absolute;inset:0;background:#111;color:#f4f1e9;padding:5cqw;display:flex;flex-direction:column;justify-content:space-between}
+.rf h4{font:700 9.5cqw/.9 "Space Grotesk";letter-spacing:-.06em;margin:0}.rf span{font:2.1cqw var(--mono);color:#bbb;text-transform:uppercase;letter-spacing:.08em}
+.rf .g{display:grid;grid-template-columns:repeat(3,1fr);gap:2cqw}.rf .g div{border:1px solid #555;padding:2cqw;font:700 3.6cqw "Space Grotesk"}.rf .g small{display:block;font:1.7cqw var(--mono);color:#aaa}
+.cfoot{position:relative;height:104px;margin-top:18px}
+.cfoot>div{position:absolute;inset:0;transition:opacity .5s,transform .5s}
+.cfoot .a{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.pname{font:500 clamp(24px,6.4cqw,40px)/1 var(--serif);letter-spacing:-.03em;min-width:0}
+.cgo{font:10px var(--mono);background:#ffb347;color:#000;padding:9px 12px;border-radius:99px;white-space:nowrap;flex:none}
+.cfoot .b{opacity:0;transform:translateY(14px);font-size:12px;line-height:1.5;overflow:hidden;color:#fff}
+.cfoot .b em{display:block;font:10px var(--mono);color:#ffb347;font-style:normal;text-transform:uppercase;margin-top:6px}
+.card.dwell .a{opacity:0;transform:translateY(-14px)}.card.dwell .b{opacity:1;transform:none}
+.progress{height:2px;background:var(--line);width:min(1320px,calc(100% - 48px));margin:0 auto}.progress i{display:block;height:100%;width:100%;background:var(--sun);transform:scaleX(0);transform-origin:0 0;will-change:transform}
+.railhint{display:flex;justify-content:space-between;width:min(1320px,calc(100% - 48px));margin:14px auto 0;color:var(--mut)}
+
+/* final-year */
+.fyp{margin-top:90px;border-radius:26px;padding:clamp(28px,5vw,70px);background:linear-gradient(135deg,#2a1250,#7a1f7a 50%,#ff6a3d);position:relative;overflow:hidden}
+.fyp h3{font:500 clamp(48px,7.4vw,118px)/.84 var(--serif);letter-spacing:-.05em;margin:16px 0 0}.fyp h3 em{color:#ffe3b0}
+.fyp p{max-width:620px;font-size:clamp(17px,1.6vw,22px);line-height:1.4;margin:24px 0}
+.fyp .chips{max-height:0;opacity:0;overflow:hidden;margin:0;transition:max-height .6s,opacity .5s,margin .5s}
+.fyp:hover .chips,.fyp.dwell .chips{max-height:120px;opacity:1;margin:0 0 26px}
+.fyp .chips span{border-color:rgba(255,255,255,.55)}
+
+/* team marquee */
+.teamsec{min-height:100svh;padding:100px 0 50px;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.mlabel{display:flex;justify-content:space-between;width:min(1320px,calc(100% - 48px));margin:0 auto 14px;color:var(--mut)}
+.mlabel a{color:#ffb347;border-bottom:1px solid #ffb347}
+.mwrap{position:relative;overflow:hidden;margin-bottom:34px}.mwrap:before,.mwrap:after{content:"";position:absolute;top:0;bottom:0;width:8%;z-index:5;pointer-events:none}.mwrap:before{left:0;background:linear-gradient(90deg,rgba(13,8,23,.95),transparent)}.mwrap:after{right:0;background:linear-gradient(270deg,rgba(13,8,23,.95),transparent)}.mrow{will-change:transform}
+.mrow{display:flex;gap:30px;width:max-content;padding:34px 23px;animation:mq 80s linear infinite}
+.mrow.rev{animation-direction:reverse;animation-duration:65s}
+.mwrap:hover .mrow{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+.mem{flex:none;width:clamp(200px,24vh,280px);display:block;perspective:1100px;transform:rotate(var(--r,0deg));transition:transform .5s cubic-bezier(.2,.7,.2,1);outline:none}
+.mem:nth-child(odd){--r:-2.2deg}.mem:nth-child(even){--r:2.2deg;margin-top:16px}
+.mem:hover,.mem:focus-visible{transform:rotate(0) translateY(-14px) scale(1.06);z-index:3}
+.mem.flip{transform:rotate(0) translateY(-10px) scale(1.07);z-index:4}
+.fc3{position:relative;aspect-ratio:5/7;transform-style:preserve-3d;transition:transform .85s cubic-bezier(.2,.7,.2,1)}
+.mem.flip .fc3{transform:rotateY(180deg)}
+@media(hover:hover){.mem:hover .fc3{transform:rotateY(180deg)}}
+.face{position:absolute;inset:0;border-radius:22px;overflow:hidden;background:var(--g);border:1px solid rgba(255,255,255,.4);box-shadow:0 22px 55px -22px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.45);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.mem:hover .face,.mem.flip .face{border-color:#ffb347}
+.front{display:flex;flex-direction:column;justify-content:center;padding:0 18px;container-type:inline-size}
+.front:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,8,23,.05),rgba(13,8,23,.5))}
+.idx{position:absolute;top:12px;left:15px;z-index:2;font:700 24px/1 var(--serif);color:#ffe3b0;text-shadow:0 2px 12px rgba(0,0,0,.5)}
+.idx.b{top:auto;left:auto;right:15px;bottom:12px;transform:rotate(180deg)}
+.nm{position:relative;font:500 clamp(26px,15cqw,48px)/.92 var(--serif);letter-spacing:-.04em;margin:0;overflow-wrap:anywhere;text-shadow:0 4px 30px rgba(0,0,0,.35)}
+.rl{position:relative;font:10px var(--mono);text-transform:uppercase;letter-spacing:.08em;margin-top:16px;color:#ffe3b0;line-height:1.4}
+.tp{position:absolute;left:18px;bottom:15px;z-index:2;font:8px var(--mono);text-transform:uppercase;letter-spacing:.08em;opacity:.7}
+.back{transform:rotateY(180deg)}
+.back .ini{position:absolute;inset:0;display:grid;place-items:center;font:500 clamp(100px,17vh,160px) var(--serif);color:rgba(255,255,255,.9);padding-bottom:30%}
+.back img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 18%}
+.back:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(13,8,23,.25) 0%,transparent 22%,transparent 38%,rgba(13,8,23,.96) 72%)}
+.bk{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:14px}
+.bk b{display:block;font:500 clamp(20px,2.6vh,26px)/1 var(--serif);letter-spacing:-.02em}
+.bk em{display:block;font:9px var(--mono);text-transform:uppercase;letter-spacing:.07em;color:#ffb347;font-style:normal;margin:6px 0 7px}
+.bk p{margin:0 0 10px;font-size:11px;line-height:1.4;color:#f1e7da;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.go{width:100%;border:0;border-radius:99px;background:#fff4e3;color:#000;padding:10px;font:600 9px var(--mono);text-transform:uppercase;letter-spacing:.06em;cursor:pointer;transition:background .25s}
+.go:hover{background:#ffb347}.go.armed{background:#25d366}
+.mwrap:has(.mem.flip) .mrow{animation-play-state:paused}
+#nameBanner{position:fixed;inset:0;z-index:400;display:grid;place-items:center;pointer-events:none;opacity:0;transition:opacity .35s;background:rgba(13,8,23,.6);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);padding:20px}
+#nameBanner.show{opacity:1}
+#nameBanner b{display:block;text-align:center;font:500 clamp(54px,11vw,190px)/.9 var(--serif);letter-spacing:-.05em;background:var(--sun);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.05em}
+#nameBanner span{display:block;text-align:center;font:12px var(--mono);letter-spacing:.12em;text-transform:uppercase;margin-top:22px}
+/* collab */
+.collab{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.col{border:1px solid rgba(255,255,255,.24);border-radius:24px;padding:clamp(24px,3vw,40px);background:linear-gradient(135deg,rgba(255,255,255,.14),rgba(255,255,255,.04));-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);box-shadow:inset 0 1px 0 rgba(255,255,255,.35);transition:transform .5s,border-color .5s}
+.col:hover{transform:translateY(-6px);border-color:#ffb347}
+.col h3{font:500 clamp(40px,5vw,76px)/.9 var(--serif);letter-spacing:-.04em;margin:16px 0 12px}
+.col p{color:var(--mut);line-height:1.5;margin:0}.col .links{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}.col .btn{border-color:var(--cream)}
+.follow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:26px}.follow .mono{color:var(--mut);margin-right:8px}
+.follow a{border:1px solid var(--line);border-radius:99px;padding:11px 16px;font:11px var(--mono);text-transform:uppercase;letter-spacing:.06em;transition:background .25s,color .25s}.follow a:hover{background:#ffb347;color:#000;border-color:#ffb347}
+
+/* contact */
+.contact{background:linear-gradient(180deg,var(--bg) 0%,#2a1250 55%,#7a1f7a 100%)}
+.cgrid{display:grid;grid-template-columns:1.1fr 1fr;gap:70px;align-items:end}
+.contact h2{font-size:clamp(60px,10vw,160px)}
+form.wa{display:grid;gap:14px}
+form.wa input,form.wa select,form.wa textarea{width:100%;background:rgba(246,239,230,.08);border:1px solid var(--line);border-radius:14px;padding:16px;color:var(--cream);font:15px "Space Grotesk";outline:none;transition:border-color .2s,background .2s}
+form.wa select option{color:#000}
+form.wa input:focus,form.wa select:focus,form.wa textarea:focus{border-color:#ffb347;background:rgba(246,239,230,.13)}
+.wabtn{background:#25d366;color:#04200f;border:0;border-radius:99px;padding:18px 24px;font:600 13px var(--mono);text-transform:uppercase;letter-spacing:.06em;display:flex;align-items:center;justify-content:center;gap:10px;transition:transform .25s}.wabtn:hover{transform:translateY(-3px)}
+.clinks{display:flex;gap:26px;flex-wrap:wrap;margin-top:26px;color:var(--mut)}.clinks a:hover{color:#ffb347}
+footer{background:#7a1f7a;background:#2a0f3e;padding:26px 0;color:var(--mut);font:10px var(--mono);text-transform:uppercase}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* floating */
+.fabs{position:fixed;right:20px;bottom:20px;z-index:150;display:flex;flex-direction:column;gap:10px;align-items:flex-end}
+.fab{display:flex;align-items:center;gap:10px;padding:14px 18px;border-radius:99px;font:600 11px var(--mono);text-transform:uppercase;letter-spacing:.06em;border:0;box-shadow:0 14px 40px -10px rgba(0,0,0,.6);transition:transform .25s}.fab:hover{transform:translateY(-3px)}
+.fab.wa{background:#25d366;color:#04200f}.fab.ask{background:var(--cream);color:#000}
+.fab svg{width:20px;height:20px;fill:currentColor}
+#bot{position:fixed;right:20px;bottom:150px;z-index:160;width:min(370px,calc(100vw - 40px));background:#150c26;border:1px solid var(--line);border-radius:20px;box-shadow:0 30px 80px -20px #000;display:none;flex-direction:column;max-height:min(560px,70vh);overflow:hidden}
+#bot.show{display:flex}
+.bot-h{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.bot-h b{font:500 26px var(--serif)}.bot-h button{background:none;border:0;font-size:22px}
+#msgs{padding:16px;overflow-y:auto;flex:1;display:flex;flex-direction:column;gap:10px;font-size:14px;line-height:1.45}
+.m{max-width:88%;padding:10px 13px;border-radius:14px;background:rgba(246,239,230,.09)}.m.u{align-self:flex-end;background:#ffb347;color:#000}
+.m a{display:inline-block;margin-top:8px;background:#25d366;color:#04200f;padding:7px 12px;border-radius:99px;font:600 10px var(--mono);text-transform:uppercase}
+.qs{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 10px}.qs button{background:none;border:1px solid var(--line);border-radius:99px;padding:7px 11px;font:10px var(--mono);text-transform:uppercase;cursor:pointer}.qs button:hover{border-color:#ffb347;color:#ffb347}
+#botf{display:flex;border-top:1px solid var(--line)}#botf input{flex:1;background:none;border:0;padding:15px 16px;color:var(--cream);font:14px "Space Grotesk";outline:none}#botf button{background:none;border:0;padding:0 18px;color:#ffb347;font-size:20px;cursor:pointer}
+
+/* drawer */
+#veil{position:fixed;inset:0;background:rgba(5,2,12,.7);backdrop-filter:blur(4px);z-index:200;opacity:0;pointer-events:none;transition:opacity .4s}#veil.show{opacity:1;pointer-events:auto}
+#drawer{position:fixed;top:0;right:0;bottom:0;width:min(760px,100%);z-index:210;background:var(--bg2);transform:translateX(102%);transition:transform .7s cubic-bezier(.2,.7,.2,1);overflow-y:auto;overscroll-behavior:contain}#drawer.show{transform:none}
+.d-hero{position:relative;height:min(46vh,380px);background:var(--g);overflow:hidden}
+.d-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.d-hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,var(--bg2))}
+.d-x{position:absolute;top:18px;right:18px;z-index:3;width:46px;height:46px;border-radius:50%;border:0;background:var(--cream);color:#000;font-size:24px;cursor:pointer}
+.d-body{padding:0 clamp(22px,4vw,48px) 60px;margin-top:-70px;position:relative;z-index:2}
+.d-body h3{font:500 clamp(54px,9vw,120px)/.84 var(--serif);letter-spacing:-.05em;margin:12px 0 8px}
+.d-body h4{margin:0 0 22px;font-size:22px;color:#ffe3b0;letter-spacing:-.02em}
+.d-body p{line-height:1.6;color:var(--mut)}.badge{display:inline-block;background:#ffb347;color:#000;padding:8px 12px;border-radius:99px;font:10px var(--mono);text-transform:uppercase;margin:6px 0 14px}
+.d-metric{border-block:1px solid var(--line);padding:16px 0;margin:20px 0;font:12px var(--mono);text-transform:uppercase;line-height:1.7}
+.d-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}.d-btns .btn{border-color:var(--cream);color:var(--cream)}.d-btns .btn.fill{background:var(--cream);color:#000}
+.screens{display:flex;gap:10px;overflow-x:auto;padding:6px 0 14px;margin-top:18px}.screens img{height:340px;border-radius:14px;border:1px solid var(--line);flex:none}
+
+/* ===== effects ===== */
+html{background:var(--bg)}
+body{background:transparent}
+main,footer{position:relative;z-index:1}
+#glow{z-index:2}
+#sunbg{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.55}#sunbg i{position:absolute;inset:0;opacity:0;will-change:opacity}
+/* 5 flashlight: words light up where the cursor wanders */
+#flashes{position:fixed;inset:0;pointer-events:none;z-index:45;overflow:hidden}
+.fw{position:absolute;display:grid;place-items:center;width:var(--sz);height:var(--sz);margin:calc(var(--sz)/-2) 0 0 calc(var(--sz)/-2);border-radius:50%;background:radial-gradient(circle,rgba(255,244,227,.2),rgba(255,180,90,.07) 45%,transparent 70%);font:500 var(--fs)/1 var(--serif);letter-spacing:-.04em;color:#fff4e3;text-shadow:0 0 40px rgba(255,160,80,.75),0 2px 22px rgba(40,6,60,.6);white-space:nowrap;animation:fw 2.6s ease-out forwards}
+@keyframes fw{0%{opacity:0;transform:scale(.72)}22%{opacity:1}100%{opacity:0;transform:scale(1.12)}}
+.flashhint{position:absolute;top:110px;left:0;right:0;text-align:center;z-index:3;color:rgba(255,255,255,.7);pointer-events:none}
+/* 6 pour scroll */
+.pour{position:relative;display:block}
+.pour .base,.pour .base em{color:rgba(246,239,230,.17);background:none;-webkit-text-fill-color:rgba(246,239,230,.17)}
+.pour .fill{position:absolute;inset:0;background:linear-gradient(0deg,#ffc25a 0%,#ff7a3c 35%,#e0357a 70%,#fff4e3 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;clip-path:inset(calc((1 - var(--p,0))*100%) 0 0 0)}
+.pour .fill em{background:none;color:transparent;-webkit-text-fill-color:transparent}
+.contact .pour{font-size:clamp(44px,6.4vw,104px);line-height:.95;font-weight:500;font-family:var(--serif);letter-spacing:-.045em;margin:0}
+.callbtn{margin-top:30px;border-color:#fff4e3}
+/* 7 photo trail */
+#trail{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
+.tt{position:absolute;width:150px;height:190px;margin:-95px 0 0 -75px;border-radius:16px;overflow:hidden;background:var(--g);display:grid;place-items:center;font:500 24px/1 var(--serif);text-align:center;padding:10px;border:1px solid rgba(255,255,255,.4);box-shadow:0 20px 50px -15px rgba(0,0,0,.7);animation:tt 1.2s cubic-bezier(.2,.7,.2,1) forwards}
+.tt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@keyframes tt{0%{opacity:0;transform:translate3d(0,24px,0) scale(.6) rotate(var(--rot))}16%{opacity:1}100%{opacity:0;transform:translate3d(0,-56px,0) scale(1) rotate(var(--rot))}}
+/* 8 follow text */
+#ftext{position:fixed;left:0;top:0;pointer-events:none;z-index:299;display:none;transition:opacity .25s}
+body.fine #ftext{display:block}body.ishot #ftext{opacity:0}
+#ftext span{position:absolute;left:0;top:0;font:500 10px var(--mono);color:#ffb347;white-space:pre;text-shadow:0 1px 8px rgba(0,0,0,.7)}
+/* collaborated with */
+.orgs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.org{border-radius:24px;padding:clamp(22px,2.4vw,32px);display:flex;flex-direction:column;transition:transform .5s,border-color .5s}
+.org:hover{transform:translateY(-6px);border-color:#ffb347}
+.org h3{font:500 clamp(34px,3.6vw,56px)/.92 var(--serif);letter-spacing:-.04em;margin:14px 0 10px}
+.org p{color:var(--mut);line-height:1.5;margin:0;font-size:14px}
+.org .links{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.org .btn{padding:11px 15px;font-size:11px}
+.ppl{margin-top:auto;padding-top:22px}.ppl .mono{color:var(--mut);display:block;margin-bottom:8px}
+.ppl a{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-top:1px solid var(--line);transition:padding .3s,color .3s}.ppl a:hover{padding-left:10px;color:#ffb347}.ppl b{font-weight:500;font-size:17px;letter-spacing:-.02em}.ppl i{font-style:normal}
+@media(max-width:1000px){.orgs{grid-template-columns:1fr 1fr}}@media(max-width:640px){.orgs{grid-template-columns:1fr}}
+/* 10 liquid glass everywhere */
+.btn:not(.fill),.org,.follow a,.flow span,.pillar,.chips span{background:linear-gradient(135deg,rgba(255,255,255,.14),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.24);box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+.fab.ask,#bot{background:linear-gradient(135deg,rgba(255,255,255,.17),rgba(255,255,255,.04));-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);border:1px solid rgba(255,255,255,.26);box-shadow:inset 0 1px 0 rgba(255,255,255,.42),0 10px 30px -14px rgba(0,0,0,.5)}
+.fab.ask{color:var(--cream)}
+#bot{background:linear-gradient(135deg,rgba(44,24,76,.84),rgba(21,12,38,.8))}
+.btn.ghost:hover,.org .btn:hover{background:#fff4e3;color:#000}
+/* ===== breathing room ===== */
+section{padding:clamp(110px,15vh,200px) 0}
+.head{margin-bottom:clamp(60px,9vh,110px)}
+.head .mono{margin-bottom:30px}
+.lead{margin-top:34px;line-height:1.55}
+.svc{padding:36px 0}
+.flow{margin-top:80px;gap:14px}
+.pillars{gap:24px;margin-bottom:24px}.pillar{padding:36px;min-height:230px}
+.flag{margin-top:24px}.flag>div{gap:60px;padding:clamp(30px,4.5vw,68px)}
+.rail{gap:36px;will-change:transform}
+.hscroll{padding:16px 0 54px}
+.card{padding:28px}.chead{height:108px}.cfoot{margin-top:26px;height:112px}
+.railhint{margin-top:22px}
+.fyp{margin-top:130px;padding:clamp(36px,6vw,96px)}
+.orgs{gap:24px}.org{padding:clamp(28px,3vw,42px)}.ppl{padding-top:30px}
+.follow{margin-top:46px}
+.teamsec{padding:140px 0 80px}.mwrap{margin-bottom:60px}.mlabel{margin-bottom:24px}.mrow{gap:40px}
+.cgrid{gap:100px}form.wa{gap:18px}
+.hero-in{padding-bottom:14vh}.hero-sub{margin-top:7vh;gap:48px}
+.marq{padding:32px 0}
+.flag .agent-actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-start}
+.samp>div{padding:20px 0;border-top:1px solid var(--line)}
+.samp b{display:block;font:10px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:#ffb347;margin-bottom:10px;font-weight:400}
+.samp p{margin:0;color:var(--mut);line-height:1.6}.samp ul{margin:0;padding-left:18px;color:var(--mut);line-height:1.7}
+.samp .verdict{border:1px solid rgba(255,179,71,.5);border-radius:16px;padding:20px;margin-top:10px;color:var(--cream)}
+.samp-h{font:500 clamp(40px,7vw,84px)/.9 var(--serif);letter-spacing:-.045em;margin:12px 0 0}
+.agent-tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px}.agent-tags span{border:1px solid rgba(255,255,255,.26);background:rgba(255,255,255,.06);padding:7px 12px;border-radius:99px;font:10px var(--mono);text-transform:uppercase;letter-spacing:.05em}
+.d-top{position:relative;background:var(--g);padding:74px clamp(22px,4vw,48px) 30px}
+.d-top .d-x{top:18px;right:18px}
+.d-body{margin-top:0;padding-top:30px}
+.collab .btn:hover{background:var(--cream);color:#000}
+@media(max-width:900px){.collab{grid-template-columns:1fr}}
+@media(max-width:900px){.navlinks a:not(.pill){display:none}.pillars,.flag>div,.cgrid{grid-template-columns:1fr}section{padding:90px 0}.svc{grid-template-columns:40px 1fr 30px}.card{width:82vw}.hscroll{scroll-snap-type:x mandatory}.card{scroll-snap-align:center}.fab span{display:none}.fab{padding:14px}.hero-in{padding-bottom:14vh}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<div id="sky"></div><div id="sun"></div>
-<div class="cloud" style="top:12%;animation-duration:90s"></div>
-<div class="cloud" style="top:36%;animation-duration:140s;animation-delay:-60s;transform:scale(1.4)"></div>
-<div class="cloud" style="top:62%;animation-duration:110s;animation-delay:-30s;transform:scale(.8)"></div>
-<div id="fx"></div>
+<div id="sunbg"></div><div id="glow"></div><div id="trail"></div><div id="flashes"></div><div id="ftext"></div><div id="dot"></div><div id="ring"><span id="curLabel">VIEW</span></div>
 
-<div id="loader" class="auto" title="Click to skip">
-  <p>Beating the bell…<small>a cycle is on its way (click to wave it through)</small></p>
-  <div class="road"></div><span id="ld"></span>
-</div>
+<header class="nav" id="nav"><div class="navin">
+ <a href="#top" class="brand" aria-label="WHY Z? home"><svg viewBox="0 0 180 180"><rect width="180" height="180" fill="#fff"/><text x="28" y="116" font-family="Arial,Helvetica,sans-serif" font-size="116" font-weight="900" fill="#0b0b0b">?</text><text x="86" y="145" font-family="Arial,Helvetica,sans-serif" font-size="82" font-weight="900" fill="#ff711e">Z</text></svg>WHY Z?</a>
+ <nav class="navlinks mono"><a href="#build">Build</a><a href="#agent">AI Agent</a><a href="#work">Our work</a><a href="#students">Interns</a><a href="#team">Team</a><a class="pill wa-link" data-msg="Hi WHY Z?, I'd like to talk about a project." target="_blank" rel="noopener">Chat on WhatsApp ↗</a></nav>
+</div></header>
 
-<main>
-<section id="hero">
-  <h1>7.55<em>.AM.//?</em></h1>
-  <p>Attendance is sharp at 8:00. You’re at the main gate at 7:55. Let’s take apart the bicycle that saves you.</p>
-  <div class="hint">Scroll. The cycle at the bottom rides with you ↓</div>
-</section>
-
-<div id="stage">
-  <div class="intro">Unbolt it<small>Scroll down to explode. Scroll up to put it back together.</small></div>
-  <canvas id="gl"></canvas><svg id="lines"></svg>
-  <div id="cos"></div>
-</div>
-
-<section>
-  <h2 class="rv">Unlock. Ride. Return.</h2>
-  <div class="row">
-    <div class="card rv"><h3>Unlock</h3><p>Scan the QR on any docked bicycle in the 7.55 app.</p></div>
-    <div class="card rv"><h3>Ride</h3><p>Hostel to class to library to the café. Short hops, no walking marathon.</p></div>
-    <div class="card rv"><h3>Return</h3><p>Dock at any designated zone. Ride closed, payment settled.</p></div>
+<main id="top">
+<section class="hero" id="hero">
+ <div class="stars" id="stars"></div>
+ <div class="sun"><i></i></div>
+ <div class="hills">
+  <svg viewBox="0 0 1440 300" preserveAspectRatio="none"><path fill="#3b1259" d="M0 190 C180 120 320 210 520 150 S860 70 1060 140 S1340 90 1440 150 V300 H0Z"/></svg>
+  <svg viewBox="0 0 1440 300" preserveAspectRatio="none"><path fill="#1f0b36" d="M0 200 C220 130 380 240 620 170 S980 110 1180 190 S1380 150 1440 180 V300 H0Z"/></svg>
+  <svg viewBox="0 0 1440 300" preserveAspectRatio="none"><path fill="#0d0817" d="M0 220 C260 170 420 260 700 210 S1100 170 1260 230 S1400 210 1440 220 V300 H0Z"/></svg>
+ </div>
+ <div class="mono flashhint">Move your cursor around — the page lights up</div>
+ <div class="wrap hero-in">
+  <div class="mono">WHY Z? — software, AI agents &amp; automation · Chennai, India</div>
+  <h1>WHY <em>Z?</em></h1>
+  <div class="hero-sub">
+   <p class="hero-copy">We build the software businesses run on: SaaS, AI agents, automation and complete systems for hardware businesses.</p>
+   <div class="hero-btns"><a class="btn fill wa-link" data-msg="Hi WHY Z?, I'd like to talk about a project." target="_blank" rel="noopener" data-cur="CHAT">Start on WhatsApp ↗</a><a class="btn ghost" href="#work" data-cur="SEE">See our work</a></div>
   </div>
+ </div>
 </section>
 
-<section>
-  <h2 class="rv">The 90-day pilot</h2>
-  <div class="row">
-    <div class="stat rv"><div class="big">50+</div><span>vehicles deployed</span></div>
-    <div class="stat rv"><div class="big">500+</div><span>registered users</span></div>
-    <div class="stat rv"><div class="big">100</div><span>rides every day</span></div>
+<div class="marq"><div>SAAS <b>✳</b> AI AGENTS <b>✳</b> AUTOMATION <b>✳</b> HARDWARE BUSINESS SYSTEMS <b>✳</b> CUSTOM SOFTWARE <b>✳</b> FINAL-YEAR PROJECTS <b>✳</b> PORTFOLIOS <b>✳</b> SAAS <b>✳</b> AI AGENTS <b>✳</b> AUTOMATION <b>✳</b> HARDWARE BUSINESS SYSTEMS <b>✳</b> CUSTOM SOFTWARE <b>✳</b> FINAL-YEAR PROJECTS <b>✳</b> PORTFOLIOS <b>✳</b></div></div>
+
+<section id="build"><div class="wrap">
+ <div class="head rv"><div class="mono">01 / Everything in software we do</div><h2>Software for<br>your <em>whole</em> business.</h2><p class="lead">Hover a line to open it. Pause on it and you'll see how it's delivered. Move around and our work trails your cursor.</p></div>
+ <div id="svcList" class="rv"></div>
+ <div class="flow rv"><span>Discover</span><b>→</b><span>Build</span><b>→</b><span>Deliver</span><b>→</b><span>Run monthly</span></div>
+</div></section>
+
+<section id="agent"><div class="wrap">
+ <div class="head rv"><div class="mono">02 / AI agents + automation</div><h2>Not a chatbot.<br>A <em>complete</em> solution.</h2><p class="lead">The old agent space is a chat box bolted onto a product. We design the agent, the automation and the software together, and run it after launch.</p></div>
+ <div class="pillars rv">
+  <div class="pillar"><span class="mono">01</span><h3>AI agents</h3><p>Agents that do real work inside your business: drafting quotes, answering customers, producing reports, flagging problems.</p></div>
+  <div class="pillar"><span class="mono">02</span><h3>Automation</h3><p>Repeated manual steps replaced by workflows that run on their own, connected to your billing, stock and records.</p></div>
+  <div class="pillar"><span class="mono">03</span><h3>Software management</h3><p>Management software for entire hardware businesses: billing, inventory, service desk, suppliers, dealers and orders in one system.</p></div>
+ </div>
+ <div class="flag rv"><div>
+  <div>
+   <span class="mono tag">Crowd-winning · agent sample 01</span>
+   <h3>Competition Innovation Engine</h3>
+   <p>Give it a problem statement. It deconstructs the problem, challenges assumptions, explores ideas from unrelated fields, attacks its own concepts and returns one practical solution, with a clear 200-word submission. We showcase three agents; everything else we build is a complete solution made for your business.</p>
+   <a class="btn fill" style="border-color:#ffb347;background:#ffb347" href="https://gemini.google.com/gem/1a7iJ_ariF4UINA5P7HWLDjI3_aVyZNnu?usp=sharing" target="_blank" rel="noopener" data-cur="TRY">Try the agent ↗</a>
   </div>
-</section>
+  <ul><li><b>Agents</b> that act, not just answer</li><li><b>Automation</b> that removes repeat work</li><li><b>Software</b> that manages the whole business</li><li><b>One team</b> from first sketch to monthly upkeep</li></ul>
+ </div></div>
 
-<section>
-  <h2 class="rv">₹10,00,000, every rupee placed</h2>
-  <div class="bars rv" id="bars"></div>
-</section>
-
-<section>
-  <h2 class="rv">The battery crisis</h2>
-  <div class="two">
-    <div class="card rv"><div class="big">+35%</div><p>Component and vehicle costs rise mid-pilot.</p></div>
-    <div class="card rv"><div class="big">−40%</div><p>Of planned docking zones are withdrawn by the university.</p></div>
+ <div class="flag rv"><div>
+  <div>
+   <span class="mono tag">Startup rescue · agent sample 02</span>
+   <h3>Founder 404X-101</h3>
+   <p>A hyper-pragmatic startup diagnostic agent. Drop in a raw startup idea and it strips out feature creep, pins down the hair-on-fire early adopters, maps exactly how the idea would fail, and hands back a zero-budget validation kit and an investor-ready pitch. Change your idea mid-way and it recalibrates instead of repeating itself.</p>
+   <div class="agent-tags"><span>PAIN-POINT EXTRACTION</span><span>FAILURE MAP</span><span>LEAN CANVAS</span><span>VALIDATION KIT</span><span>INVESTOR Q&amp;A DEFENSE</span></div>
+   <div class="agent-actions"><button type="button" class="btn fill" id="sampleBtn" style="border-color:#ffb347;background:#ffb347" data-cur="READ">See a sample diagnosis ↗</button><a class="btn wa-link" data-msg="Hi WHY Z?, I'd like to try the Founder 404X-101 startup agent." target="_blank" rel="noopener" data-cur="CHAT">Get it for your team ↗</a></div>
   </div>
-  <p class="rv" style="margin-top:28px;max-width:46ch;font-size:19px;line-height:1.5">The answer: bicycles only, e-bikes paused, ₹1.3L moved into the cost gap and live availability tech. More turnover per bicycle, not more bicycles. The 50-vehicle floor, the safety budget and the ₹1L reserve stay untouched.</p>
+  <ul><li><b>01</b> Executive diagnostic: users, problem, MVP scope, first 48 hours</li><li><b>02</b> Startup failure map</li><li><b>03</b> Lean canvas, risk matrix, problem-solution fit</li><li><b>04</b> Zero-budget validation kit</li><li><b>05</b> Pitch and investor Q&amp;A defense</li></ul>
+ </div></div>
+
+ <div class="flag rv"><div>
+  <div>
+   <span class="mono tag">Strategy generator · agent sample 03</span>
+   <h3>Strategy Fire</h3>
+   <p>An elite strategy agent for high-pressure business challenges. Give it a problem statement and it returns a laser-focused, 500-word winning strategy that works through every stage: the challenge briefing and budget plan, the curveball and how to adapt, the final pitch, and the evaluation and Q&amp;A. Direct, dense and free of fluff.</p>
+   <div class="agent-tags"><span>BUDGET PLANNING</span><span>CURVEBALL ADAPTATION</span><span>FINAL PITCH</span><span>Q&amp;A DEFENSE</span><span>500 WORDS</span></div>
+   <div class="agent-actions"><button type="button" class="btn fill" id="roundsBtn" style="border-color:#ffb347;background:#ffb347" data-cur="READ">See what it returns ↗</button><a class="btn wa-link" data-msg="Hi WHY Z?, I'd like to try the Strategy Fire agent on a problem statement." target="_blank" rel="noopener" data-cur="CHAT">Try it on my problem ↗</a></div>
+  </div>
+  <ul><li><b>01</b> Challenge briefing &amp; budget planning</li><li><b>02</b> Curveball &amp; strategic adaptation</li><li><b>03</b> Final pitch</li><li><b>04</b> Final evaluation &amp; Q&amp;A</li></ul>
+ </div></div>
+</div></section>
+
+<section id="work" style="padding-bottom:90px"><div class="wrap">
+ <div class="head rv"><div class="mono">03 / Who we've built for</div><h2>Clients, <em>named.</em></h2><p class="lead">Move your cursor across the strip to glide through. Linger on a card for more. Click to go inside.</p></div></div>
+ <div class="hscroll" id="railWork"><div class="rail" id="railWorkIn"></div></div>
+ <div class="progress"><i id="pgWork"></i></div><div class="railhint mono"><span>← move cursor →</span><span id="cntWork"></span></div>
 </section>
 
-<section>
-  <h2 class="rv">One campus proves it. Many scale it.</h2>
-  <p class="rv" style="max-width:44ch;font-size:19px;line-height:1.5">The same playbook (bicycle-heavy fleet, docking-zone optimisation, campus partnership) replicates city to city, funded by subscriptions and per-ride revenue.</p>
-  <button class="btn rv" data-pitch>Read the investment pitch</button>
+<section id="students" style="padding-top:110px"><div class="wrap">
+ <div class="head rv"><div class="mono">04 / Gen-Z interns at work</div><h2>Portfolios that<br>get <em>noticed.</em></h2><p class="lead">Portfolio websites built by our enthusiastic Gen-Z interns. Hover to glide, click to go inside.</p></div></div>
+ <div class="hscroll" id="railStu"><div class="rail" id="railStuIn"></div></div>
+ <div class="progress"><i id="pgStu"></i></div>
+ <div class="wrap">
+  <div class="fyp rv" data-dwell>
+   <span class="mono">Final-year projects</span>
+   <h3>Deadline close?<br><em>We'll rock it.</em></h3>
+   <p>An innovative team of enthusiastic Gen-Z interns that has shipped for hackathons, enterprises and government programmes, ready to build your final-year project.</p>
+   <div class="chips"><span>AI / ML</span><span>IoT</span><span>Robotics</span><span>Cybersecurity</span><span>Web &amp; mobile</span><span>Automotive</span></div>
+   <a class="btn fill wa-link" data-msg="Hi WHY Z?, I need help with a final-year project. Title: ... Deadline: ..." target="_blank" rel="noopener" data-cur="CHAT">Send title + deadline on WhatsApp ↗</a>
+  </div>
+ </div>
 </section>
-<footer>7.55.AM.//? Made with lime, lemon cake and cold brew. Sunset’s nearly here ☀️</footer>
+
+<section class="teamsec" id="team">
+ <div class="wrap head rv" style="margin-bottom:30px"><div class="mono">05 / The team</div><h2 style="font-size:clamp(48px,6.5vw,100px)">Faces behind <em>WHY Z?</em></h2></div>
+ <div class="mlabel mono"><span>Core team + Crunch squad</span><span>Hover to peek · click to hold · confirm to open LinkedIn</span></div>
+ <div class="mwrap"><div class="mrow" id="rowA"></div></div>
+ <div class="mlabel mono"><span>Interns</span><a href="https://sanghamitra-xi.vercel.app/" target="_blank" rel="noopener">Internships open for November ↗</a></div>
+ <div class="mwrap"><div class="mrow rev" id="rowB"></div></div>
+</section>
+
+<section id="collab" style="padding:120px 0"><div class="wrap">
+ <div class="head rv"><div class="mono">06 / Collaborated with</div><h2>Places &amp; people<br><em>we build with.</em></h2><p class="lead">The organisations we've worked with, and the important people behind each. Ecosystem references also include Ashok Leyland and Ford.</p></div>
+ <div class="orgs rv" id="orgGrid"></div>
+ <div class="follow rv"><span class="mono">Follow on LinkedIn</span><a href="https://www.linkedin.com/company/yz-five/" target="_blank" rel="noopener">WHY Z? ↗</a><a href="https://www.linkedin.com/company/the-invincible-fire/" target="_blank" rel="noopener">The Invincible Fire ↗</a><a href="https://www.linkedin.com/company/sanghamitra-ventures/" target="_blank" rel="noopener">Sanghamitra Ventures ↗</a></div>
+</div></section>
+
+<section class="contact" id="contact"><div class="wrap cgrid">
+ <div class="rv"><div class="mono" style="color:var(--mut);margin-bottom:20px">07 / Let's talk</div><h2 class="pour">Your dream software is just, just one call away. <em>Connect!</em></h2>
+  <a class="btn fill callbtn" href="tel:+919345994213" data-cur="CALL">Call +91 93459 94213 ↗</a>
+  <div class="clinks mono"><a href="tel:+919345994213">+91 93459 94213</a><a href="mailto:sanghamitra.ventures@gmail.com">sanghamitra.ventures@gmail.com</a></div></div>
+ <form class="wa rv" id="waForm">
+  <input required name="name" placeholder="Your name">
+  <select name="need"><option>SaaS (billing, compliance, e-commerce, delivery)</option><option>Custom software</option><option>AI agent / automation</option><option>Hardware business management software</option><option>Website &amp; branding</option><option>Portfolio website</option><option>Final-year project</option></select>
+  <textarea name="brief" rows="3" placeholder="One line on what you need"></textarea>
+  <button class="wabtn" type="submit" data-cur="CHAT"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20 3.5A11 11 0 0 0 3.2 17.4L2 22l4.7-1.2A11 11 0 1 0 20 3.5zm-8 17a9 9 0 0 1-4.6-1.3l-.3-.2-2.8.7.8-2.7-.2-.3A9 9 0 1 1 12 20.5zm5-6.7c-.3-.1-1.6-.8-1.9-.9s-.5-.1-.7.1-.8.9-.9 1.1-.3.2-.6.1a7.400 7.400 0 0 1-3.700-3.200c-.3-.5.3-.5.8-1.500.1-.2 0-.3 0-.5l-.9-2.100c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.200 5.200 5.200 0 0 0 1.100 2.800 11.900 11.900 0 0 0 4.600 4c1.700.7 2.400.8 3.300.7a2.800 2.800 0 0 0 1.800-1.300 2.300 2.300 0 0 0 .2-1.300c-.1-.1-.3-.2-.6-.3z"/></svg>Open WhatsApp chat</button>
+ </form>
+</div></section>
 </main>
+<footer><div class="wrap"><span>© 2026 WHY Z? = YZ=?Z</span><span>SaaS × AI agents × Automation × Projects</span><span>Built for the next iteration ↗</span></div></footer>
 
-<div id="dock"><button data-fx="ripple" class="on">💧 Ripple</button><button data-fx="light">🔦 Flashlight</button><button data-fx="trail">📸 Trail</button><button data-fx="follow" class="on">✍️ Follow</button></div>
-<div id="night"></div><div class="pour"><i></i></div><div id="cup">☕</div><div id="stream"></div><div id="chase"></div>
-<div id="trip"></div>
-
-<button id="lamp" data-pitch aria-label="Open the investment pitch">
-  <b>Investment opportunity: read the pitch here</b>
-  <svg viewBox="0 0 50 70"><rect x="21" y="0" width="8" height="14" rx="3" fill="#3b2314"/><path d="M10 22a15 15 0 0 1 30 0v6H10z" fill="#3b2314"/><ellipse class="glow" cx="25" cy="48" rx="22" ry="18" fill="#fff7a0" opacity=".9"/><circle cx="25" cy="38" r="14" fill="#ffe45c" stroke="#3b2314" stroke-width="3"/><circle cx="25" cy="38" r="6" fill="#fff"/></svg>
-</button>
-
-<div id="modal" role="dialog" aria-label="Investment pitch">
-  <div><header><span>7.55.AM.//? pitch</span><span><a href="CampusWheels_Pitch.pdf" target="_blank" rel="noopener">Open in new tab</a> <button id="close">Close</button></span></header>
-  <object id="pdf" type="application/pdf" data-src="CampusWheels_Pitch.pdf"><p style="padding:24px">The preview can’t load. <a href="CampusWheels_Pitch.pdf" target="_blank" rel="noopener">Open the pitch PDF</a>. (Make sure CampusWheels_Pitch.pdf sits next to index.html.)</p></object></div>
+<div class="fabs">
+ <button class="fab ask" id="askBtn" data-cur="ASK"><svg viewBox="0 0 24 24"><path d="M4 4h16v12H8l-4 4z"/></svg><span>Ask Z?</span></button>
+ <a class="fab wa wa-link" data-msg="Hi WHY Z?, I'd like to talk about a project." target="_blank" rel="noopener" data-cur="CHAT"><svg viewBox="0 0 24 24"><path d="M20 3.5A11 11 0 0 0 3.2 17.4L2 22l4.7-1.2A11 11 0 1 0 20 3.5z"/></svg><span>WhatsApp</span></a>
 </div>
+<div id="bot" role="dialog" aria-label="Ask Z">
+ <div class="bot-h"><b>Ask Z?</b><button id="botX" aria-label="Close">×</button></div>
+ <div id="msgs" data-lenis-prevent></div>
+ <div class="qs" id="qs"></div>
+ <form id="botf"><input id="botIn" placeholder="Ask anything…" autocomplete="off"><button type="submit">↗</button></form>
+</div>
+<div id="veil"></div>
+<aside id="drawer" data-lenis-prevent aria-hidden="true"></aside>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
 <script>
-const $=s=>document.querySelector(s);
-gsap.registerPlugin(ScrollTrigger);ScrollTrigger.config({ignoreMobileResize:true});
-const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* ===== DATA ===== */
+const WA='919345994213';
+const waLink=m=>`https://wa.me/${WA}?text=${encodeURIComponent(m)}`;
+const SIH26='Selected as a Government of India, Smart India Hackathon 2026 Semi-Finalist.';
+const MB='https://raw.githubusercontent.com/Sayantani9/YZ-/main/assets/mausam%3A/';
+const MS=['Commuter','Traveler','Beach and Surf','Agriculture and Gardening','Outdoor Fitness','Event Planner','Health-conscious','Parents and Family'];
+const SUN=[['#1a0b3b','#5b1a8b','#c43a6a'],['#2a1250','#9b2f7a','#ff7a3c'],['#3a1060','#c43a6a','#ffb347'],['#12082a','#7a1f7a','#ff6a3d'],['#2a0f3e','#d4456b','#ffc25a']];
+const grad=i=>{const c=SUN[i%SUN.length];return `linear-gradient(155deg,${c[0]},${c[1]} 55%,${c[2]})`};
+const shot=u=>`https://s0.wp.com/mshots/v1/${encodeURIComponent(u)}?w=1100&h=760`;
 
-/* ---------- cute bike svg (loader + scroll rider) ---------- */
-const bikeSVG=()=>`<svg viewBox="0 0 90 52"><g class="w"><circle cx="18" cy="36" r="13" fill="none" stroke="#3b2314" stroke-width="3"/><path d="M18 24v24M6 36h24M9.5 27l17 18M26.5 27l-17 18" stroke="#3b2314" stroke-width="1"/></g><g class="w"><circle cx="72" cy="36" r="13" fill="none" stroke="#3b2314" stroke-width="3"/><path d="M72 24v24M60 36h24M63.5 27l17 18M80.5 27l-17 18" stroke="#3b2314" stroke-width="1"/></g><path d="M18 36l14-16h26l14 16M32 20l10 16h-0l-24 0M42 36l16-16" fill="none" stroke="#7fb800" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 17h10M58 20l-2-10h8" stroke="#3b2314" stroke-width="3" stroke-linecap="round" fill="none"/><circle cx="34" cy="8" r="9" fill="#2a1a12"/><circle cx="31" cy="7" r="2.6" fill="#fff"/><circle cx="38" cy="7" r="2.6" fill="#fff"/><circle cx="31.5" cy="7.4" r="1" fill="#000"/><circle cx="38.5" cy="7.4" r="1" fill="#000"/></svg>`;
-$('#ld').outerHTML=bikeSVG();
-$('#trip').innerHTML=bikeSVG();
-const tripSvg=$('#trip svg'),tripW=[...tripSvg.querySelectorAll('.w')];
+const SERVICES=[
+ {t:'Billing software',d:'A digital cash register for shops and counters: invoices, GST-ready bills, daily sales and customer records.',c:['SaaS','Subscription'],x:'Starts as a monthly subscription. You pay monthly; we maintain and improve it.'},
+ {t:'Food-safety records',d:'Digital HACCP-style logs for temperatures, checks and audits, replacing paper registers.',c:['SaaS','Compliance'],x:'Quotation-based, with monthly upkeep after launch.'},
+ {t:'E-commerce',d:'Online shops with catalogue, cart, payments and order management, ready to sell.',c:['Web','Payments','Orders'],x:'Quotation-based: a development fee plus monthly maintenance.'},
+ {t:'Food delivery apps',d:'Your own ordering and delivery app for restaurants, so orders and customers stay yours.',c:['Mobile','Web','Restaurants'],x:'Quotation-based: a development fee plus monthly maintenance.'},
+ {t:'Custom software',d:'Tailor-made business applications designed around how your team actually works.',c:['Web','Mobile','IoT'],x:'Scoped with you first, built by our enthusiastic Gen-Z interns.'},
+ {t:'Websites & branding',d:'A clear digital presence: website, identity and the pages that bring in customers.',c:['Websites','Identity'],x:'Quotation-based, delivered as a finished site.'},
+ {t:'AI agents & automation',d:'Agents and workflows that do real work inside your business instead of sitting in a chat box.',c:['AI agents','Automation'],x:'Built together with your software so it connects to your real data.'},
+ {t:'Hardware business systems',d:'Software management for entire hardware businesses: billing, inventory, service desk, suppliers, dealers and orders.',c:['Inventory','Service desk','Billing','Dealers'],x:'One connected system, then monthly maintenance and improvements.'}
+];
 
-/* ---------- decorations: soot sprites + snacks ---------- */
-const fx=$('#fx');
-const mouse={x:innerWidth/2,y:innerHeight/2,on:false},ghosts=[],FX={ripple:true,light:false,trail:false,follow:true};
-/* ghosts: random spawn + fade out; curious ones chase the cursor, shy ones flee; click to spawn one */
-function spawn(x,y){if(ghosts.length>=7)return;const el=document.createElement('div');el.className='soot';fx.appendChild(el);ghosts.push({el,x:x??Math.random()*innerWidth,y:y??Math.random()*innerHeight,vx:0,vy:0,s:.6+Math.random()*.7,a:Math.random()*6.28,mode:Math.random()<.5?1:-1,born:performance.now(),life:4500+Math.random()*5000});requestAnimationFrame(()=>el.classList.add('on'))}
+const WORK=[
+ {client:'GOVT. OF INDIA',prog:'SIH 2025',name:'SHUDDH',url:'https://shuddh-main-2.vercel.app/',sih:'Selected as a Smart India Hackathon 2025 & 2026 Semi-Finalist.',desc:'AI-driven waste segregation system combining multi-sensor inputs with an optimized classification pipeline.',metric:'79% reported accuracy · multi-sensor + AI pipeline',shows:'Waste segregation / multi-sensor classification'},
+ {client:'BRAND STARTUP',prog:'Startup build',name:'Pistons Autopedia',url:'https://piston-s-autopedia.vercel.app/',desc:'Interactive automotive encyclopedia for vehicle discovery, specifications and structured car knowledge.',metric:'Vehicle discovery · interactive specifications',shows:'Car discovery / vehicle knowledge'},
+ {client:'BIHAR GOVT.',prog:'Cybersecurity',name:'RAKSHAK',url:'https://rakshak-weld.vercel.app/',desc:'Real-time cyber threat reporting and operational intelligence interface built around rapid reporting and triage.',metric:'40% reported manual triage-time reduction · Python + Flask',shows:'Cyber threat reporting / rapid triage'},
+ {client:'ISRO',prog:'Satellite + ML',name:'Vayunetra',url:'https://vayunetra-five.vercel.app/',sih:SIH26,desc:'Satellite-based air-quality forecasting using remote-sensing datasets and machine-learning regression models.',metric:'87% reported accuracy · remote sensing + ML',shows:'Satellite AQI forecasting / environmental intelligence'},
+ {client:'COGNIZANT',prog:'Finalist project',name:'Smart Attendance System',url:'https://sayantani9.github.io/SMART-ATTENDANCE-SYSTEM_COGNIZANT/',desc:'Computer-vision and IoT attendance system designed to automate recognition and reduce repetitive manual operations.',metric:'95% reported accuracy · 70% manual time saved',shows:'Computer vision / automated attendance'},
+ {client:'LARSEN & TOUBRO',prog:'Robotics + ML',name:'Tendrix',url:'https://tendrix-site.vercel.app/#innovations',desc:'Bio-inspired tentacle gripper robotic arm paired with an ML emergency-landing control concept for power-loss scenarios.',metric:'Robotic manipulation · emergency landing control',shows:'Robotic manipulation / emergency control'},
+ {client:'LARSEN & TOUBRO',prog:'Civic operations',name:'ROADPULSE',kind:'road',url:'https://civic-fix-27.preview.emergentagent.com/dashboard',sih:SIH26,desc:'A civic-fix dashboard interface presented as an operational web application for tracking and managing reported public issues.',metric:'Dashboard workflow · issue-focused civic operations',shows:'Civic issues / operational dashboard'},
+ {client:'LARSEN & TOUBRO',prog:'Command center',name:'NIRIKSH',url:'https://niriksh-command-center.vercel.app/',sih:SIH26,desc:'A command-center style web application designed around centralized monitoring, information and operational visibility.',metric:'Command interface · centralized operational view',shows:'Monitoring / command-center UX'},
+ {client:'GOVT. OF INDIA',prog:'SIH 2026',name:'MAUSAM Webapp',url:'https://mausam-blond.vercel.app/',sih:SIH26,desc:'Hyper-local, persona-driven weather intelligence built around contextual forecasts, alerts and recommendations.',metric:'India-focused weather intelligence · contextual user feeds',shows:'Weather / personalization / actionable forecasts'},
+ {client:'GOVT. OF INDIA',prog:'SIH 2026',name:'MAUSAM Application',kind:'phones',screens:true,host:'MAUSAM · Expo Go mobile build',url:'https://app.emergent.sh/share-preview?app=exp%3A%2F%2Fmausam-family.preview.emergentagent.com%3Fexpo_go_prompt_device_auth%3D1%26expo_go_device_auth_verification_uri_override%3Dapp.emergent.sh&job_id=6b70cfb8-bd7e-45c2-8d37-de104c44b559',cta:'Try the MAUSAM app ↗',sih:SIH26,desc:'Mobile companion build for MAUSAM, presented through Expo Go for on-device testing and preview, with eight persona screens.',metric:'Expo Go preview · iOS + Android testing path',shows:'Mobile weather experience / 08 persona screens'},
+ {client:'GOVT. OF INDIA',prog:'With WHY Z? AI',name:'KAARYA [WITH AI]',url:'https://kaarya-9fn9.vercel.app/',desc:'Take a workspace that already works, then add an intelligence layer. WHY Z? AI solutions turn repetitive work into assisted workflows and surface the right information faster.',metric:'AI integration · workflow intelligence · product experience',shows:'Existing product × AI layer / smarter workflows'},
+ {client:'DELHI POLICE',prog:'Public safety',name:'RAKSHA',url:'https://rakshak-sand.vercel.app/',desc:'A Delhi Police project presented as a focused digital interface for public-facing safety and operational use.',metric:'Digital safety interface · live build',shows:'Public-facing digital experience / safety interface'},
+ {client:'BRAND STARTUP',prog:'Startup build',name:'ECOKADAI',url:'https://ecokadai.vercel.app/#product',desc:'EcoKadai is a live product in the WHY Z? network, opening directly at its product section.',metric:'Live product experience · web build',shows:'Product interface / live web experience'},
+ {client:'LARSEN & TOUBRO',prog:'Web project',name:'RUNWAY',url:'https://runway-nine-green.vercel.app/',desc:'Runway is part of the WHY Z? live project network. Open the deployed build to explore its interface and functionality.',metric:'Live deployment · interactive web experience',shows:'Product interface / live web build'},
+ {client:'LARSEN & TOUBRO',prog:'Inventory intelligence',name:'FRESHY',url:'https://freshy-alpha.vercel.app/',desc:'A proactive grocery inventory and waste-prevention concept, using coordinated replenishment decisions across a simulated multi-store network.',metric:'Perishable inventory · replenishment planning · waste prevention',shows:'Grocery inventory / multi-store coordination'}
+];
+const STU=[
+ {client:'APR',prog:'Portfolio',name:'APR Portfolio',url:'https://aprportfolio.vercel.app/',desc:'Portfolio website build included in the WHY Z? portfolio archive, with the live experience embedded directly into the site.',metric:'Live portfolio · web experience',shows:'Portfolio design / personal web presence'},
+ {client:'SHINE',prog:'Portfolio',name:"Sayantani's Portfolio",url:'https://shine-sportfolio.vercel.app/',desc:"Sayantani's personal developer portfolio, featuring a game-gated profile experience and direct links to her projects, GitHub, LinkedIn and LeetCode.",metric:'Interactive profile · Flappy Bird entry · developer showcase',shows:'Personal brand / interactive portfolio'},
+ {client:'AKSHAY P. RAJ',prog:'Automotive engineering',name:'Formula Kart Portfolio',url:'https://akshay-portfolio-gray.vercel.app/#bay-formula-kart',desc:'Personal portfolio of a mechanical engineer and automotive enthusiast, including Formula Kart design and development work with Team Falcon Racing.',metric:'Mechanical engineering · Formula Kart · automotive R&D',shows:'Formula Kart study / engineering portfolio'}
+];
+const GH='https://raw.githubusercontent.com/Sayantani9/YZ-/main/assets/';
+const L='https://www.linkedin.com/in/';
+const TEAM=[
+ {n:'G. Sayantani M.B.',r:'Founding Member',li:L+'g-sayantani-mb-65337230b/',img:GH+'sayantani_prf.png'},
+ {n:'Akshay P. Raj',r:'CTO',li:L+'akshay-p-raj/'},
+ {n:'Sanjay Shriram N',r:'Chief Research Lead',li:L+'sanjay-shriram-n-736620327/'},
+ {n:'Sarvajeeth T',r:'Chief Design Lead',li:L+'sarvajeeth-t-a60b1a331/',img:GH+'sarvajeeth_prf.jpeg'},
+ {n:'Samantha Janet R',r:'Technical Lead',li:L+'samantha-janet-r-644a1337b/'},
+ {n:'Keerthiramanaa K M',r:'Technical Lead',li:L+'keerthiramanaa-km-a62259255/'},
+ {n:'Prasanna',r:'Technical Lead',li:L+'prasanna01/'},
+ {n:'Benishaaloysius Pros',r:'Junior Tech',li:L+'benishaaloysius-pros-1ba125395/'},
+ {n:'Sanjhana Selvakumar',r:'Chief Management',li:L+'sanjhana-selvakumar-3bb3a9327/',img:GH+'sanjhana_prf.jpeg'},
+ {n:'Navya Siyyadula',r:'Chief Management',li:L+'navya-siyyadula-3ba91338b/'},
+ {n:'Sujithra S V',r:'Chief Management',li:L+'sujithrasv/'},
+ {n:'Srijith Raju',r:'Market Research',li:L+'srijith-raju-212ba3357/'},
+ {n:'Karisshma Parthiban',r:'Market Research',li:L+'karisshma-parthiban-97b4bb401/'},
+ {n:'Rahul Srivatsav',r:'Tech',li:L+'rahul-srivatsav-26198a289/'},
+ {n:'Syed Abdul Kabeer',r:'Tech',li:L+'syedabdulkabeer/'},
+ {n:'Alphamoris',r:'Tech',li:L+'alphamoris/'}
+];
+const INTERNS=[
+ ['Dhanyatha D','dhanyatha-d-4b8424326/'],['Gowthum Vijaay D','gowthum-vijaay-d/'],['Vasanth Kumar S','vasanth-kumar-s-287637328/'],['Sania Fathima','sania-fathima001/'],
+ ['Meenakshi N','meenakshi-n-645292353/'],['K Shivana','k-shivana-5a00aa364/'],['Lakshana Bhaskar','lakshana-bhaskar-5b3031328/'],['Keerthana Thiyagarajan','keerthana-thiyagarajan-93aba6352/']
+].map(([n,s])=>({n,r:'Intern',li:L+s}));
+
+/* ===== RENDER ===== */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const pad=n=>String(n).padStart(2,'0');
+
+$('svcList').innerHTML=SERVICES.map((s,i)=>`<div class="svc" data-dwell data-cur="OPEN"><span class="n">${pad(i+1)}</span><div><h3>${esc(s.t)}</h3><div class="more"><p>${esc(s.d)}</p><div class="chips">${s.c.map(c=>`<span>${esc(c)}</span>`).join('')}</div><p class="xtra">${esc(s.x)}</p></div></div><span class="arr">+</span></div>`).join('');
+
+const hostOf=it=>it.host||it.url.replace(/^https?:\/\//,'').replace(/\/$/,'');
+function viewHTML(it){
+  if(it.kind==='road')return '<div class="rf"><span>ROADPULSE / CIVIC OPERATIONS</span><h4>FIX THE ROAD.<br>FIX THE SYSTEM.</h4><div class="g"><div><small>OPEN ISSUES</small>TRACK</div><div><small>STATUS</small>TRIAGE</div><div><small>ACTION</small>RESOLVE</div></div></div>';
+  if(it.kind==='phones')return '<div class="phones">'+MS.slice(0,4).map((s,k)=>`<img src="${MB}mausam${k+1}.png" alt="MAUSAM — ${s}" loading="lazy" onerror="this.style.visibility='hidden'">`).join('')+'</div>';
+  return `<iframe data-src="${esc(it.url)}" title="Preview of ${esc(it.name)}" tabindex="-1" referrerpolicy="no-referrer-when-downgrade" onload="if(this.dataset.on==='1')this.classList.add('ok')"></iframe>`;
+}
+const frameHTML=it=>`<div class="frame"><div class="fbar"><i></i><i></i><i></i><span class="furl">${esc(hostOf(it))}</span></div><div class="fview" data-ph="${esc(it.name)}">${viewHTML(it)}</div></div>`;
+function cardHTML(it,i,g){
+  return `<article class="card" tabindex="0" data-g="${g}" data-i="${i}" data-dwell data-cur="VIEW" style="--g:${grad(i+(g==='stu'?2:0))}"><div class="chead"><h3 class="client">${esc(it.client)}</h3><div class="csub"><span>${pad(i+1)}</span><span>${esc(it.prog)}</span></div></div>${frameHTML(it)}<div class="cfoot"><div class="a"><div class="pname">${esc(it.name)}</div><span class="cgo">VIEW ↗</span></div><div class="b">${esc(it.metric)}<em>What it shows — ${esc(it.shows)}</em></div></div></article>`;
+}
+$('railWorkIn').innerHTML=WORK.map((it,i)=>cardHTML(it,i,'work')).join('');
+$('cntWork').textContent=WORK.length+' builds';
+$('railStuIn').innerHTML=STU.map((it,i)=>cardHTML(it,i,'stu')).join('')+`<a class="card cta wa-link" data-msg="Hi WHY Z?, I want a portfolio website built." target="_blank" rel="noopener" data-cur="CHAT" style="--g:${grad(4)}"><div class="chead"><h3 class="client">YOUR NAME</h3><div class="csub"><span>NEXT</span><span>Could be yours</span></div></div><div class="frame"><div class="fbar"><i></i><i></i><i></i><span class="furl">yourname.com</span></div><div class="fview"><div class="rf" style="background:linear-gradient(135deg,#1a0b3b,#c43a6a)"><span>Your portfolio</span><h4>YOUR<br>SITE.<br>NEXT.</h4><span>Tell us on WhatsApp</span></div></div></div><div class="cfoot"><div class="a"><div class="pname">Your portfolio</div><span class="cgo">CHAT ↗</span></div></div></a>`;
+
+/* frames: scale a 1280x800 desktop page exactly to the frame width */
+const ro=new ResizeObserver(es=>es.forEach(e=>e.target.style.setProperty('--s',(e.contentRect.width/1280).toFixed(4))));
+const watch=root=>root.querySelectorAll('.fview').forEach(v=>ro.observe(v));
+watch($('railWorkIn'));watch($('railStuIn'));
+
+/* team marquee */
+const slug=li=>li.split('/in/')[1].replace(/\/$/,'');
+const SUITS=['♠','♥','♦','♣'];
+function faceErr(img){const a=JSON.parse(img.dataset.srcs),k=(+img.dataset.k||0)+1;if(k<a.length){img.dataset.k=k;img.src=a[k]}else img.remove()}
+const faceSrcs=m=>{const s=slug(m.li);return [m.img,'faces/'+s+'.jpg','faces/'+s+'.jpeg','faces/'+s+'.png','faces/'+s+'.webp','https://unavatar.io/linkedin/'+s].filter(Boolean)};
+const ROLE_ABOUT={'Founding Member':'Founding member of WHY Z?. Developer behind several of the projects and the portfolio featured on this site.','CTO':'CTO of WHY Z?. Mechanical engineer and automotive enthusiast who worked on a Formula Kart with Team Falcon Racing.','Chief Research Lead':'Chief Research Lead at WHY Z?, driving the research behind what we build.','Chief Design Lead':'Chief Design Lead at WHY Z?, shaping how our products look and feel.','Technical Lead':'Technical Lead at WHY Z?, building and shipping client projects.','Chief Management':'Chief Management in the WHY Z? Crunch Squad, keeping projects and people on track.','Market Research':'Market Research in the WHY Z? Crunch Squad, studying what clients and users need.','Junior Tech':'Junior Tech at WHY Z?, building and shipping with the core team.','Tech':'Tech member of the WHY Z? Crunch Squad, building software for clients.','Intern':'Intern at WHY Z?, building real projects with the team.'};
+const memHTML=(m,i)=>{const a=faceSrcs(m),s=SUITS[i%4],ab=m.a||ROLE_ABOUT[m.r]||'';return `<div class="mem" tabindex="0" role="button" aria-label="${esc(m.n)}, ${esc(m.r)}. Turn the card" data-li="${esc(m.li)}" data-cur="TURN"><div class="fc3"><div class="face front" style="--g:${grad(i)}"><span class="idx">${s}</span><span class="idx b">${s}</span><h4 class="nm">${esc(m.n)}</h4><span class="rl">${esc(m.r)}</span><span class="tp">Hover or tap to turn</span></div><div class="face back" style="--g:${grad(i)}"><span class="ini">${esc(m.n.trim()[0])}</span><img src="${esc(a[0])}" data-srcs="${esc(JSON.stringify(a))}" alt="${esc(m.n)}" loading="lazy" onerror="faceErr(this)"><div class="bk"><b>${esc(m.n)}</b><em>${esc(m.r)}</em><p>${esc(ab)}</p><button type="button" class="go">Open LinkedIn ↗</button></div></div></div></div>`};
+const rowHTML=list=>{let a=list.slice();while(a.length<14)a=a.concat(list);const s=a.map(memHTML).join('');return s+s};
+$('rowA').innerHTML=rowHTML(TEAM);$('rowB').innerHTML=rowHTML(INTERNS);
+const GO='Open LinkedIn ↗';
+document.addEventListener('click',e=>{
+  const go=e.target.closest('.go');
+  if(go){e.stopPropagation();const m=go.closest('.mem');
+    if(go.classList.contains('armed')){clearTimeout(go._t);go.classList.remove('armed');go.textContent=GO;window.open(m.dataset.li,'_blank','noopener')}
+    else{go.classList.add('armed');go.textContent='Tap again to confirm ✓';go._t=setTimeout(()=>{go.classList.remove('armed');go.textContent=GO},3500)}
+    return}
+  const m=e.target.closest('.mem'),was=m&&m.classList.contains('flip');
+  document.querySelectorAll('.mem.flip').forEach(x=>x.classList.remove('flip'));
+  if(m&&!was)m.classList.add('flip');
+});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('mem')){e.preventDefault();e.target.click()}});
+
+document.querySelectorAll('.wa-link').forEach(a=>a.href=waLink(a.dataset.msg||'Hi WHY Z?'));
+const stars=$('stars');for(let i=0;i<56;i++){const s=document.createElement('span');s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*62}%;animation-delay:${Math.random()*4}s;opacity:${.3+Math.random()*.7};${i%3?'animation:none;':''}`;stars.appendChild(s)}
+
+/* ===== PILLAR / SERVICE tap (touch) ===== */
+document.querySelectorAll('.svc,.pillar').forEach(el=>el.addEventListener('click',()=>{if(!FINE)el.classList.toggle('open')}));
+
+/* ===== DWELL: linger to reveal more ===== */
+document.querySelectorAll('[data-dwell]').forEach(el=>{let t;el.addEventListener('mouseenter',()=>{t=setTimeout(()=>el.classList.add('dwell'),900)});el.addEventListener('mouseleave',()=>{clearTimeout(t);el.classList.remove('dwell')})});
+
+/* ===== DRAWER ===== */
+const drawer=$('drawer'),veil=$('veil');
+function openItem(it,g,i){
+  const scr=it.screens?`<div class="screens">${MS.map((s,k)=>`<img src="${MB}mausam${k+1}.png" alt="MAUSAM — ${s}" loading="lazy" onerror="this.remove()">`).join('')}</div>`:'';
+  const msg=`Hi WHY Z?, I saw ${it.client} — ${it.name} on your site. I want something like this built.`;
+  drawer.innerHTML=`<div class="d-top" style="--g:${grad(i+(g==='stu'?2:0))}"><button class="d-x" id="dx" aria-label="Close">×</button>${frameHTML(it)}</div>
+  <div class="d-body"><span class="mono" style="color:#ffb347">${esc(it.prog)}</span><h3>${esc(it.client)}</h3><h4>${esc(it.name)}</h4>${it.sih?`<span class="badge">${esc(it.sih)}</span>`:''}<p>${esc(it.desc)}</p><div class="d-metric">${esc(it.metric)}<br>What it shows — ${esc(it.shows)}</div>${scr}
+  <div class="d-btns"><a class="btn fill" href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.cta||'Open live ↗')}</a><a class="btn" href="${waLink(msg)}" target="_blank" rel="noopener">Build one like this ↗</a></div></div>`;
+  drawer.classList.add('show');veil.classList.add('show');drawer.setAttribute('aria-hidden','false');drawer.scrollTop=0;document.documentElement.style.overflow='hidden';
+  watch(drawer);drawer.querySelectorAll('iframe[data-src]').forEach(f=>{f.dataset.on='1';f.src=f.dataset.src});$('dx').onclick=closeDrawer;
+}
+function closeDrawer(){drawer.classList.remove('show');veil.classList.remove('show');drawer.setAttribute('aria-hidden','true');document.documentElement.style.overflow=''}
+veil.onclick=closeDrawer;document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeDrawer();$('bot').classList.remove('show')}});
+document.querySelectorAll('.card[data-g]').forEach(c=>{const open=()=>{const g=c.dataset.g,i=+c.dataset.i;openItem((g==='work'?WORK:STU)[i],g,i)};c.addEventListener('click',open);c.addEventListener('keydown',e=>{if(e.key==='Enter')open()})});
+
+/* ===== ASSISTANT (instant answers, human on WhatsApp) ===== */
+const KB=[
+ {k:['price','cost','charge','fee','how much','rate','budget'],a:'Billing software runs on a monthly subscription. Everything else is quotation-based: a development fee plus monthly maintenance. Share what you need and we\'ll quote it.'},
+ {k:['final','fyp','deadline','college','project help','btech','b.e'],a:'Yes. Our team of enthusiastic Gen-Z interns takes final-year projects, even with tight deadlines: AI/ML, IoT, robotics, cybersecurity, web and mobile. Send your title and deadline on WhatsApp.'},
+ {k:['intern','join','career','hiring'],a:'Internships are open for the November cohort. Apply at sanghamitra-xi.vercel.app, or ask us on WhatsApp.'},
+ {k:['portfolio'],a:'We build portfolio websites. See the Interns section for live examples, then tell us what you want on yours.'},
+ {k:['hardware','inventory','stock','shop','dealer','service desk'],a:'We build software to manage a whole hardware business: billing, inventory, service desk, suppliers, dealers and orders in one connected system.'},
+ {k:['agent','ai','automat','bot'],a:'We build AI agents and automation together with your software, so they act on your real workflows. Our showcase agents are the Competition Innovation Engine, Founder 404X-101 (startup rescue) and Strategy Fire (winning strategy generator), all in the AI Agent section.'},
+ {k:['billing','pos','invoice','haccp','food','ecommerce','e-commerce','delivery','website','custom','build','offer','service','what do','software'],a:'We build: billing software, food-safety records, e-commerce, food delivery apps, custom software, websites and branding, AI agents and automation, and hardware-business systems. Open the Build section for details.'},
+ {k:['who','team','founder'],a:'WHY Z? builds software with a team of enthusiastic Gen-Z interns. Our team is in the Team section, each linked to LinkedIn.'}
+];
+const msgs=$('msgs'),qs=$('qs');
+function say(t,u,wa){const d=document.createElement('div');d.className='m'+(u?' u':'');d.textContent=t;if(wa){const a=document.createElement('a');a.href=waLink(wa);a.target='_blank';a.rel='noopener';a.textContent='Continue on WhatsApp ↗';d.appendChild(document.createElement('br'));d.appendChild(a)}msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight}
+function ask(q){say(q,true);const l=q.toLowerCase();const hit=KB.find(e=>e.k.some(w=>l.includes(w)));setTimeout(()=>say(hit?hit.a:'Good question — a person should answer that one.',false,'Hi WHY Z?, '+q),350)}
+say('Hi! Ask me anything about what we build. For anything specific, a real person answers on WhatsApp.');
+['What do you build?','Pricing?','Final-year project','Hardware business software','Internships'].forEach(q=>{const b=document.createElement('button');b.type='button';b.textContent=q;b.onclick=()=>ask(q);qs.appendChild(b)});
+$('askBtn').onclick=()=>$('bot').classList.toggle('show');$('botX').onclick=()=>$('bot').classList.remove('show');
+$('botf').onsubmit=e=>{e.preventDefault();const v=$('botIn').value.trim();if(v){ask(v);$('botIn').value=''}};
+
+/* ===== CONTACT -> WHATSAPP ===== */
+$('waForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);const m=`Hi WHY Z?, I'm ${f.get('name')}. I need: ${f.get('need')}.${f.get('brief')?' '+f.get('brief'):''}`;window.open(waLink(m),'_blank','noopener')};
+
+/* ===== MOTION: cursor, parallax, hover-driven horizontal scroll ===== */
+const FINE=matchMedia('(hover:hover) and (pointer:fine)').matches;
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+let mx=innerWidth/2,my=innerHeight/2,gx=mx,gy=my,rx=mx,ry=my,px=0,py=0,tx=0,ty=0;
+const dot=$('dot'),ring=$('ring'),glow=$('glow'),label=$('curLabel'),hero=$('hero');
+if(FINE){document.body.classList.add('fine')}
+addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;tx=(mx/innerWidth-.5)*2;ty=(my/innerHeight-.5)*2});
+document.addEventListener('mouseover',e=>{const h=e.target.closest('[data-cur]');if(h){label.textContent=h.dataset.cur;ring.classList.add('hot');document.body.classList.add('ishot')}else{ring.classList.remove('hot');document.body.classList.remove('ishot')}});
+
+const rails=[['railWork','railWorkIn','pgWork'],['railStu','railStuIn','pgStu']].map(([w,r,p])=>({wrap:$(w),rail:$(r),pg:$(p),target:0,x:0,max:0}));
+const measure=R=>{R.max=Math.max(0,R.rail.scrollWidth-R.wrap.clientWidth)};
+rails.forEach(R=>{
+  measure(R);new ResizeObserver(()=>measure(R)).observe(R.rail);
+  R.wrap.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const b=R.wrap.getBoundingClientRect(),u=clamp(((e.clientX-b.left)/b.width-.08)/.84,0,1);R.target=u*R.max});
+  R.wrap.addEventListener('focusin',e=>{if(!FINE)return;const c=e.target.closest('.card');if(c){R.wrap.scrollLeft=0;R.target=clamp(c.offsetLeft-(R.wrap.clientWidth-c.offsetWidth)/2,0,R.max)}});
+  R.wrap.addEventListener('scroll',()=>{if(FINE)return;const m=R.wrap.scrollWidth-R.wrap.clientWidth;R.pg.style.transform=`scaleX(${m>0?R.wrap.scrollLeft/m:0})`},{passive:true});
+});
+const heroEls={stars:hero.querySelector('.stars'),sun:hero.querySelector('.sun i'),hills:[...hero.querySelectorAll('.hills svg')],inn:hero.querySelector('.hero-in')};
+let heroVis=true;new IntersectionObserver(es=>{heroVis=es[0].isIntersecting}).observe(hero);
+const setT=(el,x,y)=>{el.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`};
+function loop(){
+  if(FINE){
+    dot.style.transform=`translate3d(${mx}px,${my}px,0) translate(-50%,-50%)`;
+    rx+=(mx-rx)*.16;ry+=(my-ry)*.16;ring.style.transform=`translate3d(${rx}px,${ry}px,0) translate(-50%,-50%)`;
+    gx+=(mx-gx)*.07;gy+=(my-gy)*.07;glow.style.transform=`translate3d(${gx}px,${gy}px,0)`;
+    px+=(tx-px)*.06;py+=(ty-py)*.06;
+    if(heroVis){setT(heroEls.stars,px*-8,py*-6);setT(heroEls.sun,px*-34,py*-20);heroEls.hills.forEach((hl,i)=>setT(hl,px*[-22,-12,-5][i],0));setT(heroEls.inn,px*10,py*6)}
+    let tx2=mx+30,ty2=my+26;FL.forEach((l,i)=>{const k=Math.max(.1,.42-i*.02);l.x+=(tx2-l.x)*k;l.y+=(ty2-l.y)*k;l.el.style.transform=`translate3d(${l.x.toFixed(1)}px,${l.y.toFixed(1)}px,0)`;tx2=l.x+8;ty2=l.y});
+  }
+  rails.forEach(R=>{const d=R.target-R.x;if(Math.abs(d)>.05){R.x+=d*.085;R.rail.style.transform=`translate3d(${(-R.x).toFixed(2)}px,0,0)`;R.pg.style.transform=`scaleX(${R.max?(R.x/R.max).toFixed(4):0})`}});
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+
+/* ===== NEW: collaborators, pour, follow text, photo trail, sunset scroll ===== */
+const LI='https://www.linkedin.com/';
+const ORGS=[
+ {n:'GDC, IIT Madras',links:[['Website','https://gdciitm.org/']],ppl:[['Raghuttama Rao',LI+'in/raghuttama-rao-350b072/'],['Anand K V',LI+'in/anand-kv-8288842/']]},
+ {n:'SSN iFound',links:[['LinkedIn',LI+'company/ssnifound/posts/?feedView=all']],ppl:[['T S Giridharan',LI+'in/t-s-giridharan/'],['Boniface Pascal Raj',LI+'in/bonifacepascalraj/']]},
+ {n:'EAI',links:[['Website','https://www.eai.in/']],ppl:[['Narasimhan Santhanam',LI+'in/narasimhan-santhanam/']]},
+ {n:'Sammati Consultation',links:[['Website','https://www.sammaticonsulting.com/']],ppl:[['Sriram Veeraraghavan',LI+'in/sriram-veeraraghavan-4924b9/']]},
+ {n:'Carbon Loops',links:[['Website','https://carbonloops.com/']],ppl:[['Kern Agrawal',LI+'in/kern-agrawal-66104623/']]},
+ {n:'IIT Madras Research Park',links:[['LinkedIn',LI+'company/iitmrp/posts/?feedView=all']],ppl:[['Satyanarayanan Seshadri','https://wsai.iitm.ac.in/faculty/satyanarayanan_seshadri/']]},
+ {n:'The Invincible Fire',t:'Collaborating team',d:'The team behind SHUDDH, our Smart India Hackathon waste-intelligence build.',links:[['Website','https://shuddh-main-2.vercel.app/about'],['LinkedIn',LI+'company/the-invincible-fire/']],ppl:[]},
+ {n:'Sanghamitra Ventures',t:'Collaborating venture',d:'Our venture partner, and the home of the WHY Z? internship hub.',links:[['Website','https://sanghamitra-xi.vercel.app/'],['LinkedIn',LI+'company/sanghamitra-ventures/']],ppl:[]}
+];
+$('orgGrid').innerHTML=ORGS.map((o,i)=>`<div class="org"><span class="mono">${pad(i+1)} / ${esc(o.t||'Collaborated with')}</span><h3>${esc(o.n)}</h3>${o.d?`<p>${esc(o.d)}</p>`:''}<div class="links">${o.links.map(l=>`<a class="btn" href="${esc(l[1])}" target="_blank" rel="noopener" data-cur="OPEN">${l[0]} ↗</a>`).join('')}</div>${o.ppl.length?`<div class="ppl"><span class="mono">Important people</span>${o.ppl.map(q=>`<a href="${esc(q[1])}" target="_blank" rel="noopener" data-cur="OPEN"><b>${esc(q[0])}</b><i>↗</i></a>`).join('')}</div>`:''}</div>`).join('');
+
+/* pour scroll: text fills like liquid as you scroll */
+document.querySelectorAll('.pour').forEach(el=>{const html=el.innerHTML;el.innerHTML=`<span class="base">${html}</span><span class="fill" aria-hidden="true">${html}</span>`;el._p=0});
+const pours=[...document.querySelectorAll('.pour')];
+let pTick=false;
+function updPour(){pTick=false;pours.forEach(el=>{const r=el.getBoundingClientRect();el.style.setProperty('--p',clamp((innerHeight*.92-r.top)/(r.height+innerHeight*.3),0,1).toFixed(3))})}
+addEventListener('scroll',()=>{if(!pTick){pTick=true;requestAnimationFrame(updPour)}},{passive:true});updPour();
+
 /* follow text */
-const L=[];[...'RUN! ATTENDANCE AT 8:00'].forEach(c=>{const s=document.createElement('span');s.textContent=c;$('#chase').appendChild(s);L.push({s,x:mouse.x,y:mouse.y})});document.body.classList.add('f');
-let nextSpawn=0;
-gsap.ticker.add(()=>{const t=performance.now();
- if(!reduce&&t>nextSpawn&&ghosts.length<4){spawn();nextSpawn=t+1500+Math.random()*2500}
- for(let i=ghosts.length-1;i>=0;i--){const g=ghosts[i],age=t-g.born;
-  if(age>g.life){g.el.classList.remove('on');if(age>g.life+900){g.el.remove();ghosts.splice(i,1);continue}}
-  g.a+=(Math.random()-.5)*.3;let ax=Math.cos(g.a)*.04,ay=Math.sin(g.a)*.04;
-  const dx=mouse.x-g.x,dy=mouse.y-g.y,d=Math.hypot(dx,dy)||1;
-  if(mouse.on){if(g.mode>0&&d>90){ax+=dx/d*.05;ay+=dy/d*.05}else if(g.mode<0&&d<260){const f=.2*(1-d/260);ax-=dx/d*f;ay-=dy/d*f}}
-  g.vx=(g.vx+ax)*.95;g.vy=(g.vy+ay)*.95;g.x=Math.min(innerWidth-34,Math.max(0,g.x+g.vx));g.y=Math.min(innerHeight-34,Math.max(0,g.y+g.vy));
-  g.el.style.transform=`translate3d(${g.x}px,${g.y+Math.sin(t/260+g.a)*4}px,0) scale(${g.s})`}
- let px=mouse.x+16,py=mouse.y+16;L.forEach(l=>{l.x+=(px-l.x)*.3;l.y+=(py-l.y)*.3;l.s.style.transform=`translate(${l.x}px,${l.y}px)`;px=l.x+9;py=l.y});
-});
-/* pond ripple + photo trail + flashlight */
-const rip=(x,y,k)=>{const r=document.createElement('div');r.className='rip';r.style.cssText=`left:${x}px;top:${y}px;transform:scale(${k})`;document.body.appendChild(r);setTimeout(()=>r.remove(),1500)};
-const PH=['🍋','☕','🍰','🚲','🌅','🌿'],BG=['#ffe45c','#e8c28a','#fff0b0','#c8ef5a','#ffb35c','#b7e82a']; // swap for your own photos: ['photos/1.jpg','photos/2.jpg']
-let lx=0,ly=0,lr=0,pi=0;
-const snap=(x,y)=>{const d=document.createElement('div'),p=PH[pi%PH.length];d.className='snap';d.style.cssText=`left:${x}px;top:${y}px;--r:${(Math.random()*30-15)|0}deg`;d.innerHTML=/\.(jpe?g|png|webp)$/i.test(p)?`<b style="background-image:url(${p})"></b>`:`<b style="background:${BG[pi%BG.length]}">${p}</b>`;pi++;document.body.appendChild(d);setTimeout(()=>d.remove(),1100)};
-addEventListener('pointermove',e=>{mouse.x=e.clientX;mouse.y=e.clientY;mouse.on=true;
- if(FX.light){const r=document.documentElement.style;r.setProperty('--mx',e.clientX+'px');r.setProperty('--my',e.clientY+'px')}
- const n=performance.now();if(FX.ripple&&n-lr>140){lr=n;rip(e.clientX,e.clientY,.45)}
- if(FX.trail&&Math.hypot(e.clientX-lx,e.clientY-ly)>90){lx=e.clientX;ly=e.clientY;snap(lx,ly)}});
-addEventListener('pointerdown',e=>{if(e.target.closest('button,a,#modal'))return;spawn(e.clientX,e.clientY);if(FX.ripple){rip(e.clientX,e.clientY,1);setTimeout(()=>rip(e.clientX,e.clientY,.7),160)}});
-document.querySelectorAll('#dock button').forEach(b=>b.onclick=()=>{const k=b.dataset.fx;FX[k]=!FX[k];b.classList.toggle('on',FX[k]);if(k==='light')document.body.classList.toggle('light',FX[k]);if(k==='follow')document.body.classList.toggle('f',FX[k])});
-/* pour scroll: coffee fills the tube as you scroll */
-const pourEl=$('.pour'),pourCup=$('#cup'),stream=$('#stream');
-function pour(p){pourEl.style.setProperty('--p',p*100+'%');stream.style.height=innerHeight*.52*(1-p)+'px';stream.style.opacity=p<.99?1:0;pourCup.style.transform=`rotate(${-60+50*p}deg)`}
-['🍋','☕','🍰','🌿','🍋','🍃'].forEach((e,i)=>{const d=document.createElement('div');d.className='deco';d.textContent=e;d.style.cssText=`left:${8+i*16+Math.random()*6}%;top:${14+(i%3)*28}%;animation-delay:-${i}s;opacity:.85`;fx.appendChild(d)});
+const FL=[];
+if(FINE){const ftx=$('ftext');[...'LET\u2019S BUILD \u2733 WHY Z?'].forEach(c=>{const s=document.createElement('span');s.textContent=c;ftx.appendChild(s);FL.push({el:s,x:mx,y:my})})}
 
-/* ---------- budget bars ---------- */
-[['Vehicles',3.2],['Technology',1.2],['Docking zones',.8],['Maintenance & safety',.9],['Operations',1],['Partnerships',.4],['Marketing',1],['Reserve',1],['Contingency',.5]].forEach(([n,v])=>{$('#bars').insertAdjacentHTML('beforeend',`<div class="bar"><span>${n}</span><i style="--w:${v/3.2*100}%"></i><b>₹${v}L</b></div>`)});
-
-/* ---------- smooth scroll ---------- */
-const lenis=new Lenis({duration:1.15,smoothTouch:false});
-lenis.on('scroll',ScrollTrigger.update);
-gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
-
-/* ---------- sunset sky: lime → yellow → amber → sunset orange ---------- */
-const TOP=['#d4f53a','#f2f23a','#ffdb2e','#ffb02e','#ff8a3d'],BOT=['#f0ff9e','#fff48a','#ffe06a','#ff9e4a','#ff6a3a'],SUN=['#fffbc0','#fff27a','#ffd23a','#ff9a2e','#ff5a1f'];
-const sky=$('#sky'),sun=$('#sun');
-const setSky=p=>{sky.style.background=`linear-gradient(${gsap.utils.interpolate(TOP,p)},${gsap.utils.interpolate(BOT,p)})`;sun.style.top=(6+p*66)+'vh';sun.style.background=`radial-gradient(circle,${gsap.utils.interpolate(SUN,p)} 40%,transparent 72%)`;pour(p)};
-setSky(0);
-ScrollTrigger.create({trigger:document.body,start:0,end:'max',onUpdate:s=>{
-  setSky(s.progress);
-  const x=s.progress*(innerWidth-90);tripSvg.style.transform=`translateX(${x}px)`;
-  const deg=scrollY*.6;tripW.forEach(w=>w.style.transform=`rotate(${deg}deg)`);
-}});
-gsap.utils.toArray('.deco').forEach((el,i)=>gsap.to(el,{y:()=>(i%2?-1:1)*innerHeight*.5,scrollTrigger:{trigger:document.body,start:0,end:'max',scrub:1.5}}));
-
-/* ---------- reveals ---------- */
-ScrollTrigger.batch('.rv',{start:'top 88%',onEnter:els=>els.forEach((e,i)=>setTimeout(()=>{e.classList.add('in')},i*120))});
-ScrollTrigger.create({trigger:'#bars',start:'top 85%',onEnter:()=>document.querySelectorAll('.bar').forEach(b=>b.classList.add('in'))});
-
-/* ---------- THREE: procedural exploded bicycle ---------- */
-const canvas=$('#gl');
-const R=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'high-performance'});
-R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputEncoding=THREE.sRGBEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.15;
-const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(34,1,.1,60);
-// studio environment (soft boxes) → PBR reflections
-const env=new THREE.Scene();env.background=new THREE.Color(0xfff0a8);
-[[0,6,0,8,.2,8,4],[6,1,4,.2,5,5,3],[-6,2,-4,.2,5,5,2.4],[0,-3,5,8,.2,3,1.2]].forEach(([x,y,z,w,h,d,k])=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshBasicMaterial({color:new THREE.Color(k,k,k*.9)}));m.position.set(x,y,z);env.add(m)});
-const pm=new THREE.PMREMGenerator(R);scene.environment=pm.fromScene(env,.04).texture;
-const key=new THREE.DirectionalLight(0xfff2c0,1.1);key.position.set(3,5,4);scene.add(key,new THREE.HemisphereLight(0xfffbe0,0xc9a14a,.6));
-
-const V=(x,y,z)=>new THREE.Vector3(x,y,z);
-const M=(c,m,r,e)=>new THREE.MeshStandardMaterial({color:c,metalness:m,roughness:r,emissive:e||0,emissiveIntensity:e?1.4:0});
-const mat={frame:M(0xa8e11e,.45,.32),rim:M(0xffd60a,.85,.22),tire:M(0x2b1a10,0,.85),chrome:M(0xe6e6e6,1,.18),basket:M(0xc47a2c,.2,.6),saddle:M(0x5a3420,0,.6),lamp:M(0xffe45c,0,.3,0xffd200),cup:M(0xfff8d6,0,.5),dark:M(0x4a4a4a,.9,.35)};
-const tube=(a,b,r,m)=>{const v=b.clone().sub(a),L=v.length(),me=new THREE.Mesh(new THREE.CylinderGeometry(r,r,L,14),m);me.position.copy(a).add(b).multiplyScalar(.5);me.quaternion.setFromUnitVectors(V(0,1,0),v.normalize());return me};
-const wheel=()=>{const g=new THREE.Group();g.add(new THREE.Mesh(new THREE.TorusGeometry(.55,.065,16,56),mat.tire),new THREE.Mesh(new THREE.TorusGeometry(.49,.02,8,56),mat.rim));
- const hub=new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,.14,16),mat.chrome);hub.rotation.x=Math.PI/2;g.add(hub);
- for(let i=0;i<18;i++){const a=i/18*Math.PI*2;g.add(tube(V(0,0,i%2?.02:-.02),V(Math.cos(a)*.49,Math.sin(a)*.49,0),.005,mat.chrome))}return g};
-
-const root=new THREE.Group();scene.add(root);
-const parts=[];
-const add=(g,dir,t,dist,pos)=>{if(pos)g.position.copy(pos);g.userData={base:g.position.clone(),dir:dir.normalize(),dist,s:{e:0}};root.add(g);parts.push(g);g.userData.t=t;return g};
-const P={bb:V(-.1,-.2,0),rear:V(-.9,0,0),front:V(.9,0,0),head:V(.55,.66,0),seat:V(-.4,.6,0)};
-
-// rear wheel, front wheel (outer layer peels first)
-const rearW=add(wheel(),V(-1,.1,-1),0,1.5,P.rear);
-const frontW=add(wheel(),V(1,.1,1),.04,1.5,P.front);
-// frame
-const frame=new THREE.Group();[[P.head,P.seat],[P.head,P.bb],[P.seat,P.bb],[P.bb,P.rear],[P.seat,P.rear]].forEach(([a,b])=>frame.add(tube(a,b,.032,mat.frame)));
-frame.add(tube(P.head,V(.55,.8,0),.04,mat.chrome));add(frame,V(0,1,0),.2,.55);
-// fork
-const fork=new THREE.Group();fork.add(tube(V(.55,.7,0),V(.9,0,.07),.022,mat.chrome),tube(V(.55,.7,0),V(.9,0,-.07),.022,mat.chrome));add(fork,V(.7,.4,.8),.1,1.2);
-// handlebar
-const bar=new THREE.Group();bar.add(tube(V(.55,.88,-.38),V(.55,.88,.38),.02,mat.chrome),tube(V(.55,.8,0),V(.55,.88,0),.025,mat.chrome));
-[-.38,.38].forEach(z=>{const gr=tube(V(.55,.88,z),V(.55,.88,z*1.2),.03,mat.saddle);bar.add(gr)});add(bar,V(.4,1,0),.3,1.15);
-// saddle
-const sad=new THREE.Group();const sd=new THREE.Mesh(new THREE.SphereGeometry(.12,20,14),mat.saddle);sd.scale.set(1.7,.5,1);sd.position.set(-.45,.8,0);sad.add(sd,tube(V(-.4,.6,0),V(-.43,.76,0),.018,mat.chrome));add(sad,V(-.5,1,0),.35,1.3);
-// crankset (chainring + arms + pedals)
-const crank=new THREE.Group();const ring=new THREE.Mesh(new THREE.CylinderGeometry(.17,.17,.015,28),mat.chrome);ring.rotation.x=Math.PI/2;ring.position.z=.08;
-crank.add(ring,tube(V(0,.18,.1),V(0,-.18,.1),.014,mat.dark),tube(V(0,.18,-.1),V(0,-.18,-.1),.014,mat.dark),new THREE.Mesh(new THREE.BoxGeometry(.14,.025,.07),mat.dark).translateY(.18).translateZ(.14),new THREE.Mesh(new THREE.BoxGeometry(.14,.025,.07),mat.dark).translateY(-.18).translateZ(-.14));
-add(crank,V(0,-.8,.35),.25,1.0,P.bb);
-// chain + rear cog
-const chain=new THREE.Group();chain.add(tube(V(-.1,-.03,.08),V(-.9,.07,.08),.01,mat.dark),tube(V(-.1,-.37,.08),V(-.9,-.07,.08),.01,mat.dark));const cog=new THREE.Mesh(new THREE.CylinderGeometry(.07,.07,.02,18),mat.chrome);cog.rotation.x=Math.PI/2;cog.position.set(-.9,0,.08);chain.add(cog);add(chain,V(-.3,-.9,-.7),.15,1.15);
-// basket with coffee cup + lemon
-const bask=new THREE.Group();const bx=new THREE.Mesh(new THREE.BoxGeometry(.3,.22,.4),new THREE.MeshStandardMaterial({color:0xc47a2c,roughness:.6,wireframe:true}));bx.position.set(.82,.82,0);
-const cup=new THREE.Mesh(new THREE.CylinderGeometry(.06,.045,.12,16),mat.cup);cup.position.set(.82,.78,.08);const lem=new THREE.Mesh(new THREE.SphereGeometry(.07,16,12),M(0xffe92e,0,.5));lem.scale.x=1.3;lem.position.set(.84,.76,-.1);
-bask.add(bx,cup,lem);add(bask,V(1,.9,-.3),.38,1.4);
-// lamp
-const lamp=new THREE.Group();const lb=new THREE.Mesh(new THREE.SphereGeometry(.07,20,16),mat.lamp);lb.position.set(.7,.8,.0);lamp.add(lb,tube(V(.55,.8,0),V(.67,.8,0),.01,mat.dark));add(lamp,V(1,.6,-.9),.42,1.5);
-
-// callouts (target part, anchor on screen)
-const CO=[[frame,'Frame','Lime steel tubes: a bicycle-heavy fleet keeps all 50 vehicles inside budget.',{l:'5%',t:'20%'}],
-[frontW,'Wheels','Puncture-resistant tyres built for 90 days of daily campus rides.',{r:'5%',t:'26%'}],
-[crank,'Drivetrain','Simple chain drive. Easy repairs, low downtime, ₹90K safety and upkeep.',{l:'5%',b:'18%'}],
-[lamp,'QR lock + GPS','Instant unlock and live availability, so bicycles never sit idle.',{r:'5%',b:'16%'}]];
-const cos=$('#cos'),lines=$('#lines');
-CO.forEach(([,h,p,pos],i)=>{const d=document.createElement('div');d.className='co';d.innerHTML=`<h3>${h}</h3><p>${p}</p>`;Object.entries({l:'left',r:'right',t:'top',b:'bottom'}).forEach(([k,n])=>{if(pos[k])d.style[n]=pos[k]});cos.appendChild(d);pos.el=d;pos.ln=document.createElementNS('http://www.w3.org/2000/svg','line');lines.appendChild(pos.ln)});
-
-function size(){const w=canvas.clientWidth,h=canvas.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.position.set(0,.5,THREE.MathUtils.clamp(6.4/Math.min(1,cam.aspect*.85),6.4,12.5));cam.lookAt(0,.1,0);cam.updateProjectionMatrix()}
-addEventListener('resize',()=>{size();ScrollTrigger.refresh()});size();
-
-// scroll timeline: pinned stage, 300% extra runway, scrub 1
-const tl=gsap.timeline({scrollTrigger:{trigger:'#stage',start:'top top',end:'+=300%',pin:true,scrub:1,anticipatePin:1,invalidateOnRefresh:true}});
-parts.forEach(g=>tl.to(g.userData.s,{e:1,duration:.3,ease:'power2.inOut'},g.userData.t));   // staggered 0 → 70%
-tl.to(root.rotation,{y:.55,x:.24,duration:1,ease:'none'},0);                                   // rotational parallax
-tl.to('.intro',{opacity:0,y:-30,duration:.12,ease:'none'},.02);
-root.rotation.set(.08,-.7,0);
-
-const tmp=V(0,0,0),box=new THREE.Box3();
-const sstep=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
-gsap.ticker.add(()=>{
-  const p=tl.progress();
-  parts.forEach(g=>{const u=g.userData;g.position.copy(u.base).addScaledVector(u.dir,u.dist*u.s.e)});
-  rearW.rotation.z=frontW.rotation.z=-p*9;crank.rotation.z=-p*12;
-  lb.material.emissiveIntensity=1.2+Math.sin(performance.now()/300)*.4;
-  R.render(scene,cam);
-  // hold 70% → 85%: fade callouts + leader lines
-  const vis=sstep(.7,.85,p),W=canvas.clientWidth,H=canvas.clientHeight,sr=$('#stage').getBoundingClientRect();
-  CO.forEach(([g,,,o])=>{
-    o.el.style.opacity=vis;o.ln.style.opacity=vis;if(vis<=0)return;
-    box.setFromObject(g).getCenter(tmp);tmp.project(cam);
-    const px=(tmp.x*.5+.5)*W,py=(-tmp.y*.5+.5)*H,r=o.el.getBoundingClientRect();
-    const ax=px>r.left+r.width/2-sr.left?r.right-sr.left:r.left-sr.left,ay=r.top-sr.top+r.height/2;
-    o.ln.setAttribute('x1',ax);o.ln.setAttribute('y1',ay);o.ln.setAttribute('x2',px);o.ln.setAttribute('y2',py);
-  });
+/* photo trail in the Build section */
+const trail=$('trail');let lx=-999,ly=-999;
+const TRAIL=[...MS.map((s,k)=>({img:MB+`mausam${k+1}.png`,t:'MAUSAM'})),{img:GH+'sayantani_prf.png',t:'WHY Z?'},{img:GH+'sarvajeeth_prf.jpeg',t:'WHY Z?'},{img:GH+'sanjhana_prf.jpeg',t:'WHY Z?'},...WORK.map(w=>({t:w.client}))];
+addEventListener('pointermove',e=>{
+  if(!FINE)return;const r=$('build').getBoundingClientRect();
+  if(e.clientY<r.top||e.clientY>r.bottom)return;
+  if(Math.hypot(e.clientX-lx,e.clientY-ly)<120)return;lx=e.clientX;ly=e.clientY;
+  const it=TRAIL[Math.floor(Math.random()*TRAIL.length)],d=document.createElement('div');
+  d.className='tt';d.style.cssText=`left:${lx}px;top:${ly}px;--rot:${(Math.random()*16-8).toFixed(1)}deg;--g:${grad(Math.floor(Math.random()*5))}`;
+  d.innerHTML=`${esc(it.t)}${it.img?`<img src="${esc(it.img)}" alt="" onerror="this.remove()">`:''}`;
+  trail.appendChild(d);d.addEventListener('animationend',()=>d.remove());
+  while(trail.children.length>14)trail.firstChild.remove();
 });
 
-/* ---------- pitch modal ---------- */
-const modal=$('#modal'),fr=$('#pdf');
-document.querySelectorAll('[data-pitch]').forEach(b=>b.onclick=()=>{if(!fr.getAttribute('data'))fr.setAttribute('data',fr.dataset.src);modal.classList.add('open');lenis.stop()});
-const shut=()=>{modal.classList.remove('open');lenis.start()};
-$('#close').onclick=shut;modal.onclick=e=>{if(e.target===modal)shut()};addEventListener('keydown',e=>{if(e.key==='Escape')shut()});
+/* sunset scroll: the page backdrop moves from dusk to horizon glow */
+const SB=[[[13,8,23],[26,11,59]],[[26,11,59],[91,26,107]],[[58,16,96],[196,58,106]],[[122,31,122],[255,122,60]],[[42,18,80],[255,194,90]]];
+const SBL=SB.map(c=>{const i=document.createElement('i');i.style.background=`linear-gradient(180deg,rgb(${c[0]}),rgb(${c[1]}))`;$('sunbg').appendChild(i);return i});
+let sTick=false;
+function sunset(){sTick=false;const d=document.documentElement,max=d.scrollHeight-innerHeight,f=(max>0?clamp(scrollY/max,0,1):0)*(SBL.length-1);SBL.forEach((el,k)=>{el.style.opacity=Math.max(0,1-Math.abs(f-k)).toFixed(3)})}
+addEventListener('scroll',()=>{if(!sTick){sTick=true;requestAnimationFrame(sunset)}},{passive:true});addEventListener('load',sunset);sunset();
 
-/* ---------- loader: a cycle drives past ---------- */
-const ld=$('#loader');let loaded=false,timed=false;
-const finish=()=>{if(loaded&&timed){ld.classList.add('done');ScrollTrigger.refresh()}};
-addEventListener('load',()=>{loaded=true;finish()});setTimeout(()=>{timed=true;finish()},reduce?300:2900);
-ld.onclick=()=>{loaded=timed=true;finish()};
+/* ===== flashlight: a word lights up wherever the cursor wanders (never crowding another) ===== */
+const FWORDS=['SaaS','AI agents','Automation','Billing','Inventory','Service desk','Ship it','Gen-Z builders','Build','Run','Your idea','Real projects'];
+const fwBox=$('flashes'),fwOk=['hero','why','agent','collab','contact'],fwAct=[];let fwLast={x:-999,y:-999,t:0};
+addEventListener('pointermove',e=>{
+  if(!FINE||drawer.classList.contains('show'))return;
+  const sec=e.target.closest&&e.target.closest('section,footer');if(!sec||!fwOk.includes(sec.id))return;
+  const now=performance.now();
+  if(Math.hypot(e.clientX-fwLast.x,e.clientY-fwLast.y)<300||now-fwLast.t<700)return;
+  for(let i=fwAct.length-1;i>=0;i--)if(now-fwAct[i].t>2700)fwAct.splice(i,1);
+  if(fwAct.length>=3||fwAct.some(a=>Math.hypot(a.x-e.clientX,a.y-e.clientY)<400))return;
+  const pool=FWORDS.filter(w=>!fwAct.some(a=>a.w===w)),w=pool[Math.floor(Math.random()*pool.length)],fs=Math.round(54+Math.random()*58),el=document.createElement('div');
+  el.className='fw';el.style.cssText=`left:${e.clientX}px;top:${e.clientY}px;--fs:${fs}px;--sz:${Math.round(Math.max(340,fs*w.length*.62+170))}px;${Math.random()>.5?'font-style:italic;':''}`;
+  el.textContent=w;fwBox.appendChild(el);fwAct.push({x:e.clientX,y:e.clientY,t:now,w});fwLast={x:e.clientX,y:e.clientY,t:now};
+  el.addEventListener('animationend',()=>el.remove());
+});
+
+/* ===== website previews: only a few live at once, and only when a card rests on screen ===== */
+const mounted=[],mtm=new WeakMap();
+function mountF(fr){if(fr.dataset.on==='1')return;fr.dataset.on='1';fr.src=fr.dataset.src;mounted.push(fr);while(mounted.length>5)unmountF(mounted.shift())}
+function unmountF(fr){if(fr.dataset.on!=='1')return;fr.dataset.on='0';fr.classList.remove('ok');fr.src='about:blank';const i=mounted.indexOf(fr);if(i>-1)mounted.splice(i,1)}
+const ioF=new IntersectionObserver(es=>es.forEach(e=>{const fr=e.target.querySelector('iframe[data-src]');if(!fr)return;
+  if(e.isIntersecting){clearTimeout(mtm.get(e.target));mtm.set(e.target,setTimeout(()=>mountF(fr),800))}
+  else{clearTimeout(mtm.get(e.target));unmountF(fr)}}),{rootMargin:'0px 60px'});
+document.querySelectorAll('.card[data-g]').forEach(c=>ioF.observe(c));
+
+/* ===== Founder 404X-101 sample diagnosis ===== */
+function openSample(){
+  drawer.innerHTML=`<div class="d-top" style="--g:${grad(3)}"><button class="d-x" id="dx" aria-label="Close">×</button><span class="mono">Founder 404X-101 · sample diagnosis</span><h3 class="samp-h">AI resume-tailoring agent</h3></div>
+  <div class="d-body"><p class="mono" style="color:var(--mut)">A sample of what the agent returns for a raw student startup idea. Shown for demonstration.</p>
+  <div class="samp">
+   <div><b>Target users</b><p>College sophomores and recent grads (0–2 years of experience) applying for internships and entry-level roles at volume, 20+ roles a week, with under a 5% response rate.</p></div>
+   <div><b>The core problem</b><p>Keyword filters and a roughly 7-second recruiter skim mean generic resumes are dropped before a human reads them. Tailoring by hand takes 20–40 minutes per job, generic AI resume tools give template polish rather than job-specific alignment, and free ChatGPT prompting only works if you already know what good tailoring looks like.</p></div>
+   <div><b>Proposed solution</b><p>Paste a job description, get the resume rewritten to mirror that role's skills and phrasing in under 2 minutes, with a match score showing what changed and why.</p></div>
+   <div><b>MVP scope</b><ul><li><em>Build now:</em> job description in, keyword extraction, resume rewrite, before/after match score.</li><li><em>Delete or defer:</em> LinkedIn scraping, auto-apply, cover letters, autonomous &ldquo;agent&rdquo; behaviour, multi-version dashboards.</li></ul></div>
+   <div><b>First 48 hours, zero cost</b><ul><li>Interview 15 sophomores and final-years about how they tailor resumes today.</li><li>Manually tailor 5 real resumes against 5 real job posts and time yourself.</li><li>Post an anonymized before/after and count the DMs asking &ldquo;can you do mine?&rdquo;</li></ul></div>
+   <div><b>Failure map</b><p>Untested assumptions → &ldquo;AI agent&rdquo; over-scoping with scraping and auto-apply → students use a free ChatGPT prompt instead → zero paying users and platform-terms risk → venture failure.</p></div>
+   <div class="verdict"><b>Bottom line</b>There is no validated signal yet that anyone will pay. The honest v0.1 is a manual concierge service for two weeks, not software. Do the 48-hour steps before building the &ldquo;agent&rdquo;.</div>
+  </div>
+  <div class="d-btns"><a class="btn fill" href="${waLink('Hi WHY Z?, I want a Founder 404X-101 startup diagnosis for my idea.')}" target="_blank" rel="noopener">Diagnose my idea ↗</a></div></div>`;
+  drawer.classList.add('show');veil.classList.add('show');drawer.setAttribute('aria-hidden','false');drawer.scrollTop=0;document.documentElement.style.overflow='hidden';
+  $('dx').onclick=closeDrawer;
+}
+$('sampleBtn').addEventListener('click',openSample);
+
+/* ===== Strategy Fire: what it returns ===== */
+const ROUNDS=[
+ ['Round 1 — Challenge briefing & budget planning',[['Understanding the challenge scenario','precise diagnosis of the core problem'],['Identifying key business requirements','non-negotiable operational needs'],['Reviewing the available virtual budget','capital limits and constraints'],['Prioritizing expenses','essential vs. deferred costs'],['Allocating resources across relevant areas','exact strategic distribution'],['Developing the initial business and financial strategy','cohesive financial logic']]],
+ ['Round 2 — Curveball & strategic adaptation',[['Existing budget allocations','immediate capital reallocation plan'],['Operational priorities','shifted tactical focus'],['Investment decisions','halted vs. accelerated investments'],['Business assumptions','corrected market and internal hypotheses'],['Stakeholder considerations','partner and customer management strategy'],['Growth or implementation strategy','adjusted execution timeline']]],
+ ['Round 3 — Final pitch',[['The problem or business opportunity','synthesized market gap'],['The proposed solution or business approach','core value proposition'],['Initial budget allocation','recap of foundational spending'],['Reasoning behind major financial decisions','ROI and discipline rationale'],['Response to the curveball','pivot agility and resilience summary'],['Revised strategic direction','post-shock trajectory'],['Expected business, social, or sustainability impact','holistic value metrics'],['Feasibility and potential for growth','scalability proof points']]],
+ ['Round 4 — Final evaluation & Q&A',[['Financial reasoning','audit-proof unit economics defense'],['Strategic thinking','long-term moat logic'],['Adaptability','crisis-management validation'],['Business understanding','industry nuance mastery'],['Innovation','unique competitive edge'],['Feasibility','operational execution safety'],['Presentation quality','clear, high-impact delivery framework'],['Responses during Q&A','pre-empted counter-arguments to judge scrutiny']]]
+];
+function openRounds(){
+  drawer.innerHTML=`<div class="d-top" style="--g:${grad(1)}"><button class="d-x" id="dx" aria-label="Close">×</button><span class="mono">Strategy Fire · what it returns</span><h3 class="samp-h">Four rounds in about 500 words</h3></div>
+  <div class="d-body"><p class="mono" style="color:var(--mut)">Every heading below appears in the answer, every time.</p>
+  <div class="samp">${ROUNDS.map(r=>`<div><b>${esc(r[0])}</b><ul>${r[1].map(s=>`<li><strong style="color:var(--cream);font-weight:500">${esc(s[0])}</strong> — ${esc(s[1])}</li>`).join('')}</ul></div>`).join('')}
+   <div class="verdict"><b>How it works</b>Give it a problem statement and it returns the full four-round strategy in roughly 500 words. Direct, dense, no fluff.</div>
+  </div>
+  <div class="d-btns"><a class="btn fill" href="${waLink('Hi WHY Z?, I want to try Strategy Fire on this problem statement: ')}" target="_blank" rel="noopener">Try it on my problem ↗</a></div></div>`;
+  drawer.classList.add('show');veil.classList.add('show');drawer.setAttribute('aria-hidden','false');drawer.scrollTop=0;document.documentElement.style.overflow='hidden';
+  $('dx').onclick=closeDrawer;
+}
+$('roundsBtn').addEventListener('click',openRounds);
+
+/* nav + reveal */
+const nav=$('nav');addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>60),{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 </script>
 </body>
 </html>
