@@ -253,7 +253,7 @@ main,footer{position:relative;z-index:1}
 @keyframes tt{0%{opacity:0;transform:translate3d(0,24px,0) scale(.6) rotate(var(--rot))}16%{opacity:1}100%{opacity:0;transform:translate3d(0,-56px,0) scale(1) rotate(var(--rot))}}
 /* 8 follow text */
 #ftext{position:fixed;left:0;top:0;pointer-events:none;z-index:299;display:none;transition:opacity .25s}
-body.fine #ftext{display:block}body.ishot #ftext{opacity:0}
+body.fine #ftext{display:block}body.ishot #ftext,body:has(#drawer.show) #ftext{opacity:0}
 #ftext span{position:absolute;left:0;top:0;font:500 10px var(--mono);color:#ffb347;white-space:pre;text-shadow:0 1px 8px rgba(0,0,0,.7)}
 /* collaborated with */
 .orgs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
@@ -298,6 +298,15 @@ section{padding:clamp(110px,15vh,200px) 0}
 .samp .verdict{border:1px solid rgba(255,179,71,.5);border-radius:16px;padding:20px;margin-top:10px;color:var(--cream)}
 .samp-h{font:500 clamp(40px,7vw,84px)/.9 var(--serif);letter-spacing:-.045em;margin:12px 0 0}
 .agent-tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px}.agent-tags span{border:1px solid rgba(255,255,255,.26);background:rgba(255,255,255,.06);padding:7px 12px;border-radius:99px;font:10px var(--mono);text-transform:uppercase;letter-spacing:.05em}
+.chain{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.chain>div{position:relative;border:1px solid var(--line);border-radius:14px;padding:14px;background:rgba(255,255,255,.04)}
+.chain>div:not(:last-child):after{content:"\2192";position:absolute;right:-13px;top:50%;transform:translateY(-50%);z-index:2;width:20px;height:20px;line-height:20px;text-align:center;border-radius:50%;background:var(--bg2);color:#ffb347;font-size:14px}
+.chain>div:last-child{border-color:rgba(224,53,122,.65)}
+.chain i{display:block;font:normal 9px var(--mono);color:var(--mut)}
+.chain strong{display:block;font:500 19px/1.1 var(--serif);margin:6px 0 8px;color:var(--cream)}
+.chain span{display:block;font-size:11px;line-height:1.45;color:var(--mut)}
+@media(max-width:700px){.chain{grid-template-columns:1fr 1fr}.chain>div:after{display:none}}
+.ex{margin:12px 0 4px;padding:14px 16px;border-left:2px solid #ffb347;background:rgba(255,179,71,.07);border-radius:0 12px 12px 0;color:var(--cream);font-size:14px;line-height:1.6}
 .d-top{position:relative;background:var(--g);padding:74px clamp(22px,4vw,48px) 30px}
 .d-top .d-x{top:18px;right:18px}
 .d-body{margin-top:0;padding-top:30px}
@@ -364,11 +373,11 @@ section{padding:clamp(110px,15vh,200px) 0}
   <div>
    <span class="mono tag">Startup rescue · agent sample 02</span>
    <h3>Founder 404X-101</h3>
-   <p>A hyper-pragmatic startup diagnostic agent. Drop in a raw startup idea and it strips out feature creep, pins down the hair-on-fire early adopters, maps exactly how the idea would fail, and hands back a zero-budget validation kit and an investor-ready pitch. Change your idea mid-way and it recalibrates instead of repeating itself.</p>
-   <div class="agent-tags"><span>PAIN-POINT EXTRACTION</span><span>FAILURE MAP</span><span>LEAN CANVAS</span><span>VALIDATION KIT</span><span>INVESTOR Q&amp;A DEFENSE</span></div>
+   <p>A hyper-pragmatic startup diagnostic agent. Drop in a raw startup idea and it strips out feature creep, pins down the hair-on-fire early adopters, maps exactly how the idea would fail, and hands back the canvases, a zero-budget validation kit, an MVP blueprint and an investor-ready pitch with judge Q&amp;A. Change your idea mid-way and it recalibrates instead of repeating itself.</p>
+   <div class="agent-tags"><span>TARGET-USER PROFILES</span><span>STARTUP FAILURE MAP</span><span>LEAN CANVAS</span><span>BUSINESS MODEL CANVAS</span><span>SWOT</span><span>CUSTOMER JOURNEY MAP</span><span>VALIDATION KIT</span><span>INVESTOR Q&amp;A</span></div>
    <div class="agent-actions"><button type="button" class="btn fill" id="sampleBtn" style="border-color:#ffb347;background:#ffb347" data-cur="READ">See a sample diagnosis ↗</button><a class="btn wa-link" data-msg="Hi WHY Z?, I'd like to try the Founder 404X-101 startup agent." target="_blank" rel="noopener" data-cur="CHAT">Get it for your team ↗</a></div>
   </div>
-  <ul><li><b>01</b> Executive diagnostic: users, problem, MVP scope, first 48 hours</li><li><b>02</b> Startup failure map</li><li><b>03</b> Lean canvas, risk matrix, problem-solution fit</li><li><b>04</b> Zero-budget validation kit</li><li><b>05</b> Pitch and investor Q&amp;A defense</li></ul>
+  <ul><li><b>01</b> Specific target-user profiles and the executive diagnostic</li><li><b>02</b> Startup failure map: bad assumptions → poor adoption → cash burn → failure</li><li><b>03</b> Business model: Lean Canvas, Value Proposition Canvas, Business Model Canvas, SWOT</li><li><b>04</b> Customer journey map, problem-solution fit map, risk matrix with mitigation</li><li><b>05</b> Validation kit: outreach material, validation plan, MVP blueprint (what to build, what to leave out)</li><li><b>06</b> Pitch speaking notes and judge &amp; investor Q&amp;A</li></ul>
  </div></div>
 
  <div class="flag rv"><div>
@@ -377,7 +386,7 @@ section{padding:clamp(110px,15vh,200px) 0}
    <h3>Strategy Fire</h3>
    <p>An elite strategy agent for high-pressure business challenges. Give it a problem statement and it returns a laser-focused, 500-word winning strategy that works through every stage: the challenge briefing and budget plan, the curveball and how to adapt, the final pitch, and the evaluation and Q&amp;A. Direct, dense and free of fluff.</p>
    <div class="agent-tags"><span>BUDGET PLANNING</span><span>CURVEBALL ADAPTATION</span><span>FINAL PITCH</span><span>Q&amp;A DEFENSE</span><span>500 WORDS</span></div>
-   <div class="agent-actions"><button type="button" class="btn fill" id="roundsBtn" style="border-color:#ffb347;background:#ffb347" data-cur="READ">See what it returns ↗</button><a class="btn wa-link" data-msg="Hi WHY Z?, I'd like to try the Strategy Fire agent on a problem statement." target="_blank" rel="noopener" data-cur="CHAT">Try it on my problem ↗</a></div>
+   <div class="agent-actions"><button type="button" class="btn fill" id="roundsBtn" style="border-color:#ffb347;background:#ffb347" data-cur="READ">See what it returns + a sample ↗</button><a class="btn wa-link" data-msg="Hi WHY Z?, I'd like to try the Strategy Fire agent on a problem statement." target="_blank" rel="noopener" data-cur="CHAT">Try it on my problem ↗</a></div>
   </div>
   <ul><li><b>01</b> Challenge briefing &amp; budget planning</li><li><b>02</b> Curveball &amp; strategic adaptation</li><li><b>03</b> Final pitch</li><li><b>04</b> Final evaluation &amp; Q&amp;A</li></ul>
  </div></div>
@@ -723,7 +732,8 @@ function openSample(){
    <div><b>Proposed solution</b><p>Paste a job description, get the resume rewritten to mirror that role's skills and phrasing in under 2 minutes, with a match score showing what changed and why.</p></div>
    <div><b>MVP scope</b><ul><li><em>Build now:</em> job description in, keyword extraction, resume rewrite, before/after match score.</li><li><em>Delete or defer:</em> LinkedIn scraping, auto-apply, cover letters, autonomous &ldquo;agent&rdquo; behaviour, multi-version dashboards.</li></ul></div>
    <div><b>First 48 hours, zero cost</b><ul><li>Interview 15 sophomores and final-years about how they tailor resumes today.</li><li>Manually tailor 5 real resumes against 5 real job posts and time yourself.</li><li>Post an anonymized before/after and count the DMs asking &ldquo;can you do mine?&rdquo;</li></ul></div>
-   <div><b>Failure map</b><p>Untested assumptions → &ldquo;AI agent&rdquo; over-scoping with scraping and auto-apply → students use a free ChatGPT prompt instead → zero paying users and platform-terms risk → venture failure.</p></div>
+   <div><b>Startup failure map</b><div class="chain"><div><i>01</i><strong>Bad assumptions</strong><span>Calling it an &ldquo;AI agent&rdquo; pushes scraping and auto-apply before a simple rewrite tool is validated.</span></div><div><i>02</i><strong>Poor adoption</strong><span>Students use a free ChatGPT prompt instead.</span></div><div><i>03</i><strong>Cash burn</strong><span>Per-resume AI costs with no paying users to offset them.</span></div><div><i>04</i><strong>Failure</strong><span>No revenue, plus platform-terms risk.</span></div></div></div>
+   <div><b>Also generated for every idea</b><div class="agent-tags" style="margin:0"><span>Target-user profiles</span><span>Lean Canvas</span><span>Value Proposition Canvas</span><span>Business Model Canvas</span><span>SWOT analysis</span><span>Customer journey map</span><span>Problem-solution fit map</span><span>Risk matrix + mitigation</span><span>Validation plan</span><span>Outreach material</span><span>MVP blueprint</span><span>Speaking notes</span><span>Judge &amp; investor Q&amp;A</span></div></div>
    <div class="verdict"><b>Bottom line</b>There is no validated signal yet that anyone will pay. The honest v0.1 is a manual concierge service for two weeks, not software. Do the 48-hour steps before building the &ldquo;agent&rdquo;.</div>
   </div>
   <div class="d-btns"><a class="btn fill" href="${waLink('Hi WHY Z?, I want a Founder 404X-101 startup diagnosis for my idea.')}" target="_blank" rel="noopener">Diagnose my idea ↗</a></div></div>`;
@@ -734,15 +744,15 @@ $('sampleBtn').addEventListener('click',openSample);
 
 /* ===== Strategy Fire: what it returns ===== */
 const ROUNDS=[
- ['Round 1 — Challenge briefing & budget planning',[['Understanding the challenge scenario','precise diagnosis of the core problem'],['Identifying key business requirements','non-negotiable operational needs'],['Reviewing the available virtual budget','capital limits and constraints'],['Prioritizing expenses','essential vs. deferred costs'],['Allocating resources across relevant areas','exact strategic distribution'],['Developing the initial business and financial strategy','cohesive financial logic']]],
+ ['Round 1 — Challenge briefing & budget planning',[['Understanding the challenge scenario','precise diagnosis of the core problem'],['Identifying key business requirements','non-negotiable operational needs'],['Reviewing the available virtual budget','capital limits and constraints'],['Prioritizing expenses','essential vs. deferred costs'],['Allocating resources across relevant areas','exact strategic distribution'],['Developing the initial business and financial strategy','cohesive financial logic','Revenue combines a monthly campus subscription pass with pay-per-ride options, serving both habitual commuters and occasional users. A bicycle-heavy fleet keeps per-unit capital expenditure low, allowing us to comfortably clear the 50-vehicle floor while preserving cash for the systems that actually drive usage. Since the real KPI is rides-per-day rather than fleet size alone, our financial logic treats vehicles as the delivery mechanism and treats technology, docking placement, and campus partnerships as the true growth levers — because a well-utilized fleet of 55 will consistently outperform an idle fleet of 100 on both revenue and rides/day.']]],
  ['Round 2 — Curveball & strategic adaptation',[['Existing budget allocations','immediate capital reallocation plan'],['Operational priorities','shifted tactical focus'],['Investment decisions','halted vs. accelerated investments'],['Business assumptions','corrected market and internal hypotheses'],['Stakeholder considerations','partner and customer management strategy'],['Growth or implementation strategy','adjusted execution timeline']]],
  ['Round 3 — Final pitch',[['The problem or business opportunity','synthesized market gap'],['The proposed solution or business approach','core value proposition'],['Initial budget allocation','recap of foundational spending'],['Reasoning behind major financial decisions','ROI and discipline rationale'],['Response to the curveball','pivot agility and resilience summary'],['Revised strategic direction','post-shock trajectory'],['Expected business, social, or sustainability impact','holistic value metrics'],['Feasibility and potential for growth','scalability proof points']]],
  ['Round 4 — Final evaluation & Q&A',[['Financial reasoning','audit-proof unit economics defense'],['Strategic thinking','long-term moat logic'],['Adaptability','crisis-management validation'],['Business understanding','industry nuance mastery'],['Innovation','unique competitive edge'],['Feasibility','operational execution safety'],['Presentation quality','clear, high-impact delivery framework'],['Responses during Q&A','pre-empted counter-arguments to judge scrutiny']]]
 ];
 function openRounds(){
   drawer.innerHTML=`<div class="d-top" style="--g:${grad(1)}"><button class="d-x" id="dx" aria-label="Close">×</button><span class="mono">Strategy Fire · what it returns</span><h3 class="samp-h">Four rounds in about 500 words</h3></div>
-  <div class="d-body"><p class="mono" style="color:var(--mut)">Every heading below appears in the answer, every time.</p>
-  <div class="samp">${ROUNDS.map(r=>`<div><b>${esc(r[0])}</b><ul>${r[1].map(s=>`<li><strong style="color:var(--cream);font-weight:500">${esc(s[0])}</strong> — ${esc(s[1])}</li>`).join('')}</ul></div>`).join('')}
+  <div class="d-body"><p class="mono" style="color:var(--mut)">Every heading below appears in the answer, every time. A sample excerpt is shown under Round 1.</p>
+  <div class="samp">${ROUNDS.map(r=>`<div><b>${esc(r[0])}</b><ul>${r[1].map(s=>`<li><strong style="color:var(--cream);font-weight:500">${esc(s[0])}</strong> — ${esc(s[1])}${s[2]?`<div class="ex"><span class="mono" style="color:#ffb347;display:block;margin-bottom:8px">Sample excerpt</span>${esc(s[2])}</div>`:''}</li>`).join('')}</ul></div>`).join('')}
    <div class="verdict"><b>How it works</b>Give it a problem statement and it returns the full four-round strategy in roughly 500 words. Direct, dense, no fluff.</div>
   </div>
   <div class="d-btns"><a class="btn fill" href="${waLink('Hi WHY Z?, I want to try Strategy Fire on this problem statement: ')}" target="_blank" rel="noopener">Try it on my problem ↗</a></div></div>`;
