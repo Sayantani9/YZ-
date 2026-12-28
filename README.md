@@ -2,7 +2,7 @@
 
 ### `STUDENTS × COMPANIES × PROJECTS × AGENTS'!!! GEN-Z COOLLESTTT?
 
-> **A Gen-Z-native project & innovation network for people who actually want to build.**
+> **Gen-Z-native project & innovation network for people who actually want to build.**
 
 [![Live Work](https://img.shields.io/badge/LIVE_WORK-FF6B00?style=for-the-badge\&logo=vercel\&logoColor=white)](#-live-work)
 [![Agent Lab](https://img.shields.io/badge/AGENT_LAB-111111?style=for-the-badge\&logo=openai\&logoColor=white)](#-agent-lab)
